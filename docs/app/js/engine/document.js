@@ -3,12 +3,12 @@
 // for undo and passed to a live session when one is running. The class also implements the
 // engine contract the live session expects (apply, snapshot, load, layerOf, hasLayer).
 
-import { Emitter } from '../../lib/emitter.js';
-import { applyOps, assetIds, createDoc, findLayer, isDocOp, newId, normalizeDoc } from '../../lib/doc.js';
-import { UndoStack } from '../../lib/history.js';
-import { isPixelOp } from '../../lib/pixels.js';
-import { AssetStore } from './assets.js';
-import { Selection } from './selection.js';
+import { Emitter } from '../../lib/emitter.js?v=c6c7a95ec0';
+import { applyOps, assetIds, createDoc, findLayer, isDocOp, newId, normalizeDoc } from '../../lib/doc.js?v=c6c7a95ec0';
+import { UndoStack } from '../../lib/history.js?v=c6c7a95ec0';
+import { isPixelOp } from '../../lib/pixels.js?v=c6c7a95ec0';
+import { AssetStore } from './assets.js?v=c6c7a95ec0';
+import { Selection } from './selection.js?v=c6c7a95ec0';
 
 export class EditorDocument extends Emitter {
   constructor(doc = createDoc(), assets = new AssetStore()) {

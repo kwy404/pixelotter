@@ -4,7 +4,7 @@
 // pucker, bloat, smooth and reconstruct. The field can be coarser than the image; it is
 // sampled bilinearly, so strokes stay smooth on big photos.
 
-import { blank, sample } from './core.js';
+import { blank, sample } from './core.js?v=c6c7a95ec0';
 
 export function createField(width, height, scale = 1) {
   const fw = Math.max(2, Math.ceil(width / scale) + 1);

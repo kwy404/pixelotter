@@ -1,10 +1,14 @@
 // Copies the shared modules in src/ (with their folders) into docs/app/lib/ so GitHub Pages can
-// serve them, and refreshes the precache list and cache version inside docs/app/sw.js.
+// serve them, and refreshes the precache list and cache version inside docs/app/sw.js. It also
+// stamps the asset version (scripts/asset-version.mjs) on what the editor loads: the relative
+// imports in the copies and in docs/app/js/, and the script, style and preload URLs in
+// docs/app/index.html.
 // Usage: node scripts/build-app.mjs [--check]
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assetVersion, stampImports } from './asset-version.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const src = join(root, 'src');
@@ -23,11 +27,14 @@ function walk(dir) {
   return out;
 }
 
+const v = assetVersion();
 const outputs = new Map();
 for (const file of walk(src).filter((f) => f.endsWith('.js')).sort()) {
   const rel = relative(src, file).split(sep).join('/');
-  outputs.set(join(lib, rel), `// Generated from src/${rel} by scripts/build-app.mjs. Edit the source, not this copy.\n${readFileSync(file, 'utf8')}`);
+  outputs.set(join(lib, rel), `// Generated from src/${rel} by scripts/build-app.mjs. Edit the source, not this copy.\n${stampImports(readFileSync(file, 'utf8'), v)}`);
 }
+// Hand written editor scripts get the version stamped in place.
+for (const file of walk(join(app, 'js')).filter((f) => f.endsWith('.js'))) outputs.set(file, stampImports(readFileSync(file, 'utf8'), v));
 
 // Stale copies of removed sources
 const stale = walk(lib).filter((f) => !outputs.has(f));
@@ -41,8 +48,10 @@ if (existsSync(indexPath)) {
     .map((f) => relative(app, f).split(sep).join('/'))
     .filter((f) => f.endsWith('.js') && f !== 'js/main.js' && !LAZY.test(f))
     .sort();
-  const links = mods.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n');
-  const html = readFileSync(indexPath, 'utf8').replace(/<!-- modulepreload:start -->[\s\S]*?<!-- modulepreload:end -->/, `<!-- modulepreload:start -->\n${links}\n<!-- modulepreload:end -->`);
+  const links = mods.map((m) => `<link rel="modulepreload" href="${m}?v=${v}">`).join('\n');
+  const html = readFileSync(indexPath, 'utf8')
+    .replace(/(href|src)="(app\.css|js\/main\.js)(\?v=[0-9a-f]{10})?"/g, `$1="$2?v=${v}"`)
+    .replace(/<!-- modulepreload:start -->[\s\S]*?<!-- modulepreload:end -->/, `<!-- modulepreload:start -->\n${links}\n<!-- modulepreload:end -->`);
   outputs.set(indexPath, html);
 }
 

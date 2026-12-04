@@ -3,7 +3,7 @@
 // combining, inverting, feathering, growing and shrinking, bounds, outlines for the marching
 // ants, and a color flood fill for the magic wand.
 
-import { blurPlane } from './filters/adjust.js';
+import { blurPlane } from './filters/adjust.js?v=c6c7a95ec0';
 
 const INF = 1e20;
 

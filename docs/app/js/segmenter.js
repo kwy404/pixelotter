@@ -2,8 +2,8 @@
 // keeps it in the browser's cache storage for offline use, and runs it in a worker.
 // If anything fails, the error says in plain words what happened and what to try.
 
-import { DOWNLOAD_BYTES, MODEL, RUNTIME } from '../lib/segment.js';
-import { sha256Hex } from '../lib/transfer.js';
+import { DOWNLOAD_BYTES, MODEL, RUNTIME } from '../lib/segment.js?v=c6c7a95ec0';
+import { sha256Hex } from '../lib/transfer.js?v=c6c7a95ec0';
 
 const CACHE = 'pixelotter-model-v1';
 
@@ -99,7 +99,7 @@ export class Segmenter {
       const bytes = await this.fetchModel();
       this.emit({ state: 'loading', progress: 0.85 });
       try {
-        this.worker = new Worker(new URL('./segment-worker.js', import.meta.url), { type: 'module' });
+        this.worker = new Worker(new URL('./segment-worker.js?v=c6c7a95ec0', import.meta.url), { type: 'module' });
         this.worker.onmessage = ({ data }) => {
           const call = this.calls.get(data.id);
           if (!call) return;

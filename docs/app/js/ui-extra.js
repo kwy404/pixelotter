@@ -2,13 +2,13 @@
 // each), actions (record a series of commands and play it back on any document), the
 // first run tour, path actions, the crop controls and the status bar readouts.
 
-import { newId } from '../lib/doc.js';
-import { flatten as flatPath, polygonMask } from '../lib/paths.js';
-import { patchOp } from '../lib/pixels.js';
-import { rgbToCmyk } from '../lib/color/cmyk.js';
-import { fromHex } from '../lib/color/convert.js';
-import { makeCanvas } from './engine/assets.js';
-import { press } from './engine/render.js';
+import { newId } from '../lib/doc.js?v=c6c7a95ec0';
+import { flatten as flatPath, polygonMask } from '../lib/paths.js?v=c6c7a95ec0';
+import { patchOp } from '../lib/pixels.js?v=c6c7a95ec0';
+import { rgbToCmyk } from '../lib/color/cmyk.js?v=c6c7a95ec0';
+import { fromHex } from '../lib/color/convert.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
+import { press } from './engine/render.js?v=c6c7a95ec0';
 
 export function installExtra(ctx) {
   const { app, S, t, globals, ui } = ctx;

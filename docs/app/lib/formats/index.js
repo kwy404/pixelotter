@@ -13,8 +13,8 @@
 //   platform.renderSvg(bytes) -> { width, height, data }
 //   platform.renderPdf(bytes) -> [{ width, height, data }]
 
-import { FormatError, startsWith } from './binary.js';
-import { isBmp, isExr, isGif, isHdr, isIco, isPdf, isPng, isPnm, isPsd, isRaw, isTiff, looksLikeTga } from './magic.js';
+import { FormatError, startsWith } from './binary.js?v=c6c7a95ec0';
+import { isBmp, isExr, isGif, isHdr, isIco, isPdf, isPng, isPnm, isPsd, isRaw, isTiff, looksLikeTga } from './magic.js?v=c6c7a95ec0';
 
 // The codecs load on first use, so opening the editor does not pay for PSD, TIFF or PDF code.
 const lazy = (load) => {
@@ -22,15 +22,15 @@ const lazy = (load) => {
   return () => (p ??= load());
 };
 const codec = {
-  png: lazy(() => import('./png.js')),
-  gif: lazy(() => import('./gif.js')),
-  bmp: lazy(() => import('./bmp.js')),
-  tga: lazy(() => import('./tga.js')),
-  tiff: lazy(() => import('./tiff.js')),
-  psd: lazy(() => import('./psd.js')),
-  pdf: lazy(() => import('./pdf.js')),
-  hdr: lazy(() => import('./hdr.js')),
-  raw: lazy(() => import('./raw.js')),
+  png: lazy(() => import('./png.js?v=c6c7a95ec0')),
+  gif: lazy(() => import('./gif.js?v=c6c7a95ec0')),
+  bmp: lazy(() => import('./bmp.js?v=c6c7a95ec0')),
+  tga: lazy(() => import('./tga.js?v=c6c7a95ec0')),
+  tiff: lazy(() => import('./tiff.js?v=c6c7a95ec0')),
+  psd: lazy(() => import('./psd.js?v=c6c7a95ec0')),
+  pdf: lazy(() => import('./pdf.js?v=c6c7a95ec0')),
+  hdr: lazy(() => import('./hdr.js?v=c6c7a95ec0')),
+  raw: lazy(() => import('./raw.js?v=c6c7a95ec0')),
 };
 
 export { FormatError };

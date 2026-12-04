@@ -7,11 +7,11 @@
 // soon as the connection opens. A room invite stays open for as long as the room does. The relay hub is injectable, so the tests run the whole exchange on an
 // in memory broker.
 
-import { Emitter } from './emitter.js';
-import { randomId } from './bytes.js';
-import { generateWords } from './words.js';
-import { RelayHub } from './relay.js';
-import { ReplayGuard, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js';
+import { Emitter } from './emitter.js?v=c6c7a95ec0';
+import { randomId } from './bytes.js?v=c6c7a95ec0';
+import { generateWords } from './words.js?v=c6c7a95ec0';
+import { RelayHub } from './relay.js?v=c6c7a95ec0';
+import { ReplayGuard, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js?v=c6c7a95ec0';
 
 export const CODE_LIFETIME_MS = 10 * 60 * 1000;
 const KNOCK_EVERY_MS = 1500;

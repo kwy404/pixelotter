@@ -3,7 +3,7 @@
 // onnxruntime-web is loaded from jsDelivr (pinned version) and runs single threaded on
 // WebAssembly, which needs no special server headers.
 
-import { RUNTIME, postprocess, preprocess, upscaleMask, MODEL } from '../lib/segment.js';
+import { RUNTIME, postprocess, preprocess, upscaleMask, MODEL } from '../lib/segment.js?v=c6c7a95ec0';
 
 let session = null;
 let ort = null;

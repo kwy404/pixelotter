@@ -7,10 +7,10 @@
 //   adjustment: usable as an adjustment layer (pure per pixel, no neighborhood)
 //   instant: applies without a dialog
 
-import { applyAdjustments, autoEnhance, neutralAdjustments } from './adjust.js';
-import { combineLook, LOOK_NAMES } from './looks.js';
-import * as tone from './tone.js';
-import * as fx from './effects.js';
+import { applyAdjustments, autoEnhance, neutralAdjustments } from './adjust.js?v=c6c7a95ec0';
+import { combineLook, LOOK_NAMES } from './looks.js?v=c6c7a95ec0';
+import * as tone from './tone.js?v=c6c7a95ec0';
+import * as fx from './effects.js?v=c6c7a95ec0';
 
 const range = (key, label, min, max, def, extra = {}) => ({ key, label, type: 'range', min, max, step: 1, default: def, ...extra });
 

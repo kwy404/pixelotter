@@ -1,7 +1,8 @@
 // End to end test of a live room in four headless browser contexts with fake media devices.
 // The host opens a room; one friend opens the invite link, one scans the QR code (decoded
 // here with an independent reader) and one pastes the six words into the first box. All three
-// must land in the same room (the one who never gave a name is asked for one first). Then:
+// must land in the same room with nothing to confirm (the one who never gave a name is asked
+// for one first). Then:
 // co-editing with cursors, presence (name tags, the tool icon, what each person is doing),
 // chat, voice with noise suppression, mute, camera on and off, a device switch and screen
 // sharing.
@@ -67,6 +68,21 @@ try {
     check(qrText === link, `an independent reader decodes the QR code to the link (${qrText.slice(-40)})`);
   });
 
+  // every step the friends' screens go through, to prove none of them asks to confirm anything
+  const watchSteps = () => {
+    if (window.__steps) return;
+    window.__steps = [];
+    setInterval(() => {
+      const st = window.pixelotter?.S?.live?.step;
+      if (st && window.__steps.at(-1) !== st) window.__steps.push(st);
+    }, 40);
+  };
+  for (const p of [b, c, d]) {
+    // the invite link only changes the hash, so the page that is open already is watched too
+    await p.addInitScript(watchSteps);
+    await p.evaluate(watchSteps);
+  }
+
   await step('friend one opens the invite link', async () => {
     await b.goto(link, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await waitLive(b);
@@ -108,6 +124,9 @@ try {
     const safetyB = await b.evaluate(() => window.pixelotter.S.live.peers.find((p) => p.host)?.safety);
     check(!!safetyA && safetyA === safetyB, `safety words match on both screens (${safetyA})`);
     check((await live(a)).step === 'code', 'the invite stays open for more friends');
+    const seen = [];
+    for (const p of [b, c, d]) seen.push(...(await p.evaluate(() => window.__steps ?? [])));
+    check(seen.length > 0 && !seen.some((x) => /confirm/.test(x)), `every friend got in with the words alone, nothing to confirm (${[...new Set(seen)].join(', ')})`);
   });
 
   await step('co-editing with cursors', async () => {

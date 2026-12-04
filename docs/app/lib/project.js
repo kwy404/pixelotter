@@ -7,9 +7,9 @@
 // Every asset carries its SHA-256, checked on open, so a damaged file is reported instead of
 // opening with broken layers. The same container is used for autosave and recovery.
 
-import { fromUtf8, utf8 } from './bytes.js';
-import { Sha256 } from './sha256.js';
-import { assetIds, normalizeDoc } from './doc.js';
+import { fromUtf8, utf8 } from './bytes.js?v=c6c7a95ec0';
+import { Sha256 } from './sha256.js?v=c6c7a95ec0';
+import { assetIds, normalizeDoc } from './doc.js?v=c6c7a95ec0';
 
 export const PXO_MAGIC = [0x50, 0x58, 0x4f];
 export const PXO_VERSION = 1;
@@ -34,7 +34,7 @@ export const isProject = (bytes) => bytes?.length >= 8 && PXO_MAGIC.every((b, i)
  * Packs a document and its assets.
  * assets: [{ id, w, h, mime, bytes }], thumbnail: { mime, bytes } or null.
  */
-export function packProject({ doc, assets = [], thumbnail = null, app = '0.3.1', saved = Date.now() }) {
+export function packProject({ doc, assets = [], thumbnail = null, app = '0.4.0', saved = Date.now() }) {
   const needed = new Set(assetIds(doc));
   const list = assets.filter((a) => needed.has(a.id));
   for (const id of needed) if (!list.some((a) => a.id === id)) throw new ProjectError('missing', `Asset ${id} is missing`);

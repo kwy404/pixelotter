@@ -10,7 +10,7 @@
 // printed, and far from it when it cannot: that difference drives the gamut warning and the
 // soft proof. It does not reproduce any print shop's exact output.
 
-import { clamp01, deltaE, fromLinear, lin8, linToXyz, toLinear, xyzToLab } from './convert.js';
+import { clamp01, deltaE, fromLinear, lin8, linToXyz, toLinear, xyzToLab } from './convert.js?v=c6c7a95ec0';
 
 export const PRESS = Object.freeze({
   name: 'pixelotter generic coated press (simulated)',

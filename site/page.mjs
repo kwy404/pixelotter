@@ -2,10 +2,13 @@
 // scripts/build-site.mjs calls these and writes docs/. Interactive parts are Voodoo.js islands
 // (v-data scopes) whose helpers live in docs/site.js.
 import { GLYPHS, GLYPHFOX_VERSION } from './glyphs.mjs';
+import { assetVersion } from '../scripts/asset-version.mjs';
 import { canister, emptyMount, lightboxOn, mark, mini, ottoLab, qrSvg, viewingRoom } from './art.mjs';
 
 export const SITE = 'https://kwy404.github.io/pixelotter/';
 export const BASE = '/pixelotter/';
+// the stylesheets and scripts of the pages carry ?v=<content hash> (scripts/asset-version.mjs)
+const ASSET_V = assetVersion();
 export const LANGS = ['en', 'pt', 'es', 'ja'];
 export const HREFLANG = { en: 'en', pt: 'pt-BR', es: 'es', ja: 'ja' };
 export const PATH = { en: '', pt: 'pt/', es: 'es/', ja: 'ja/' };
@@ -22,7 +25,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const rebate = (n, text, id) => `<p class="lt-rebate"${id ? ` id="${id}"` : ''}><span class="lt-rebate-n" aria-hidden="true">${pad(n)}A</span><span>${esc(text)}</span><span class="lt-rebate-n" aria-hidden="true">${pad(n + 1)}</span></p>`;
 
 // The fonts are self hosted in docs/fonts/ (scripts/site-fonts.mjs writes them).
-export const FONTS = `${BASE}fonts/fonts.css`;
+export const FONTS = `${BASE}fonts/fonts.css?v=${ASSET_V}`;
 
 // Runs first in <head>: resolve the theme before paint and opt out of forced dark modes, which
 // repaint light pages. The `only` keyword in color-scheme forbids the browser from doing that.
@@ -69,9 +72,9 @@ ${ogLocales}
 <link rel="preload" href="${BASE}fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@${VERSIONS.monsoon}/dist/monsoon.min.css">
-<link rel="stylesheet" href="${BASE}site.css">
+<link rel="stylesheet" href="${BASE}site.css?v=${ASSET_V}">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@${VERSIONS.voodoo}/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="${BASE}site.js"></script>
+<script type="module" src="${BASE}site.js?v=${ASSET_V}"></script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>`;
 }

@@ -2,8 +2,8 @@
 // Connection fingerprints from the DTLS certificates in the SDP. Both ends compute the same
 // values, and anyone who swapped a handshake message in the middle gets different ones.
 
-import { utf8 } from './bytes.js';
-import { Sha256 } from './sha256.js';
+import { utf8 } from './bytes.js?v=c6c7a95ec0';
+import { Sha256 } from './sha256.js?v=c6c7a95ec0';
 
 /** The DTLS certificate fingerprint (algorithm and hex, no separators) from an SDP blob. */
 export function sdpFingerprint(sdp) {

@@ -5,7 +5,7 @@
 // by memory. Pixel edits store just the changed rectangle, so long painting sessions stay small.
 // Rapid changes of the same control (a slider drag, arrow key nudges) merge into one entry.
 
-import { opBytes } from './pixels.js';
+import { opBytes } from './pixels.js?v=c6c7a95ec0';
 
 export const MERGE_WINDOW_MS = 1200;
 

@@ -2,7 +2,7 @@
 // Magic byte checks for every format, kept apart from the codecs so the app can recognize a
 // file without loading the code that reads it (the codecs load on first use).
 
-import { startsWith } from './binary.js';
+import { startsWith } from './binary.js?v=c6c7a95ec0';
 
 export const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 export const isPng = (b) => startsWith(b, PNG_SIGNATURE);

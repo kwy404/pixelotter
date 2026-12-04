@@ -48,7 +48,7 @@
 
 Clique em **Editar junto**. A sala mostra seis palavras, um código QR e um link de convite com botão Copiar. Os três levam as mesmas palavras. O link guarda as palavras depois do sinal `#` (`app/#join=palavra-palavra-palavra-palavra-palavra-palavra`), que os navegadores nunca enviam a um servidor, e o app apaga isso da barra de endereço assim que lê.
 
-As palavras geram uma chave que sela o aperto de mão da conexão enquanto ele passa por relays MQTT públicos, então os relays só veem dados cifrados. Depois disso, tudo vai direto entre os navegadores por WebRTC, cifrado com DTLS. Cada conexão mostra seis palavras de segurança nas duas telas; quando elas batem, ninguém está no meio.
+As palavras geram uma chave que sela o aperto de mão da conexão enquanto ele passa por relays MQTT públicos, então os relays só veem dados cifrados. Depois disso, tudo vai direto entre os navegadores por WebRTC, cifrado com DTLS. Quem abre o link, lê o código ou digita as palavras entra na hora. Não há nada para confirmar nem ler de volta, porque só quem tem as palavras consegue responder o aperto de mão lacrado. Enviar uma cópia de um arquivo para um amigo funciona do mesmo jeito. Cada conexão também mostra seis palavras de segurança nas duas telas, uma verificação opcional: quando elas batem, ninguém está no meio.
 
 ## Limites honestos
 

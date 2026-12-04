@@ -2,7 +2,7 @@
 // select (a brush that grows the selection along the subject the cutout model finds, or along
 // similar colors). Shift adds, Alt subtracts, Shift and Alt intersect, like the options bar.
 
-import { connectedRegion, floodSelect } from '../../lib/mask.js';
+import { connectedRegion, floodSelect } from '../../lib/mask.js?v=c6c7a95ec0';
 
 function modeFor(app, id, p) {
   if (p.shift && p.alt) return 'intersect';

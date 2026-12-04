@@ -4,17 +4,17 @@
 // that layer's pixels or settings change. A region can be redrawn alone while painting.
 // After compositing, gray and CMYK documents are shown as they will look (soft proof).
 
-import { layerTree, isShown } from '../../lib/doc.js';
-import { canvasOp } from '../../lib/blend.js';
-import { layerMatrix, multiply, scale as scaleM } from '../../lib/geometry.js';
-import { applyAdjustments, isNeutral, normalizeAdjustments, blurPlane } from '../../lib/filters/adjust.js';
-import { combineLook } from '../../lib/filters/looks.js';
-import { runFilter, getFilter } from '../../lib/filters/registry.js';
-import { hasStyles, renderStyles } from '../../lib/styles.js';
-import { cmykConverter } from '../../lib/color/cmyk.js';
-import { makeCanvas } from './assets.js';
-import { drawText, layoutText } from './text.js';
-import { patternFor } from './patterns.js';
+import { layerTree, isShown } from '../../lib/doc.js?v=c6c7a95ec0';
+import { canvasOp } from '../../lib/blend.js?v=c6c7a95ec0';
+import { layerMatrix, multiply, scale as scaleM } from '../../lib/geometry.js?v=c6c7a95ec0';
+import { applyAdjustments, isNeutral, normalizeAdjustments, blurPlane } from '../../lib/filters/adjust.js?v=c6c7a95ec0';
+import { combineLook } from '../../lib/filters/looks.js?v=c6c7a95ec0';
+import { runFilter, getFilter } from '../../lib/filters/registry.js?v=c6c7a95ec0';
+import { hasStyles, renderStyles } from '../../lib/styles.js?v=c6c7a95ec0';
+import { cmykConverter } from '../../lib/color/cmyk.js?v=c6c7a95ec0';
+import { makeCanvas } from './assets.js?v=c6c7a95ec0';
+import { drawText, layoutText } from './text.js?v=c6c7a95ec0';
+import { patternFor } from './patterns.js?v=c6c7a95ec0';
 
 let cmyk = null;
 /** The simulated press, built on first use (it takes a moment). */

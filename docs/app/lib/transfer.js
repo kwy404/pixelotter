@@ -3,8 +3,8 @@
 // bytes with SHA-256 and sends them with the hash; the receiver hashes what arrived and only
 // accepts the file when both hashes match. Nothing is recompressed or resized on the way.
 
-import { toHex } from './bytes.js';
-import { Sha256 } from './sha256.js';
+import { toHex } from './bytes.js?v=c6c7a95ec0';
+import { Sha256 } from './sha256.js?v=c6c7a95ec0';
 
 export const MAX_FILE_BYTES = 512 * 1024 * 1024;
 

@@ -137,7 +137,7 @@ export class HostSession extends Base {
     return this.ports.size;
   }
 
-  /** Adds a guest who passed the confirmation words. Sends them the whole document. */
+  /** Adds a guest who joined with the room words. Sends them the whole document. */
   async addGuest(port, { name = 'Guest', role = 'edit' } = {}) {
     if (this.ports.size >= MAX_GUESTS) throw new Error(`A live session holds up to ${MAX_GUESTS} friends`);
     const id = `g${this.nextGuest++}`;

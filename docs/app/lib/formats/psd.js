@@ -9,10 +9,10 @@
 // short private note (`meta`, text) in a 'pxot' block that other readers skip; pixelotter keeps
 // its editable text layers in it, next to their pixels.
 
-import { FormatError, Reader, Writer, image, packBits, unpackBits, zlibInflate } from './binary.js';
-import { cmykToRgb } from '../color/cmyk.js';
-import { labToRgb } from '../color/convert.js';
-import { isPsd } from './magic.js';
+import { FormatError, Reader, Writer, image, packBits, unpackBits, zlibInflate } from './binary.js?v=c6c7a95ec0';
+import { cmykToRgb } from '../color/cmyk.js?v=c6c7a95ec0';
+import { labToRgb } from '../color/convert.js?v=c6c7a95ec0';
+import { isPsd } from './magic.js?v=c6c7a95ec0';
 
 export { isPsd };
 

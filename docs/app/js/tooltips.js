@@ -6,7 +6,7 @@
 //   data-cmd="file.save"    the description of the command (the row shows name and shortcut)
 //   title / aria-label      the name; data-tip adds a line, data-tip-key a shortcut
 
-import { keyLabel } from './commands.js';
+import { keyLabel } from './commands.js?v=c6c7a95ec0';
 
 const HOVER_MS = 450;
 const FOCUS_MS = 150;

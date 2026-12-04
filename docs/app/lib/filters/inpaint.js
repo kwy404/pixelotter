@@ -6,7 +6,7 @@
 // full resolution pixels with the matches it found, so detail stays sharp.
 // Also used by the spot healing brush and the patch tool's content aware mode.
 
-import { rng } from './core.js';
+import { rng } from './core.js?v=c6c7a95ec0';
 
 const WORK = 360;
 

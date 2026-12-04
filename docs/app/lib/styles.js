@@ -3,9 +3,9 @@
 // computed from the layer's alpha, so they follow its shape whatever it is (pixels, text or
 // shapes). renderStyles returns two RGBA buffers: what goes under the layer and what goes over.
 
-import { distanceField } from './mask.js';
-import { blurPlane } from './filters/adjust.js';
-import { blendColor } from './blend.js';
+import { distanceField } from './mask.js?v=c6c7a95ec0';
+import { blurPlane } from './filters/adjust.js?v=c6c7a95ec0';
+import { blendColor } from './blend.js?v=c6c7a95ec0';
 
 export const STYLE_DEFAULTS = Object.freeze({
   shadow: { enabled: false, color: '#000000', opacity: 0.55, angle: 120, distance: 12, size: 18, spread: 0 },

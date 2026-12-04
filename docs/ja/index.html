@@ -38,11 +38,11 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="/pixelotter/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/pixelotter/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/pixelotter/fonts/fonts.css">
+<link rel="stylesheet" href="/pixelotter/fonts/fonts.css?v=c6c7a95ec0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-<link rel="stylesheet" href="/pixelotter/site.css">
+<link rel="stylesheet" href="/pixelotter/site.css?v=c6c7a95ec0">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="/pixelotter/site.js"></script>
+<script type="module" src="/pixelotter/site.js?v=c6c7a95ec0"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"pixelotter 写真編集アプリ","alternateName":"pixelotter","description":"ブラウザとオフラインで動くレイヤー対応の写真編集アプリ。選択範囲、フィルター、PSD と TIFF、背景の削除、友だちとのライブ編集に対応します。","url":"https://kwy404.github.io/pixelotter/ja/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Photo editor","operatingSystem":"Any (web browser)","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://kwy404.github.io/pixelotter/og.png","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"pixelotter","description":"ブラウザとオフラインで動くレイヤー対応の写真編集アプリ。選択範囲、フィルター、PSD と TIFF、背景の削除、友だちとのライブ編集に対応します。","codeRepository":"https://github.com/kwy404/pixelotter","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT","url":"https://kwy404.github.io/pixelotter/ja/","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"pixelotter は無料ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。MIT ライセンスの無料のオープンソースです。アカウント、透かし、有料プランはありません。"}},{"@type":"Question","name":"写真はどこかにアップロードされますか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。ファイルを開く、編集する、保存するのはすべてブラウザの中です。ライブのルームでは、画像は参加者のブラウザどうしで直接やり取りされます。"}},{"@type":"Question","name":"PSD ファイルをオンラインで開いて保存できますか?","acceptedAnswer":{"@type":"Answer","text":"はい。レイヤー付きの PSD と PSB は、レイヤー、マスク、描画モードを保ったまま開き、PSD として保存し直せます。ほかのアプリで作ったスマートオブジェクトや編集可能なテキストはピクセルとして開きます。"}},{"@type":"Question","name":"オフラインで使えますか?","acceptedAnswer":{"@type":"Answer","text":"はい。一度アクセスすればブラウザがエディターを保存し、接続がなくても開けます。アプリとしてインストールもできます。"}},{"@type":"Question","name":"友だちと一緒に写真を編集するには?","acceptedAnswer":{"@type":"Answer","text":"一緒に編集をクリックして、6つの単語、QR コード、リンクのどれかを共有します。最大5人の友だちが同じドキュメントに入り、ライブカーソル、チャット、音声、ビデオを使えます。"}},{"@type":"Question","name":"スマートフォンでも使えますか?","acceptedAnswer":{"@type":"Answer","text":"はい。最新のスマートフォンのブラウザでエディターのすべての機能が動き、クイックモードならよく使う編集がワンタップです。"}},{"@type":"Question","name":"CMYK のプレビューは印刷に使えるほど正確ですか?","acceptedAnswer":{"@type":"Answer","text":"一般的なコート紙の印刷モデルによる近似で、ICC のカラーエンジンはありません。問題を早めに見つけるために使い、色校正の代わりにはしないでください。"}}]}</script>
@@ -284,7 +284,7 @@
     <div class="lt-head">
       <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">22A</span><span>ラボの封筒 3つの入り口</span><span class="lt-rebate-n" aria-hidden="true">23</span></p>
       <h2 id="invite-title">入り口は3つ。<em>合言葉は同じ6つの単語。</em></h2>
-      <p class="lt-sub">ルームを開けば、友だちはどの端末からでも参加できます。アカウントも、私たちのサーバーも、インストールも要りません。</p>
+      <p class="lt-sub">ルームを開けば、友だちは単語を使った瞬間にどのデバイスからでも参加できます。アカウントも確認の手順もインストールも不要です。</p>
     </div>
     <div class="lt-envelope" role="group" aria-label="共有ルームの注文封筒">
       <div class="lt-envelope-flap" aria-hidden="true"></div>
@@ -404,7 +404,7 @@
         <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></span><div><h3>ノイズを抑えた音声通話</h3><p>ブラウザのノイズ除去に加えて、ファン、キーボード、ハム音向けの独自フィルター。いつでもミュートできます。</p></div></li>
         <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8a2 2 0 0 1 2-2h3l1.5-2.5h7L17 6h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><h3>カメラ</h3><p>オンとオフを切り替え、使うマイク、カメラ、スピーカーを選べます。</p></div></li>
         <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><div><h3>画面共有</h3><p>資料や別のウィンドウをルームに見せられます。</p></div></li>
-        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><div><h3>確認用の単語</h3><p>接続ごとに6つの単語が両方の画面に出ます。一致していれば、間に誰もいません。</p></div></li>
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><div><h3>確認用の単語</h3><p>任意の確認: 接続ごとに両方の画面に6つの単語が表示されます。一致していれば、間に誰もいません。</p></div></li>
       </ul>
     </div>
   </div>

@@ -10,10 +10,10 @@
 //   { t: 'doc', props }               change name, size, background, mode, guides, frames, paths
 // Pixel operations ('asset', 'patch', 'replace') are applied by the asset store.
 
-import { BLEND_MODES } from './blend.js';
-import { normalizeAdjustments } from './filters/adjust.js';
-import { normalizeStyles } from './styles.js';
-import { normalizePath } from './paths.js';
+import { BLEND_MODES } from './blend.js?v=c6c7a95ec0';
+import { normalizeAdjustments } from './filters/adjust.js?v=c6c7a95ec0';
+import { normalizeStyles } from './styles.js?v=c6c7a95ec0';
+import { normalizePath } from './paths.js?v=c6c7a95ec0';
 
 export const DOC_FORMAT = 'pixelotter';
 export const DOC_VERSION = 1;

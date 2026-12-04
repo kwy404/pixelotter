@@ -2,8 +2,8 @@
 // marching ants. Changes go through the document as local 'sel' operations, so selecting is
 // undoable like everything else, but selections are never sent to friends in a live session.
 
-import { combineMasks, contractMask, expandMask, featherMask, invertMask, isEmptyMask, maskBounds, maskOutlines } from '../../lib/mask.js';
-import { polygonMask } from '../../lib/paths.js';
+import { combineMasks, contractMask, expandMask, featherMask, invertMask, isEmptyMask, maskBounds, maskOutlines } from '../../lib/mask.js?v=c6c7a95ec0';
+import { polygonMask } from '../../lib/paths.js?v=c6c7a95ec0';
 
 export class Selection {
   constructor(w, h) {

@@ -690,11 +690,14 @@ try {
     await b.fill('#join-word-0', words.join(' '));
     const boxes = await b.evaluate(() => [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`join-word-${i}`).value));
     check(JSON.stringify(boxes) === JSON.stringify(words), 'pasted words spread one per box');
-    await b.waitForFunction(() => document.querySelector('#confirm-words')?.dataset.words?.split(' ').length === 6, null, { timeout: 90000 });
-    const confirm = (await b.getAttribute('#confirm-words', 'data-words')).split(' ');
-    await a.waitForSelector('#confirm-word-0', { state: 'visible', timeout: 60000 });
-    await a.fill('#confirm-word-0', confirm.join(' '));
+    // nothing else to type or read back: the copy goes out as soon as the friend is in
+    const steps = new Set();
+    const seen = setInterval(async () => {
+      for (const p of [a, b]) steps.add(await p.evaluate(() => window.pixelotter.S.live.step).catch(() => ''));
+    }, 100);
     await b.waitForFunction(() => window.pixelotter.S.live.step === 'received', null, { timeout: 120000 });
+    clearInterval(seen);
+    check(![...steps].some((x) => /confirm/.test(x)) && (await a.locator('#confirm-word-0, #confirm-words').count()) === 0, 'the friend is in with the words alone, nothing to confirm');
     const sent = Buffer.from(await a.evaluate(() => [...window.pixelotter.live.pendingFile.bytes]));
     const got = await b.evaluate(() => ({ ...window.pixelotter.S.live.received, bytes: [...window.pixelotter.live.received.data] }));
     const want = await sha256(sent);

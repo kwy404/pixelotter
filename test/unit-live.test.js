@@ -4,7 +4,9 @@ import { GuestSession, HostSession, MAX_GUESTS } from '../src/session.js';
 import { Assembler, MessagePort, decodeBody, encodeBody, encodeFrames, extractBinary, restoreBinary } from '../src/wire.js';
 import { fileMessage, fileReceipt, receiveFile } from '../src/transfer.js';
 import { CodeCreator, CodeJoiner, RoomCreator } from '../src/pairing.js';
-import { confirmWords, wordsFromLink, wordsLink } from '../src/words.js';
+import { safetyWords, wordsFromLink, wordsLink } from '../src/words.js';
+import { RtcLink } from '../src/rtc.js';
+import { readFileSync } from 'node:fs';
 import { FakeBroker, MemoryEngine, portPair, randomData, tick, until } from './unit-helpers.js';
 
 describe('wire format', () => {
@@ -176,11 +178,43 @@ describe('six word pairing over relays', () => {
     joiner.stop();
   });
 
-  it('confirmation words match on both sides and differ for another certificate', () => {
+  it('safety words match on both sides and differ for another certificate', () => {
     const a = 'sha-256 aa11';
     const b = 'sha-256 bb22';
-    expect(confirmWords(a, b, 'n')).toEqual(confirmWords(b, a, 'n'));
-    expect(confirmWords(a, 'sha-256 cc33', 'n')).not.toEqual(confirmWords(a, b, 'n'));
+    expect(safetyWords(a, b, 'n')).toEqual(safetyWords(b, a, 'n'));
+    expect(safetyWords(a, 'sha-256 cc33', 'n')).not.toEqual(safetyWords(a, b, 'n'));
+  });
+});
+
+describe('joining has nothing to confirm', () => {
+  const read = (f) => readFileSync(new URL(`../docs/app/js/${f}`, import.meta.url), 'utf8');
+
+  it('the dialogs have no step to type or read back words after the invite', () => {
+    const html = read('dialogs-html.js');
+    expect(html).not.toMatch(/confirm-type|confirm-show|confirm-word-|confirm-words/);
+    expect(read('live.js')).not.toMatch(/'confirm-type'|'confirm-show'|confirmTyped/);
+    expect(read('i18n.js')).not.toMatch(/'live\.confirm|'join\.showConfirm'|'live\.typeConfirm'/);
+  });
+
+  it('a link keeps binary frames that arrive before anyone listens, in order', () => {
+    class FakeChannel {
+      constructor() {
+        this.readyState = 'connecting';
+      }
+    }
+    class FakePC {
+      createDataChannel() {
+        return new FakeChannel();
+      }
+    }
+    const link = new RtcLink({ RTCPeerConnection: FakePC });
+    link.files.onmessage({ data: 'a' });
+    link.files.onmessage({ data: 'b' });
+    const got = [];
+    link.onbinary = (d) => got.push(d);
+    link.files.onmessage({ data: 'c' });
+    expect(got).toEqual(['a', 'b', 'c']);
+    expect(typeof link.onbinary).toBe('function');
   });
 });
 

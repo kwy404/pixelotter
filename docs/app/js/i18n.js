@@ -1,10 +1,10 @@
 // Interface text in English and Brazilian Portuguese. Keys are flat ('menu.file'); the
 // translation tables for tools, commands and filters are built from shorter maps.
 
-import { FILTERS } from '../lib/filters/registry.js';
-import { BLEND_MODES } from '../lib/blend.js';
-import { LOOK_NAMES } from '../lib/filters/looks.js';
-import { HELP_EN, HELP_PT } from './help-text.js';
+import { FILTERS } from '../lib/filters/registry.js?v=c6c7a95ec0';
+import { BLEND_MODES } from '../lib/blend.js?v=c6c7a95ec0';
+import { LOOK_NAMES } from '../lib/filters/looks.js?v=c6c7a95ec0';
+import { HELP_EN, HELP_PT } from './help-text.js?v=c6c7a95ec0';
 
 const en = {
   'app.name': 'pixelotter',
@@ -67,7 +67,7 @@ const en = {
   'live.title': 'Edit together',
   'live.intro': 'Share this document with up to five friends. Everything goes straight between your browsers.',
   'live.starting': 'Opening an invite...',
-  'live.tell': 'Three ways in, all with the same six words: read the words to your friends, let a phone camera scan the code, or send the link.',
+  'live.tell': 'Three ways in, all with the same six words: read the words to your friends, let a phone camera scan the code, or send the link. Whoever uses them is in right away.',
   'live.qr': 'QR code with the invite link',
   'live.scanHint': 'The words let anyone who has them into this room until you end it or make new words. The link keeps the words after the # sign, which browsers never send to a server.',
   'send.scanHint': 'These words work once and expire in 10 minutes.',
@@ -80,15 +80,9 @@ const en = {
   'live.newWords': 'New words',
   'live.inRoom': 'In the room: {n}.',
   'live.safety': 'Safety words',
-  'live.safetyHint': 'The same six words show on both screens when nobody sits in the middle.',
+  'live.safetyHint': 'An optional check: the same six words show on both screens when nobody sits in the middle. Nothing to type.',
   'live.relays': 'Waiting on {n} public relays (they only see encrypted data).',
-  'live.typeConfirm': '{name} is connecting. Type the six words their screen shows now.',
   'live.word': 'Word {n}',
-  'live.confirm': 'Confirm',
-  'live.confirmIncomplete': 'Type all six words.',
-  'live.confirmWrong': 'Those words do not match. {left} tries left.',
-  'live.confirmRejected': 'The words did not match three times, so the connection was closed. Start again.',
-  'live.confirmRejectedPeer': 'The other person could not confirm the words, so the connection was closed.',
   'live.connected': 'Connected. Your friend is in.',
   'live.inviteMore': 'Invite another friend',
   'live.expired': 'These words expired. Make new ones.',
@@ -125,10 +119,9 @@ const en = {
   'join.button': 'Join',
   'join.incomplete': 'Six words are needed. Check the spelling of the highlighted ones.',
   'join.finding': 'Looking for your friend on the relays...',
-  'join.showConfirm': 'Tell {name} these six words, so they know it is you.',
   'join.loading': 'Receiving the document...',
   'send.title': 'Send to a friend',
-  'send.tell': 'Your friend opens the editor and picks Join with six words. Read them these words or let them scan the code.',
+  'send.tell': 'Your friend opens the link, scans the code or picks Join with six words and types them. The file goes out as soon as they are in, with nothing to confirm.',
   'send.sending': 'Sending to {name}...',
   'send.verified': 'Delivered and verified: the file arrived byte for byte (SHA-256 match).',
   'send.mismatch': 'The file did not arrive intact. Send it again.',
@@ -831,7 +824,7 @@ const pt = {
   'live.title': 'Editar junto',
   'live.intro': 'Compartilhe este documento com até cinco amigos. Tudo vai direto entre os navegadores de vocês.',
   'live.starting': 'Criando um convite...',
-  'live.tell': 'Três jeitos de entrar, todos com as mesmas seis palavras: leia as palavras para seus amigos, deixe a câmera de um celular ler o código ou envie o link.',
+  'live.tell': 'Três jeitos de entrar, todos com as mesmas seis palavras: leia as palavras para seus amigos, deixe a câmera de um celular ler o código ou envie o link. Quem usar as palavras entra na hora.',
   'live.qr': 'Código QR com o link de convite',
   'live.scanHint': 'As palavras deixam entrar nesta sala quem as tiver, até você encerrar ou gerar palavras novas. O link guarda as palavras depois do sinal #, que os navegadores nunca enviam a um servidor.',
   'send.scanHint': 'Estas palavras funcionam uma vez e expiram em 10 minutos.',
@@ -844,15 +837,9 @@ const pt = {
   'live.newWords': 'Palavras novas',
   'live.inRoom': 'Na sala: {n}.',
   'live.safety': 'Palavras de segurança',
-  'live.safetyHint': 'As mesmas seis palavras aparecem nas duas telas quando ninguém está no meio.',
+  'live.safetyHint': 'Uma verificação opcional: as mesmas seis palavras aparecem nas duas telas quando ninguém está no meio. Nada para digitar.',
   'live.relays': 'Aguardando em {n} retransmissores públicos (eles só veem dados criptografados).',
-  'live.typeConfirm': '{name} está conectando. Digite as seis palavras que aparecem na tela da pessoa agora.',
   'live.word': 'Palavra {n}',
-  'live.confirm': 'Confirmar',
-  'live.confirmIncomplete': 'Digite as seis palavras.',
-  'live.confirmWrong': 'Essas palavras não conferem. Restam {left} tentativas.',
-  'live.confirmRejected': 'As palavras não conferiram três vezes, então a conexão foi fechada. Comece de novo.',
-  'live.confirmRejectedPeer': 'A outra pessoa não conseguiu confirmar as palavras, então a conexão foi fechada.',
   'live.connected': 'Conectado. Seu amigo entrou.',
   'live.inviteMore': 'Convidar outro amigo',
   'live.expired': 'Estas palavras expiraram. Gere novas.',
@@ -889,10 +876,9 @@ const pt = {
   'join.button': 'Entrar',
   'join.incomplete': 'São necessárias seis palavras. Confira a grafia das destacadas.',
   'join.finding': 'Procurando seu amigo nos retransmissores...',
-  'join.showConfirm': 'Diga estas seis palavras para {name}, para mostrar que é você.',
   'join.loading': 'Recebendo o documento...',
   'send.title': 'Enviar para um amigo',
-  'send.tell': 'Seu amigo abre o editor e escolhe Entrar com seis palavras. Leia estas palavras ou deixe ele ler o código.',
+  'send.tell': 'Seu amigo abre o link, lê o código ou escolhe Entrar com seis palavras e digita as palavras. O arquivo sai assim que ele entra, sem nada para confirmar.',
   'send.sending': 'Enviando para {name}...',
   'send.verified': 'Entregue e verificado: o arquivo chegou byte a byte (SHA-256 confere).',
   'send.mismatch': 'O arquivo não chegou intacto. Envie de novo.',

@@ -2,19 +2,19 @@
 // helpers tools and commands share. It keeps the reactive UI store (S) in step with the
 // documents: layers, history, document info, status and selection.
 
-import { createDoc, layerTree, makeLayer, newId, isLocked } from '../lib/doc.js';
-import { apply, corners, boundsOf, layerMatrix, invert, hitTest } from '../lib/geometry.js';
-import { fromHex, rgbToHsv, toHex } from '../lib/color/convert.js';
-import { rgbToCmyk } from '../lib/color/cmyk.js';
-import { EditorDocument } from './engine/document.js';
-import { Renderer, press } from './engine/render.js';
-import { makeCanvas } from './engine/assets.js';
-import { TEXT_PRESETS, ensureFont } from './engine/text.js';
-import { patternTile } from './engine/patterns.js';
-import { PAINT_TOOLS } from './tools/paint.js';
-import { SELECT_TOOLS } from './tools/select.js';
-import { move, crop, hand, zoom, layerAt } from './tools/transform.js';
-import { CREATE_TOOLS } from './tools/create.js';
+import { createDoc, layerTree, makeLayer, newId, isLocked } from '../lib/doc.js?v=c6c7a95ec0';
+import { apply, corners, boundsOf, layerMatrix, invert, hitTest } from '../lib/geometry.js?v=c6c7a95ec0';
+import { fromHex, rgbToHsv, toHex } from '../lib/color/convert.js?v=c6c7a95ec0';
+import { rgbToCmyk } from '../lib/color/cmyk.js?v=c6c7a95ec0';
+import { EditorDocument } from './engine/document.js?v=c6c7a95ec0';
+import { Renderer, press } from './engine/render.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
+import { TEXT_PRESETS, ensureFont } from './engine/text.js?v=c6c7a95ec0';
+import { patternTile } from './engine/patterns.js?v=c6c7a95ec0';
+import { PAINT_TOOLS } from './tools/paint.js?v=c6c7a95ec0';
+import { SELECT_TOOLS } from './tools/select.js?v=c6c7a95ec0';
+import { move, crop, hand, zoom, layerAt } from './tools/transform.js?v=c6c7a95ec0';
+import { CREATE_TOOLS } from './tools/create.js?v=c6c7a95ec0';
 
 export const TOOLS = [move, ...SELECT_TOOLS, crop, ...CREATE_TOOLS.filter((t) => t.id === 'eyedropper'), ...PAINT_TOOLS.filter((t) => ['spot-heal', 'heal'].includes(t.id)), CREATE_TOOLS.find((t) => t.id === 'patch'), ...PAINT_TOOLS.filter((t) => !['spot-heal', 'heal'].includes(t.id)), ...CREATE_TOOLS.filter((t) => ['gradient', 'bucket', 'pen', 'text', 'shape'].includes(t.id)), hand, zoom];
 

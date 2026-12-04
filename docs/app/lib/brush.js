@@ -6,7 +6,7 @@
 //   stroke never exceeds its opacity, and pixels are recomputed from the originals.
 //   Retouch tools (dodge, burn, sponge, blur, sharpen, smudge, clone) change pixels dab by dab.
 
-import { luma } from './filters/adjust.js';
+import { luma } from './filters/adjust.js?v=c6c7a95ec0';
 
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const clamp255 = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);

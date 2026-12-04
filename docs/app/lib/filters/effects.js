@@ -11,8 +11,8 @@
 // Radius values are in pixels of the image they run on; the app scales them when it previews
 // a smaller copy, so the preview matches the full size result.
 
-import { blank, clamp255, copy, hexToRgb, lum, makeNoise, remap, rng, sample } from './core.js';
-import { blurImage, sharpenImage } from './adjust.js';
+import { blank, clamp255, copy, hexToRgb, lum, makeNoise, remap, rng, sample } from './core.js?v=c6c7a95ec0';
+import { blurImage, sharpenImage } from './adjust.js?v=c6c7a95ec0';
 
 export const gaussianBlur = (img, { radius = 4 } = {}) => blurImage(img, Math.max(0, radius) / 2);
 

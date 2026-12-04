@@ -2,17 +2,17 @@
 // sliders, background removal with a refine brush and feather, the sticker maker, text
 // presets, shapes and resizing to a template. Also the inline text editor and the samples.
 
-import { makeLayer, newId, findLayer } from '../lib/doc.js';
-import { LOOK_NAMES, combineLook } from '../lib/filters/looks.js';
-import { applyAdjustments, normalizeAdjustments } from '../lib/filters/adjust.js';
-import { STICKER, captionSize, fitBudget, outlineMask, stickerLayout } from '../lib/sticker.js';
-import { maskBounds } from '../lib/mask.js';
-import { MODEL, coverage } from '../lib/segment.js';
-import { imageSizeOps, canvasSizeOps } from '../lib/geometry.js';
-import { makeCanvas } from './engine/assets.js';
-import { TEXT_PRESETS, FONTS, ensureFont } from './engine/text.js';
-import { Segmenter, DOWNLOAD_MB } from './segmenter.js';
-import { openFile, download } from './files.js';
+import { makeLayer, newId, findLayer } from '../lib/doc.js?v=c6c7a95ec0';
+import { LOOK_NAMES, combineLook } from '../lib/filters/looks.js?v=c6c7a95ec0';
+import { applyAdjustments, normalizeAdjustments } from '../lib/filters/adjust.js?v=c6c7a95ec0';
+import { STICKER, captionSize, fitBudget, outlineMask, stickerLayout } from '../lib/sticker.js?v=c6c7a95ec0';
+import { maskBounds } from '../lib/mask.js?v=c6c7a95ec0';
+import { MODEL, coverage } from '../lib/segment.js?v=c6c7a95ec0';
+import { imageSizeOps, canvasSizeOps } from '../lib/geometry.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
+import { TEXT_PRESETS, FONTS, ensureFont } from './engine/text.js?v=c6c7a95ec0';
+import { Segmenter, DOWNLOAD_MB } from './segmenter.js?v=c6c7a95ec0';
+import { openFile, download } from './files.js?v=c6c7a95ec0';
 
 export function installQuick(ctx) {
   const { app, S, t, globals, ui } = ctx;

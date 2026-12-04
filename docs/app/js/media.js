@@ -2,8 +2,8 @@
 // "Strong" noise suppression worklet: high pass, spectral suppression and a voice gate), the
 // camera, screen sharing, the speaking ring, a mic test in settings, and remote playback.
 
-import { Emitter } from '../lib/emitter.js';
-import { cameraConstraints, micConstraints, usesDenoise } from '../lib/call.js';
+import { Emitter } from '../lib/emitter.js?v=c6c7a95ec0';
+import { cameraConstraints, micConstraints, usesDenoise } from '../lib/call.js?v=c6c7a95ec0';
 
 const SPEAK_LEVEL = 0.018;
 const SPEAK_HOLD = 300;
@@ -66,7 +66,7 @@ export class CallManager extends Emitter {
     const ctx = this.ensureContext();
     if (!usesDenoise({ noiseMode: this.noiseMode }) || !ctx?.audioWorklet || typeof AudioWorkletNode === 'undefined') return { raw, out: raw, chain: null };
     try {
-      this.workletReady ??= ctx.audioWorklet.addModule(new URL('./denoise-worklet.js', import.meta.url));
+      this.workletReady ??= ctx.audioWorklet.addModule(new URL('./denoise-worklet.js?v=c6c7a95ec0', import.meta.url));
       await this.workletReady;
       const src = ctx.createMediaStreamSource(raw);
       const node = new AudioWorkletNode(ctx, 'pixelotter-denoise', { processorOptions: { sensitivity: this.sensitivity } });

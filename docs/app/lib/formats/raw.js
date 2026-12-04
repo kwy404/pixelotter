@@ -4,9 +4,9 @@
 // small permissively licensed one we can ship, so pixelotter opens the largest JPEG preview the
 // camera stored in the file, which is usually full size or close to it. The app says so.
 
-import { Reader } from './binary.js';
-import { readIfds } from './tiff.js';
-import { RAW_EXTENSIONS, isRaw } from './magic.js';
+import { Reader } from './binary.js?v=c6c7a95ec0';
+import { readIfds } from './tiff.js?v=c6c7a95ec0';
+import { RAW_EXTENSIONS, isRaw } from './magic.js?v=c6c7a95ec0';
 
 export { RAW_EXTENSIONS, isRaw };
 

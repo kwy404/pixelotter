@@ -1,14 +1,14 @@
 // Tools that make things: text, shapes, the pen, gradients, the paint bucket, the patch tool
 // and the eyedropper.
 
-import { makeLayer, newId } from '../../lib/doc.js';
-import { apply, invert, layerMatrix } from '../../lib/geometry.js';
-import { fillGradient } from '../../lib/brush.js';
-import { floodSelect } from '../../lib/mask.js';
-import { seamlessPatch } from '../../lib/filters/heal.js';
-import { patchOp } from '../../lib/pixels.js';
-import { fromHex, toHex } from '../../lib/color/convert.js';
-import { hitAnchor, makePoint, moveAnchor, normalizePath, smoothHandle } from '../../lib/paths.js';
+import { makeLayer, newId } from '../../lib/doc.js?v=c6c7a95ec0';
+import { apply, invert, layerMatrix } from '../../lib/geometry.js?v=c6c7a95ec0';
+import { fillGradient } from '../../lib/brush.js?v=c6c7a95ec0';
+import { floodSelect } from '../../lib/mask.js?v=c6c7a95ec0';
+import { seamlessPatch } from '../../lib/filters/heal.js?v=c6c7a95ec0';
+import { patchOp } from '../../lib/pixels.js?v=c6c7a95ec0';
+import { fromHex, toHex } from '../../lib/color/convert.js?v=c6c7a95ec0';
+import { hitAnchor, makePoint, moveAnchor, normalizePath, smoothHandle } from '../../lib/paths.js?v=c6c7a95ec0';
 
 export const text = {
   id: 'text',

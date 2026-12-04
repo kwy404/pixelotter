@@ -3,7 +3,7 @@
 // in a live session each person's steps are shared, so everyone reads the same story. A click
 // selects the layer, a filter keeps one person, and the log exports as text.
 
-import { download } from './files.js';
+import { download } from './files.js?v=c6c7a95ec0';
 
 const MAX = 500;
 const PAINT = new Set(['brush', 'pencil']);

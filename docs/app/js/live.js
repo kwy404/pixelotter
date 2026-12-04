@@ -1,8 +1,10 @@
 // Peer to peer, with no account and no server of ours:
 //   * pairing: six words (also as a QR code and an invite link with the words in the hash)
 //     carry an encrypted WebRTC handshake through public MQTT relays; one set of words lets
-//     every friend into the room; six safety words made from both connection certificates
-//     show that nobody sits in the middle (sending a copy asks to type them);
+//     every friend into the room, and whoever opens the link, scans the code or types the
+//     words is connected at once, with nothing to confirm; six safety words made from both
+//     connection certificates show on both screens for anyone who wants to check that nobody
+//     sits in the middle;
 //   * live editing: up to five friends on one document (lib/session.js), with cursors, a
 //     follow mode, per layer locks and view only or edit roles;
 //   * talking: chat with replies, reactions and pasted images, voice with noise suppression,
@@ -12,22 +14,22 @@
 //     of their tool with the brush size, what they are doing and their selection; the people
 //     panel lists tool, layer, microphone and camera, with follow and go to cursor.
 
-import { Emitter } from '../lib/emitter.js';
-import { CodeCreator, CodeJoiner, RoomCreator, CODE_LIFETIME_MS } from '../lib/pairing.js';
-import { RtcLink, buildIceServers, STUN_SERVERS } from '../lib/rtc.js';
-import { confirmWords, resolvePhrase, wordsLink } from '../lib/words.js';
-import { sdpFingerprint } from '../lib/fingerprint.js';
-import { encodeQr, qrSvg } from '../lib/qr.js';
-import { randomId } from '../lib/bytes.js';
-import { MessagePort } from '../lib/wire.js';
-import { packAssetOps, unpackAssetOps } from '../lib/assetwire.js';
-import { encodePng, decodePng } from '../lib/formats/png.js';
-import { HostSession, GuestSession, MAX_GUESTS, touchedLayers } from '../lib/session.js';
-import { normalizeMessage, toggleReaction } from '../lib/chat.js';
-import { fileMessage, receiveFile, fileReceipt } from '../lib/transfer.js';
-import { createDoc } from '../lib/doc.js';
-import { EditorDocument } from './engine/document.js';
-import { CallManager } from './media.js';
+import { Emitter } from '../lib/emitter.js?v=c6c7a95ec0';
+import { CodeCreator, CodeJoiner, RoomCreator, CODE_LIFETIME_MS } from '../lib/pairing.js?v=c6c7a95ec0';
+import { RtcLink, buildIceServers, STUN_SERVERS } from '../lib/rtc.js?v=c6c7a95ec0';
+import { safetyWords, wordsLink } from '../lib/words.js?v=c6c7a95ec0';
+import { sdpFingerprint } from '../lib/fingerprint.js?v=c6c7a95ec0';
+import { encodeQr, qrSvg } from '../lib/qr.js?v=c6c7a95ec0';
+import { randomId } from '../lib/bytes.js?v=c6c7a95ec0';
+import { MessagePort } from '../lib/wire.js?v=c6c7a95ec0';
+import { packAssetOps, unpackAssetOps } from '../lib/assetwire.js?v=c6c7a95ec0';
+import { encodePng, decodePng } from '../lib/formats/png.js?v=c6c7a95ec0';
+import { HostSession, GuestSession, MAX_GUESTS, touchedLayers } from '../lib/session.js?v=c6c7a95ec0';
+import { normalizeMessage, toggleReaction } from '../lib/chat.js?v=c6c7a95ec0';
+import { fileMessage, receiveFile, fileReceipt } from '../lib/transfer.js?v=c6c7a95ec0';
+import { createDoc } from '../lib/doc.js?v=c6c7a95ec0';
+import { EditorDocument } from './engine/document.js?v=c6c7a95ec0';
+import { CallManager } from './media.js?v=c6c7a95ec0';
 
 /** Checks each STUN server: resolves { ok, answered: [urls] } within a few seconds. */
 export async function stunCheck(timeout = 5000) {
@@ -126,8 +128,9 @@ function portFor(link, onProgress = null) {
 }
 
 /**
- * The creator side of a pairing: words, QR, waits for the joiner, then asks the person to type
- * the confirmation words the other screen shows. Returns { link, name, words, qr, confirm }.
+ * The creator side of a one to one pairing (sending a copy): words, QR, waits for the joiner.
+ * Only a device that has the words can answer the sealed handshake, so the link is ready to
+ * use as soon as it opens: 'connected' fires with the safety words, nothing is typed.
  */
 class Invite extends Emitter {
   constructor({ name, iceServers, appUrl, kind }) {
@@ -137,7 +140,6 @@ class Invite extends Emitter {
     this.nonce = randomId(12);
     this.link = new RtcLink({ iceServers });
     this.appUrl = appUrl;
-    this.attempts = 0;
   }
 
   async start() {
@@ -157,13 +159,21 @@ class Invite extends Emitter {
     this.creator.on('status', (s) => this.emit('relays', s));
     this.link.onopen = async () => {
       this.creator.stop();
+      this.connected = true;
+      // versions before 0.4 wait for this before they go on
+      try {
+        this.link.send(JSON.stringify({ t: 'pair', ok: true }));
+      } catch {
+        // closed
+      }
+      let safety = null;
       try {
         const [local, remote] = await descriptions(this.link.pc);
-        this.expected = confirmWords(sdpFingerprint(local), sdpFingerprint(remote), this.nonce);
-        this.emit('confirm');
-      } catch (err) {
-        this.emit('error', err.message);
+        safety = safetyWords(sdpFingerprint(local), sdpFingerprint(remote), this.nonce);
+      } catch {
+        // the safety words are only a check for people who want one
       }
+      this.emit('connected', safety);
     };
     this.link.onfail = (reason) => this.emit('error', reason);
     this.words = await this.creator.start();
@@ -175,30 +185,9 @@ class Invite extends Emitter {
     return this.words;
   }
 
-  /** The person typed what the other screen shows. Returns 'ok', 'wrong' or 'rejected'. */
-  check(typed) {
-    const res = resolvePhrase(typed);
-    if (!res.ok) return 'incomplete';
-    if (res.words.join(' ') === this.expected.join(' ')) {
-      this.link.send(JSON.stringify({ t: 'pair', ok: true }));
-      return 'ok';
-    }
-    this.attempts++;
-    if (this.attempts >= 3) {
-      try {
-        this.link.send(JSON.stringify({ t: 'pair', ok: false }));
-      } catch {
-        // closed
-      }
-      this.stop();
-      return 'rejected';
-    }
-    return 'wrong';
-  }
-
   stop() {
     this.creator?.stop();
-    if (!this.confirmed) this.link.close();
+    if (!this.handedOver) this.link.close();
   }
 }
 
@@ -250,7 +239,7 @@ class Room extends Emitter {
       this.pending.delete(id);
       try {
         const [local, remote] = await descriptions(link.pc);
-        const safety = confirmWords(sdpFingerprint(local), sdpFingerprint(remote), p.nonce);
+        const safety = safetyWords(sdpFingerprint(local), sdpFingerprint(remote), p.nonce);
         this.emit('guest', { link, name: p.peerName, safety });
       } catch (err) {
         console.warn('a guest connection failed', err);
@@ -275,7 +264,7 @@ class Room extends Emitter {
   }
 }
 
-/** The joiner side: types or scans the words, shows confirmation words, waits for the OK. */
+/** The joiner side: types or scans the words and is connected as soon as the link opens. */
 class Join extends Emitter {
   constructor({ name, iceServers }) {
     super();
@@ -293,22 +282,13 @@ class Join extends Emitter {
       this.link.polite = true;
       this.link.onopen = async () => {
         this.joiner.stop();
+        this.emit('paired');
         try {
           const [local, remote] = await descriptions(this.link.pc);
-          this.shown = confirmWords(sdpFingerprint(local), sdpFingerprint(remote), msg.nonce.slice(0, 64));
-          this.emit('confirm', this.shown);
-        } catch (err) {
-          this.emit('error', err.message);
-        }
-      };
-      this.link.onmessage = (text) => {
-        let m;
-        try {
-          m = JSON.parse(text);
+          this.emit('safety', safetyWords(sdpFingerprint(local), sdpFingerprint(remote), msg.nonce.slice(0, 64)));
         } catch {
-          return;
+          // the safety words are only a check for people who want one
         }
-        if (m.t === 'pair') this.emit(m.ok ? 'paired' : 'rejected');
       };
       this.link.onfail = (reason) => this.emit('error', reason);
       try {
@@ -408,11 +388,11 @@ export class Live extends Emitter {
     this.invite?.stop();
     const inv = new Invite({ name: this.name, iceServers: this.iceServers, appUrl: this.appUrl, kind });
     this.invite = inv;
-    this.set({ step: 'starting', error: null, words: [], qr: '', confirmError: null });
+    this.set({ step: 'starting', error: null, words: [], qr: '' });
     inv.on('relays', (s) => this.set({ relays: s.connected.length }));
     inv.on('expired', () => this.invite === inv && this.set({ step: 'expired' }));
     inv.on('error', (e) => this.invite === inv && this.set({ step: 'failed', error: String(e) }));
-    inv.on('confirm', () => this.invite === inv && this.set({ step: 'confirm-type', peerName: inv.peerName }));
+    inv.on('connected', (safety) => this.invite === inv && this.connected(inv, safety));
     try {
       const words = await inv.start();
       if (this.invite !== inv) return;
@@ -422,18 +402,12 @@ export class Live extends Emitter {
     }
   }
 
-  /** The host or sender typed the confirmation words. */
-  async confirmTyped(typed) {
-    const inv = this.invite;
-    if (!inv) return;
-    const r = inv.check(typed);
-    if (r === 'incomplete') return this.set({ confirmError: this.app.t('live.confirmIncomplete') });
-    if (r === 'wrong') return this.set({ confirmError: this.app.t('live.confirmWrong', { left: 3 - inv.attempts }) });
-    if (r === 'rejected') return this.set({ step: 'failed', error: this.app.t('live.confirmRejected') });
-    inv.confirmed = true;
+  /** The friend opened the link or typed the words: the copy goes out, nothing to confirm. */
+  async connected(inv, safety) {
+    inv.handedOver = true;
     this.invite = null;
     if (inv.kind === 'send') return this.sendOverLink(inv.link, inv.peerName);
-    await this.addGuest(inv.link, inv.peerName);
+    await this.addGuest(inv.link, inv.peerName, safety);
     this.set({ step: 'live' });
   }
 
@@ -478,6 +452,7 @@ export class Live extends Emitter {
     room.on('relays', (s) => this.set({ relays: s.connected.length }));
     room.on('guest', async ({ link, name, safety }) => {
       if (this.room !== room) return link.close();
+      // nothing to confirm: this only lets versions before 0.4 go on
       try {
         link.send(JSON.stringify({ t: 'pair', ok: true }));
       } catch {
@@ -582,15 +557,16 @@ export class Live extends Emitter {
     const j = new Join({ name: this.name, iceServers: this.iceServers });
     this.joining = j;
     this.set({ mode: 'joining', step: 'joining', error: null });
-    j.on('confirm', (shown) => this.set({ step: 'confirm-show', shownWords: shown, peerName: j.peerName }));
-    j.on('rejected', () => this.set({ step: 'failed', error: app.t('live.confirmRejectedPeer') }));
     j.on('timeout', () => this.set({ step: 'failed', error: app.t('live.noPeer') }));
     j.on('error', (e) => this.set({ step: 'failed', error: String(e) }));
     j.on('paired', () => {
       this.joining = null;
-      if (j.shown) this.safety.set('host', j.shown);
       if (j.kind === 'send') this.receiveOverLink(j.link, j.peerName);
       else this.becomeGuest(j.link, j.peerName);
+    });
+    j.on('safety', (words) => {
+      this.safety.set('host', words);
+      if (this.peers.length) this.syncPeers(this.peers);
     });
     try {
       await j.start(words);

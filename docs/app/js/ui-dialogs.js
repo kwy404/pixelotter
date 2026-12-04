@@ -3,25 +3,25 @@
 // layer styles, fill, stroke, selection changes, color range, refine edge, content aware fill,
 // liquify, guides, settings, shortcuts, about, and the confirm and prompt helpers.
 
-import { createDoc, newId, findLayer } from '../lib/doc.js';
-import { FORMATS, WRITABLE } from '../lib/formats/index.js';
-import { getFilter, defaults as filterDefaults, normalizeParams, runFilter } from '../lib/filters/registry.js';
-import { curveTable } from '../lib/filters/tone.js';
-import { STYLE_DEFAULTS, normalizeStyles } from '../lib/styles.js';
-import { imageSizeOps, canvasSizeOps } from '../lib/geometry.js';
-import { patchOp } from '../lib/pixels.js';
-import { contentAwareFill } from '../lib/filters/inpaint.js';
-import { createField, dab, applyField, isIdentity } from '../lib/filters/liquify.js';
-import { expandMask, contractMask, featherMask, connectedRegion } from '../lib/mask.js';
-import { fromHex } from '../lib/color/convert.js';
-import { MODEL, RUNTIME } from '../lib/segment.js';
-import { EditorDocument } from './engine/document.js';
-import { makeCanvas } from './engine/assets.js';
-import { exportDocument, saveExport, saveProject } from './files.js';
-import { filterLayerOps } from './commands.js';
-import { press } from './engine/render.js';
-import { comboOf, keyLabel, MENUS } from './commands.js';
-import { stunCheck } from './live.js';
+import { createDoc, newId, findLayer } from '../lib/doc.js?v=c6c7a95ec0';
+import { FORMATS, WRITABLE } from '../lib/formats/index.js?v=c6c7a95ec0';
+import { getFilter, defaults as filterDefaults, normalizeParams, runFilter } from '../lib/filters/registry.js?v=c6c7a95ec0';
+import { curveTable } from '../lib/filters/tone.js?v=c6c7a95ec0';
+import { STYLE_DEFAULTS, normalizeStyles } from '../lib/styles.js?v=c6c7a95ec0';
+import { imageSizeOps, canvasSizeOps } from '../lib/geometry.js?v=c6c7a95ec0';
+import { patchOp } from '../lib/pixels.js?v=c6c7a95ec0';
+import { contentAwareFill } from '../lib/filters/inpaint.js?v=c6c7a95ec0';
+import { createField, dab, applyField, isIdentity } from '../lib/filters/liquify.js?v=c6c7a95ec0';
+import { expandMask, contractMask, featherMask, connectedRegion } from '../lib/mask.js?v=c6c7a95ec0';
+import { fromHex } from '../lib/color/convert.js?v=c6c7a95ec0';
+import { MODEL, RUNTIME } from '../lib/segment.js?v=c6c7a95ec0';
+import { EditorDocument } from './engine/document.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
+import { exportDocument, saveExport, saveProject } from './files.js?v=c6c7a95ec0';
+import { filterLayerOps } from './commands.js?v=c6c7a95ec0';
+import { press } from './engine/render.js?v=c6c7a95ec0';
+import { comboOf, keyLabel, MENUS } from './commands.js?v=c6c7a95ec0';
+import { stunCheck } from './live.js?v=c6c7a95ec0';
 
 export const PRESETS = [
   { id: 'post', w: 1080, h: 1080, dpi: 72 },
@@ -132,7 +132,7 @@ export function installDialogs(ctx) {
   ui.revert = async (edoc) => {
     const ok = await ui.confirm(t('revert.title'), t('revert.text'));
     if (!ok) return;
-    const { unpackProject } = await import('../lib/project.js');
+    const { unpackProject } = await import('../lib/project.js?v=c6c7a95ec0');
     const bytes = edoc.file.saved;
     if (!bytes) return;
     const p = unpackProject(bytes);

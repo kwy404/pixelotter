@@ -238,11 +238,6 @@ export const DIALOGS_HTML = `
       <p class="hint" v-show="S.live.mode === 'host'">{ $t('live.inRoom', { n: Math.max(0, (S.live.peers || []).length - 1) }) } <button type="button" class="btn btn-xs btn-ghost" @click="newRoomWords()" data-action="new-words">{ $t('live.newWords') }</button></p>
       <p class="hint">{ $t('live.relays', { n: S.live.relays || 0 }) } <span v-show="S.stun.checked">{ S.stun.ok ? $t('stun.ok') : $t('stun.blocked') }</span></p>
     </div>
-    <div class="pair" v-show="S.live.step === 'confirm-type'">
-      <p>{ $t('live.typeConfirm', { name: S.live.peerName || '' }) }</p>
-      <form class="word-inputs" @submit.prevent="confirmWords()" id="confirm-form"><input v-for="i in [0,1,2,3,4,5]" :key="i" class="input input-sm" :id="'confirm-word-' + i" autocomplete="off" autocapitalize="none" spellcheck="false" :aria-label="$t('live.word', { n: i + 1 })" @paste="pasteWords($event, 'confirm-word-')" @input="wordTyped($event, i, 'confirm-word-')"><button class="btn btn-primary btn-sm" type="submit" id="confirm-btn">{ $t('live.confirm') }</button></form>
-      <p class="error-text" v-show="S.live.confirmError" role="alert" id="confirm-error">{ S.live.confirmError }</p>
-    </div>
     <div class="pair" v-show="S.live.step === 'live'"><p class="ok-line"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ $t('live.connected') }</p><button type="button" class="btn btn-sm btn-soft" @click="inviteMore()">{ $t('live.inviteMore') }</button></div>
     <div class="pair" v-show="S.live.step === 'sending'"><span class="spinner spinner-ring spinner-sm"></span>{ $t('send.sending', { name: S.live.peerName || '' }) }</div>
     <div class="pair" v-show="S.live.step === 'sent'" id="send-result"><p class="ok-line" v-show="S.live.sendState === 'verified'"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield"/></svg>{ $t('send.verified') }</p><p class="error-text" v-show="S.live.sendState === 'mismatch'">{ $t('send.mismatch') }</p><code class="hash">{ S.live.sha256 }</code></div>
@@ -259,10 +254,6 @@ export const DIALOGS_HTML = `
       <p class="error-text" v-show="S.dlg.join.error" role="alert">{ S.dlg.join.error }</p>
     </div>
     <div class="pair" v-show="S.live.step === 'joining'"><span class="spinner spinner-ring spinner-sm"></span>{ $t('join.finding') }</div>
-    <div class="pair" v-show="S.live.step === 'confirm-show'" id="confirm-show">
-      <p>{ $t('join.showConfirm', { name: S.live.peerName || '' }) }</p>
-      <ol class="word-tiles big" id="confirm-words" :data-words="(S.live.shownWords || []).join(' ')"><li v-for="(w, i) in (S.live.shownWords || [])" :key="i"><span>{ i + 1 }</span>{ w }</li></ol>
-    </div>
     <div class="pair" v-show="S.live.step === 'loading'"><span class="spinner spinner-ring spinner-sm"></span>{ $t('join.loading') }</div>
     <div class="pair" v-show="S.live.step === 'receiving'"><span class="spinner spinner-ring spinner-sm"></span>{ $t('receive.waiting', { name: S.live.peerName || '' }) }</div>
     <div class="pair" v-show="S.live.step === 'received'" id="receive-result">

@@ -6,9 +6,9 @@
 // The reader pulls image XObjects out of simple PDFs (like the ones we write). Any other PDF is
 // rendered page by page in the browser with pdf.js, loaded on demand (see the app's codecs).
 
-import { FormatError, ascii, zlibDeflate, zlibInflate } from './binary.js';
-import { cmykToRgb } from '../color/cmyk.js';
-import { isPdf } from './magic.js';
+import { FormatError, ascii, zlibDeflate, zlibInflate } from './binary.js?v=c6c7a95ec0';
+import { cmykToRgb } from '../color/cmyk.js?v=c6c7a95ec0';
+import { isPdf } from './magic.js?v=c6c7a95ec0';
 
 export { isPdf };
 

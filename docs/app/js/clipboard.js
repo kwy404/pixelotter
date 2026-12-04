@@ -9,9 +9,9 @@
 //   other text                   a text layer in the current text style
 // With no document open, a pasted image becomes a new document. Drag and drop works the same.
 
-import { makeLayer, newId } from '../lib/doc.js';
-import { decodeForPlace } from './files.js';
-import { makeCanvas } from './engine/assets.js';
+import { makeLayer, newId } from '../lib/doc.js?v=c6c7a95ec0';
+import { decodeForPlace } from './files.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
 
 const HEX = /^\s*#?([0-9a-f]{6}|[0-9a-f]{3})\s*$/i;
 const LAYERED = /\.(psd|psb|tif|tiff)$/i;

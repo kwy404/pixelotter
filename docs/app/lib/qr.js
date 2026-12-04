@@ -3,7 +3,7 @@
 // error correction levels L, M, Q and H, Reed-Solomon codes over GF(256), all eight masks
 // scored with the standard penalty rules. No dependencies.
 
-import { utf8 } from './bytes.js';
+import { utf8 } from './bytes.js?v=c6c7a95ec0';
 
 export const ECC = {
   L: { ordinal: 0, formatBits: 1 },

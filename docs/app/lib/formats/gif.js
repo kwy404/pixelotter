@@ -3,9 +3,9 @@
 // transparency, so an animated GIF opens as one full layer per frame with its delay. Writing
 // quantizes to a shared 256 color palette (median cut, dithered) and LZW compresses each frame.
 
-import { FormatError, Reader, Writer, image } from './binary.js';
-import { mapToPalette, medianCut } from './quantize.js';
-import { isGif } from './magic.js';
+import { FormatError, Reader, Writer, image } from './binary.js?v=c6c7a95ec0';
+import { mapToPalette, medianCut } from './quantize.js?v=c6c7a95ec0';
+import { isGif } from './magic.js?v=c6c7a95ec0';
 
 export { isGif };
 

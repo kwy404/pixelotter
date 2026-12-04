@@ -84,7 +84,7 @@
   "invite": {
     "rebate": "Envelope do laboratório 3 entradas",
     "title": "Três jeitos de entrar. *As mesmas seis palavras.*",
-    "sub": "Abra uma sala e seus amigos entram de qualquer aparelho. Sem conta, sem servidor nosso, nada para instalar.",
+    "sub": "Abra uma sala e seus amigos entram de qualquer aparelho assim que usam as palavras. Sem conta, nada para confirmar, nada para instalar.",
     "envelope": "Envelope de pedido de uma sala compartilhada",
     "words": { "t": "Seis palavras", "d": "Leia em voz alta ou cole onde quiser. As quatro primeiras letras de cada palavra já bastam." },
     "qr": { "t": "Um código QR", "d": "A câmera do celular abre a sala na hora." },
@@ -104,7 +104,7 @@
       { "t": "Voz com supressão de ruído", "d": "A limpeza do navegador mais o nosso filtro para ventilador, teclado e zumbido. Silencie quando quiser." },
       { "t": "Câmera", "d": "Ligue ou desligue e escolha o microfone, a câmera e a caixa de som." },
       { "t": "Compartilhar a tela", "d": "Mostre uma referência ou outra janela para a sala." },
-      { "t": "Palavras de segurança", "d": "Cada conexão mostra seis palavras nas duas telas. Se forem iguais, ninguém está no meio." }
+      { "t": "Palavras de segurança", "d": "Uma verificação opcional: cada conexão mostra seis palavras nas duas telas. Se forem iguais, ninguém está no meio." }
     ]
   },
   "formats": {

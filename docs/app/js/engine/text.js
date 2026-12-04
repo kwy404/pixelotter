@@ -1,8 +1,8 @@
 // Text layers: font presets (open license fonts, fetched once and cached for offline use by the
 // service worker), measuring, and drawing with outline, shadow, curved text and bubbles.
 
-import { layoutArc, splitLines } from '../../lib/textlayout.js';
-import { makeCanvas } from './assets.js';
+import { layoutArc, splitLines } from '../../lib/textlayout.js?v=c6c7a95ec0';
+import { makeCanvas } from './assets.js?v=c6c7a95ec0';
 
 /** Font families offered in the text tools. All are SIL Open Font License fonts. */
 export const FONTS = [

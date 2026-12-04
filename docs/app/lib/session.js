@@ -14,7 +14,7 @@
 //   engine.layerOf(asset)  the id of the layer that owns a pixel asset, or null
 //   engine.hasLayer(id)    whether a layer exists
 
-import { Emitter } from './emitter.js';
+import { Emitter } from './emitter.js?v=c6c7a95ec0';
 
 export const MAX_GUESTS = 5;
 export const ROLES = Object.freeze(['view', 'edit']);
@@ -138,7 +138,7 @@ export class HostSession extends Base {
     return this.ports.size;
   }
 
-  /** Adds a guest who passed the confirmation words. Sends them the whole document. */
+  /** Adds a guest who joined with the room words. Sends them the whole document. */
   async addGuest(port, { name = 'Guest', role = 'edit' } = {}) {
     if (this.ports.size >= MAX_GUESTS) throw new Error(`A live session holds up to ${MAX_GUESTS} friends`);
     const id = `g${this.nextGuest++}`;

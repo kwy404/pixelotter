@@ -2,7 +2,7 @@
 // One tap looks: named sets of adjustments. A look is applied on top of the layer's own
 // adjustments, so a look and manual tweaks combine, and switching looks keeps the tweaks.
 
-import { ADJUSTMENT_KEYS, ADJUSTMENTS, normalizeAdjustments } from './adjust.js';
+import { ADJUSTMENT_KEYS, ADJUSTMENTS, normalizeAdjustments } from './adjust.js?v=c6c7a95ec0';
 
 export const LOOKS = Object.freeze({
   none: {},

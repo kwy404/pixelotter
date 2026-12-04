@@ -1,8 +1,8 @@
 // Generated from src/formats/tga.js by scripts/build-app.mjs. Edit the source, not this copy.
 // TGA (read and write) and the Netpbm family (PBM, PGM, PPM and PAM, read only).
 
-import { FormatError, Reader, Writer, image } from './binary.js';
-import { isPnm, looksLikeTga } from './magic.js';
+import { FormatError, Reader, Writer, image } from './binary.js?v=c6c7a95ec0';
+import { isPnm, looksLikeTga } from './magic.js?v=c6c7a95ec0';
 
 export { isPnm, looksLikeTga };
 

@@ -3,11 +3,11 @@
 // safety words, people and roles, follow mode, chat with replies, reactions and pasted images,
 // and the call with mute, camera, screen sharing, device pickers and video tiles.
 
-import { resolvePhrase, resolveWord, splitPhrase, suggestWords, wordsFromLink } from '../lib/words.js';
-import { Live } from './live.js';
-import { PEER_COLORS } from '../lib/session.js';
-import { download } from './files.js';
-import { openFile } from './files.js';
+import { resolvePhrase, resolveWord, splitPhrase, suggestWords, wordsFromLink } from '../lib/words.js?v=c6c7a95ec0';
+import { Live } from './live.js?v=c6c7a95ec0';
+import { PEER_COLORS } from '../lib/session.js?v=c6c7a95ec0';
+import { download } from './files.js?v=c6c7a95ec0';
+import { openFile } from './files.js?v=c6c7a95ec0';
 
 export function installLive(ctx) {
   const { app, S, t, globals, ui } = ctx;
@@ -107,7 +107,7 @@ export function installLive(ctx) {
   };
   const read = (prefix) => [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`${prefix}${i}`)?.value ?? '');
   const box = (prefix, i) => document.getElementById(`${prefix}${i}`);
-  const submitFor = (prefix) => (prefix === 'join-word-' ? globals.joinWords : globals.confirmWords);
+  const submitFor = () => globals.joinWords;
 
   // Puts a pasted phrase, invite text or link into the boxes, one word per box, starting at the
   // first box for a whole phrase. Phone keyboards insert clipboard text with an input event and
@@ -159,7 +159,6 @@ export function installLive(ctx) {
     if (!(await ui.ensureName())) return;
     await live.join(res.words);
   };
-  globals.confirmWords = () => live.confirmTyped(read('confirm-word-'));
   // the join dialog closes by itself once the shared document is open
   const watch = setInterval(() => {
     if (S.live.step === 'live' && live.mode === 'guest') ui.closeDialog('dlg-join');

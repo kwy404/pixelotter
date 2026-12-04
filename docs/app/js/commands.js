@@ -2,15 +2,15 @@
 // Select, Filter, View, Window, Help) are built from MENUS; shortcuts are shown next to each
 // item and handled in one place. Commands that need input open a dialog through `ui`.
 
-import { makeLayer, newId, findLayer, subtree, indexOf, isLocked } from '../lib/doc.js';
-import { patchOp } from '../lib/pixels.js';
-import { cropOps, flipCanvasOps, rotateCanvasOps, layerMatrix, invert, apply, corners, boundsOf } from '../lib/geometry.js';
-import { FILTERS, FILTER_GROUPS, getFilter, runFilter, defaults as filterDefaults } from '../lib/filters/registry.js';
-import { autoEnhance } from '../lib/filters/adjust.js';
-import { maskBounds, invertMask } from '../lib/mask.js';
-import { flatten as flatPath, polygonMask } from '../lib/paths.js';
-import { makeCanvas } from './engine/assets.js';
-import { definePattern } from './engine/patterns.js';
+import { makeLayer, newId, findLayer, subtree, indexOf, isLocked } from '../lib/doc.js?v=c6c7a95ec0';
+import { patchOp } from '../lib/pixels.js?v=c6c7a95ec0';
+import { cropOps, flipCanvasOps, rotateCanvasOps, layerMatrix, invert, apply, corners, boundsOf } from '../lib/geometry.js?v=c6c7a95ec0';
+import { FILTERS, FILTER_GROUPS, getFilter, runFilter, defaults as filterDefaults } from '../lib/filters/registry.js?v=c6c7a95ec0';
+import { autoEnhance } from '../lib/filters/adjust.js?v=c6c7a95ec0';
+import { maskBounds, invertMask } from '../lib/mask.js?v=c6c7a95ec0';
+import { flatten as flatPath, polygonMask } from '../lib/paths.js?v=c6c7a95ec0';
+import { makeCanvas } from './engine/assets.js?v=c6c7a95ec0';
+import { definePattern } from './engine/patterns.js?v=c6c7a95ec0';
 
 const isMac = /Mac|iPhone|iPad/.test(globalThis.navigator?.platform ?? '');
 export const MOD = isMac ? 'Cmd' : 'Ctrl';

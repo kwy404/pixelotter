@@ -48,7 +48,7 @@
 
 Click **Edit together**. The room shows six words, a QR code and an invite link with a Copy button. All three carry the same words. The link keeps them after the `#` sign (`app/#join=word-word-word-word-word-word`), which browsers never send to any server, and the app clears it from the address bar as soon as it reads it.
 
-The words derive a key that seals the connection handshake while it passes through public MQTT relays, so the relays only see encrypted data. After that, everything goes straight between the browsers over WebRTC, encrypted with DTLS. Each connection shows six safety words on both screens; when they match, nobody sits in the middle.
+The words derive a key that seals the connection handshake while it passes through public MQTT relays, so the relays only see encrypted data. After that, everything goes straight between the browsers over WebRTC, encrypted with DTLS. Whoever opens the link, scans the code or types the words is in right away. There is nothing to confirm or read back, because only someone who has the words can answer the sealed handshake. Sending a copy of a file to a friend works the same way. Each connection also shows six safety words on both screens, an optional check: when they match, nobody sits in the middle.
 
 ## Honest limits
 

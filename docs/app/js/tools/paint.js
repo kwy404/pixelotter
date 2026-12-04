@@ -3,12 +3,12 @@
 // target layer's pixels, show every dab at once, and record one patch operation when the
 // stroke ends (so undo, autosave and friends in a live session get exactly what changed).
 
-import { Stroke, brushTip, dabPositions } from '../../lib/brush.js';
-import { seamlessPatch } from '../../lib/filters/heal.js';
-import { contentAwareFill } from '../../lib/filters/inpaint.js';
-import { patchOp } from '../../lib/pixels.js';
-import { apply, invert, layerMatrix } from '../../lib/geometry.js';
-import { fromHex } from '../../lib/color/convert.js';
+import { Stroke, brushTip, dabPositions } from '../../lib/brush.js?v=c6c7a95ec0';
+import { seamlessPatch } from '../../lib/filters/heal.js?v=c6c7a95ec0';
+import { contentAwareFill } from '../../lib/filters/inpaint.js?v=c6c7a95ec0';
+import { patchOp } from '../../lib/pixels.js?v=c6c7a95ec0';
+import { apply, invert, layerMatrix } from '../../lib/geometry.js?v=c6c7a95ec0';
+import { fromHex } from '../../lib/color/convert.js?v=c6c7a95ec0';
 
 const MARGIN = 192;
 

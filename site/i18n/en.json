@@ -84,7 +84,7 @@
   "invite": {
     "rebate": "Lab envelope 3 ways in",
     "title": "Three ways in. *The same six words.*",
-    "sub": "Open a room and your friends join from any device. No account, no server of ours, nothing to install.",
+    "sub": "Open a room and your friends join from any device the moment they use the words. No account, nothing to confirm, nothing to install.",
     "envelope": "Order envelope for a shared room",
     "words": { "t": "Six words", "d": "Read them out loud or paste them anywhere. The first four letters of each word are enough." },
     "qr": { "t": "A QR code", "d": "A phone camera opens the room straight away." },
@@ -104,7 +104,7 @@
       { "t": "Voice with noise suppression", "d": "The browser cleanup plus our own filter for fans, keys and hum. Mute any time." },
       { "t": "Camera", "d": "Turn it on or off, and pick the microphone, camera and speaker you want." },
       { "t": "Screen sharing", "d": "Show a reference or another window to the room." },
-      { "t": "Safety words", "d": "Each connection shows six words on both screens. When they match, nobody sits in the middle." }
+      { "t": "Safety words", "d": "An optional check: each connection shows six words on both screens. When they match, nobody sits in the middle." }
     ]
   },
   "formats": {

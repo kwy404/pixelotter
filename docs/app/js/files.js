@@ -3,12 +3,12 @@
 // demand), the File System Access API where the browser has it (so Save writes back to the same
 // file), and a plain download everywhere else.
 
-import { decode, encode, FORMATS, sniff } from '../lib/formats/index.js';
-import { isProject, packProject, projectFileName, unpackProject, PROJECT_EXT } from '../lib/project.js';
-import { createDoc, makeLayer, newId } from '../lib/doc.js';
-import { EditorDocument } from './engine/document.js';
-import { makeCanvas, canvasToBlob } from './engine/assets.js';
-import { press } from './engine/render.js';
+import { decode, encode, FORMATS, sniff } from '../lib/formats/index.js?v=c6c7a95ec0';
+import { isProject, packProject, projectFileName, unpackProject, PROJECT_EXT } from '../lib/project.js?v=c6c7a95ec0';
+import { createDoc, makeLayer, newId } from '../lib/doc.js?v=c6c7a95ec0';
+import { EditorDocument } from './engine/document.js?v=c6c7a95ec0';
+import { makeCanvas, canvasToBlob } from './engine/assets.js?v=c6c7a95ec0';
+import { press } from './engine/render.js?v=c6c7a95ec0';
 
 export const PDFJS = { version: '4.10.38', base: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/', license: 'Apache-2.0' };
 

@@ -1,9 +1,9 @@
 // Right click, long press and Menu key (or Shift+F10) menus for the canvas, the layers list,
 // chat messages and people in the room, built on the one menu component in context-menu.js.
 
-import { ContextMenu, bindContextMenu } from './context-menu.js';
-import { BLEND_MODES } from '../lib/blend.js';
-import { findLayer } from '../lib/doc.js';
+import { ContextMenu, bindContextMenu } from './context-menu.js?v=c6c7a95ec0';
+import { BLEND_MODES } from '../lib/blend.js?v=c6c7a95ec0';
+import { findLayer } from '../lib/doc.js?v=c6c7a95ec0';
 
 const PAINT = new Set(['brush', 'pencil', 'eraser', 'clone', 'spot-heal', 'heal', 'dodge', 'burn', 'sponge', 'blur', 'sharpen', 'smudge']);
 const SELECT = new Set(['marquee', 'marquee-ellipse', 'lasso', 'lasso-poly', 'wand', 'quick-select']);

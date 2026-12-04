@@ -4,9 +4,9 @@
 // header (or 24 bit when opaque). ICO reads every entry (PNG or BMP) and opens the largest one;
 // it writes PNG entries at several sizes.
 
-import { FormatError, Reader, Writer, image } from './binary.js';
-import { decodePng, encodePng, isPng } from './png.js';
-import { isBmp, isIco } from './magic.js';
+import { FormatError, Reader, Writer, image } from './binary.js?v=c6c7a95ec0';
+import { decodePng, encodePng, isPng } from './png.js?v=c6c7a95ec0';
+import { isBmp, isIco } from './magic.js?v=c6c7a95ec0';
 
 export { isBmp, isIco };
 

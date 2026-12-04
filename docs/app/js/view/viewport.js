@@ -3,7 +3,7 @@
 // friends in a live session. Pointer, pen, touch (pinch to zoom, two finger pan), wheel and
 // keyboard input are turned into document coordinates and handed to the current tool.
 
-import { makeCanvas } from '../engine/assets.js';
+import { makeCanvas } from '../engine/assets.js?v=c6c7a95ec0';
 
 const DPR = () => globalThis.devicePixelRatio || 1;
 const SVG = 'http://www.w3.org/2000/svg';

@@ -1,7 +1,7 @@
 // Patterns for pattern fills, the paint bucket and the pattern overlay: drawn in code, tiling,
 // in the muted darkroom palette. Users can also define a pattern from a selection.
 
-import { makeCanvas } from './assets.js';
+import { makeCanvas } from './assets.js?v=c6c7a95ec0';
 
 const custom = new Map();
 

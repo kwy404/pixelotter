@@ -2,8 +2,8 @@
 // the ratio, Alt scales from the center), crop with ratio presets and straightening, the hand
 // and the zoom tools.
 
-import { handlePoints, hitTest, layerBounds, resizeByHandle, rotationFromDrag, cropOps, normalizeAngle, straightenScale } from '../../lib/geometry.js';
-import { isLocked, subtree } from '../../lib/doc.js';
+import { handlePoints, hitTest, layerBounds, resizeByHandle, rotationFromDrag, cropOps, normalizeAngle, straightenScale } from '../../lib/geometry.js?v=c6c7a95ec0';
+import { isLocked, subtree } from '../../lib/doc.js?v=c6c7a95ec0';
 
 const HANDLE_PX = 7;
 

@@ -114,11 +114,11 @@ export function resolvePhrase(parts, count = WORD_COUNT) {
 export const phraseOf = (words) => words.map(normalizeWord).join(' ');
 
 /**
- * Six confirmation words for one connection, the same on both devices: a hash of both DTLS
+ * Six safety words for one connection, the same on both devices: a hash of both DTLS
  * certificate fingerprints (sorted) and the session nonce. A device that joined with a code it
  * saw over someone's shoulder has its own certificate, so it gets different words.
  */
-export function confirmWords(fingerprintA, fingerprintB, nonce) {
+export function safetyWords(fingerprintA, fingerprintB, nonce) {
   if (!fingerprintA || !fingerprintB || !nonce) throw new Error('Missing fingerprint or nonce');
   const parts = [String(fingerprintA), String(fingerprintB)].sort();
   const digest = new Sha256().update(utf8(`pixelotter confirm v1|${parts[0]}|${parts[1]}|${nonce}`)).digest();

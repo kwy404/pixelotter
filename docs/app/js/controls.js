@@ -9,7 +9,7 @@
 // same events a browser would fire. The popups open in the top layer, so they also work over
 // modal dialogs.
 
-import { fromHex, hsvToRgb, rgbToHsv, toHex } from '../lib/color/convert.js';
+import { fromHex, hsvToRgb, rgbToHsv, toHex } from '../lib/color/convert.js?v=c6c7a95ec0';
 
 let uid = 0;
 const nextId = (p) => `${p}-${++uid}`;

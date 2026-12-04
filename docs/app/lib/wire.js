@@ -9,7 +9,7 @@
 // The body is: uint32 JSON length, the JSON (binary values replaced by { $b: n }), then each
 // binary value as uint32 length plus bytes. Large bodies are compressed with deflate-raw.
 
-import { concatBytes, fromUtf8, utf8 } from './bytes.js';
+import { concatBytes, fromUtf8, utf8 } from './bytes.js?v=c6c7a95ec0';
 
 export const FRAME_BYTES = 60 * 1024;
 // messages of at least this many frames report their progress (about half a megabyte)

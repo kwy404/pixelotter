@@ -4,8 +4,8 @@
 // hue and saturation, color balance, black and white, photo filter, channel mixer, invert,
 // posterize, threshold, gradient map and selective color.
 
-import { applyLut, clamp01, clamp255, hexToRgb, lum, mapPixels } from './core.js';
-import { hslToRgb, rgbToHsl } from '../color/convert.js';
+import { applyLut, clamp01, clamp255, hexToRgb, lum, mapPixels } from './core.js?v=c6c7a95ec0';
+import { hslToRgb, rgbToHsl } from '../color/convert.js?v=c6c7a95ec0';
 
 /** One levels table: input black and white points, gamma, output black and white. */
 export function levelsTable({ inBlack = 0, inWhite = 255, gamma = 1, outBlack = 0, outWhite = 255 } = {}) {

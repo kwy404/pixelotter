@@ -94,7 +94,12 @@ export class RtcLink {
     };
     this.dc.onmessage = (e) => this.onmessage?.(e.data);
     this.dc.onclose = () => this._end('closed');
-    this.files.onmessage = (e) => this.onbinary?.(e.data);
+    // Frames that arrive before anyone listens (the other side can start sending the moment the
+    // link opens) are kept and handed over in order once onbinary is set.
+    this.files.onmessage = (e) => {
+      if (this._onbinary) this._onbinary(e.data);
+      else if ((this._early ??= []).length < 512) this._early.push(e.data);
+    };
     this.ctl.onmessage = (e) => this._onCtl(e.data);
 
     this.pc.onconnectionstatechange = () => {
@@ -116,6 +121,17 @@ export class RtcLink {
       const stream = e.streams[0] || new MediaStream([e.track]);
       this.ontrack?.({ track: e.track, stream, slot: this.slotOf(stream.id) });
     };
+  }
+
+  get onbinary() {
+    return this._onbinary ?? null;
+  }
+
+  set onbinary(fn) {
+    this._onbinary = fn;
+    const early = this._early;
+    this._early = null;
+    if (fn && early) for (const data of early) fn(data);
   }
 
   /** The media slot ('mic', 'camera' or 'screen') a remote stream id belongs to. */

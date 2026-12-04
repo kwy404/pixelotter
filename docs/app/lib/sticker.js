@@ -4,7 +4,7 @@
 // margin on every side). This module does the layout, the outline and the size budget; the
 // app does the drawing and the encoding.
 
-import { distanceField } from './mask.js';
+import { distanceField } from './mask.js?v=c6c7a95ec0';
 
 export const STICKER = Object.freeze({ size: 512, margin: 16, budget: 100 * 1000, mime: 'image/webp' });
 

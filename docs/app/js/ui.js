@@ -3,16 +3,16 @@
 // toasts, drag and drop to open, and the keyboard. Functions the markup calls are published on
 // `globals` (Voodoo's V.config.globals).
 
-import { MENUS, keyLabel } from './commands.js';
-import { TOOL_GROUPS } from './app.js';
-import { BLEND_MODES } from '../lib/blend.js';
-import { fromHex, hsvToRgb, rgbToHsv, toHex } from '../lib/color/convert.js';
-import { inGamut } from '../lib/color/cmyk.js';
-import { findLayer, indexOf, subtree, isLocked } from '../lib/doc.js';
-import { layerBounds } from '../lib/geometry.js';
-import { listProjects, getProject, deleteProject } from './projects.js';
-import { ACCEPT, openFile, decodeForPlace } from './files.js';
-import { makeLayer, newId } from '../lib/doc.js';
+import { MENUS, keyLabel } from './commands.js?v=c6c7a95ec0';
+import { TOOL_GROUPS } from './app.js?v=c6c7a95ec0';
+import { BLEND_MODES } from '../lib/blend.js?v=c6c7a95ec0';
+import { fromHex, hsvToRgb, rgbToHsv, toHex } from '../lib/color/convert.js?v=c6c7a95ec0';
+import { inGamut } from '../lib/color/cmyk.js?v=c6c7a95ec0';
+import { findLayer, indexOf, subtree, isLocked } from '../lib/doc.js?v=c6c7a95ec0';
+import { layerBounds } from '../lib/geometry.js?v=c6c7a95ec0';
+import { listProjects, getProject, deleteProject } from './projects.js?v=c6c7a95ec0';
+import { ACCEPT, openFile, decodeForPlace } from './files.js?v=c6c7a95ec0';
+import { makeLayer, newId } from '../lib/doc.js?v=c6c7a95ec0';
 
 const TOOL_ICONS = { 'marquee-ellipse': 'marquee-ellipse', 'spot-heal': 'heal', heal: 'patch', blur: 'proof', sharpen: 'aperture' };
 

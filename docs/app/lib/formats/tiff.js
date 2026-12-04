@@ -6,9 +6,9 @@
 // or no compression, one page per layer when asked. The IFD reader is also used to find the
 // preview images inside camera raw files.
 
-import { FormatError, Reader, Writer, image, zlibDeflate, zlibInflate } from './binary.js';
-import { cmykToRgb } from '../color/cmyk.js';
-import { isTiff } from './magic.js';
+import { FormatError, Reader, Writer, image, zlibDeflate, zlibInflate } from './binary.js?v=c6c7a95ec0';
+import { cmykToRgb } from '../color/cmyk.js?v=c6c7a95ec0';
+import { isTiff } from './magic.js?v=c6c7a95ec0';
 
 export { isTiff };
 

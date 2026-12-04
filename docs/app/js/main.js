@@ -46,27 +46,27 @@ async function boot() {
   const css = document.getElementById('monsoon-css');
   const cssLoading = loaded(css, () => !!css?.sheet && css.media === 'all', 20000);
   const [{ App }, { Viewport }, { Commands }, { installShell }, { installDialogs, PRESETS }, { installQuick }, { installLive }, { installExtra }, { MESSAGES }, { DIALOGS_HTML }, { Autosaver, recoverable }, { packDocument, LAYER_NAMES }, { loadFonts }, { makeCanvas, canvasToBlob }, { APP_VERSION }] = await Promise.all([
-    import('./app.js'),
-    import('./view/viewport.js'),
-    import('./commands.js'),
-    import('./ui.js'),
-    import('./ui-dialogs.js'),
-    import('./ui-quick.js'),
-    import('./ui-live.js'),
-    import('./ui-extra.js'),
-    import('./i18n.js'),
-    import('./dialogs-html.js'),
-    import('./projects.js'),
-    import('./files.js'),
-    import('./engine/text.js'),
-    import('./engine/assets.js'),
-    import('./version.js'),
+    import('./app.js?v=c6c7a95ec0'),
+    import('./view/viewport.js?v=c6c7a95ec0'),
+    import('./commands.js?v=c6c7a95ec0'),
+    import('./ui.js?v=c6c7a95ec0'),
+    import('./ui-dialogs.js?v=c6c7a95ec0'),
+    import('./ui-quick.js?v=c6c7a95ec0'),
+    import('./ui-live.js?v=c6c7a95ec0'),
+    import('./ui-extra.js?v=c6c7a95ec0'),
+    import('./i18n.js?v=c6c7a95ec0'),
+    import('./dialogs-html.js?v=c6c7a95ec0'),
+    import('./projects.js?v=c6c7a95ec0'),
+    import('./files.js?v=c6c7a95ec0'),
+    import('./engine/text.js?v=c6c7a95ec0'),
+    import('./engine/assets.js?v=c6c7a95ec0'),
+    import('./version.js?v=c6c7a95ec0'),
   ]);
-  const { installContext } = await import('./ui-context.js'); // preloaded with the rest
-  const { installTooltips } = await import('./tooltips.js');
-  const { installActivity } = await import('./activity.js');
-  const { installClipboard } = await import('./clipboard.js');
-  const { installControls } = await import('./controls.js');
+  const { installContext } = await import('./ui-context.js?v=c6c7a95ec0'); // preloaded with the rest
+  const { installTooltips } = await import('./tooltips.js?v=c6c7a95ec0');
+  const { installActivity } = await import('./activity.js?v=c6c7a95ec0');
+  const { installClipboard } = await import('./clipboard.js?v=c6c7a95ec0');
+  const { installControls } = await import('./controls.js?v=c6c7a95ec0');
   step('Setting up the workspace', 0.45);
   document.getElementById('dialogs').innerHTML = DIALOGS_HTML;
 

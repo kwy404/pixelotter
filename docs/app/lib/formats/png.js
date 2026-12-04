@@ -4,8 +4,8 @@
 // are composited with their dispose and blend rules. Writes 8 bit RGBA (or RGB when opaque) with
 // per row filter selection, and animated PNG from a list of frames.
 
-import { FormatError, Reader, Writer, ascii, crc32, crcDone, image, zlibDeflate, zlibInflate } from './binary.js';
-import { PNG_SIGNATURE, isPng } from './magic.js';
+import { FormatError, Reader, Writer, ascii, crc32, crcDone, image, zlibDeflate, zlibInflate } from './binary.js?v=c6c7a95ec0';
+import { PNG_SIGNATURE, isPng } from './magic.js?v=c6c7a95ec0';
 
 export { PNG_SIGNATURE, isPng };
 

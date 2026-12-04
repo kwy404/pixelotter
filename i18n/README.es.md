@@ -48,7 +48,7 @@
 
 Haz clic en **Editar juntos**. La sala muestra seis palabras, un código QR y un enlace de invitación con un botón Copiar. Los tres llevan las mismas palabras. El enlace las guarda después del signo `#` (`app/#join=palabra-palabra-palabra-palabra-palabra-palabra`), que los navegadores nunca envían a ningún servidor, y la aplicación lo borra de la barra de direcciones en cuanto lo lee.
 
-Las palabras generan una clave que sella el saludo de la conexión mientras pasa por relés MQTT públicos, así que los relés solo ven datos cifrados. Después, todo va directo entre los navegadores por WebRTC, cifrado con DTLS. Cada conexión muestra seis palabras de seguridad en ambas pantallas; si coinciden, nadie está en medio.
+Las palabras generan una clave que sella el saludo de la conexión mientras pasa por relés MQTT públicos, así que los relés solo ven datos cifrados. Después, todo va directo entre los navegadores por WebRTC, cifrado con DTLS. Quien abre el enlace, escanea el código o escribe las palabras entra al instante. No hay nada que confirmar ni leer de vuelta, porque solo quien tiene las palabras puede responder el saludo sellado. Enviar una copia de un archivo a un amigo funciona igual. Cada conexión también muestra seis palabras de seguridad en ambas pantallas, una comprobación opcional: si coinciden, nadie está en medio.
 
 ## Límites honestos
 

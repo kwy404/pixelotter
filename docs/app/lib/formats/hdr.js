@@ -5,8 +5,8 @@
 // Reinhard curve around the scene's average luminance. EXR files with PIZ, PXR24, B44 or DWA
 // compression, tiled or deep EXR files are reported as unsupported instead of opening wrongly.
 
-import { FormatError, Reader, image, zlibInflate } from './binary.js';
-import { isHdr, isExr } from './magic.js';
+import { FormatError, Reader, image, zlibInflate } from './binary.js?v=c6c7a95ec0';
+import { isHdr, isExr } from './magic.js?v=c6c7a95ec0';
 
 export { isHdr, isExr };
 
