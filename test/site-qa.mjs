@@ -5,7 +5,7 @@
 //   - no native looking form controls on the site
 //   - the custom controls work from the keyboard: theme switch, language menu, blend mode radio
 //     group, layer fan switch, compare slider and the questions accordion
-//   - no console errors
+//   - no console errors, and no request to a font service (the fonts are self hosted)
 // Usage: node test/site-qa.mjs   (set BROWSER_PATH to use another Chromium based browser)
 import { chromium } from 'playwright-core';
 import { browserPath, serve } from './e2e-helpers.mjs';
@@ -39,6 +39,8 @@ async function open(path, { width = 1440, theme = 'light' } = {}) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !/status of 404/.test(m.text()) && errors.push(m.text()));
+  // the fonts are self hosted: a request to a font service means a page still depends on one
+  page.on('request', (r) => /fonts\.(googleapis|gstatic)\.com/.test(r.url()) && errors.push(`font service request: ${r.url()}`));
   await page.goto(base + path, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelector('.lt-theme')?.hasAttribute('aria-checked') && window.V?.started !== false);
   await page.waitForTimeout(300);

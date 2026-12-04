@@ -21,9 +21,8 @@ const icon = (name, cls = 'lt-ic') => {
 const pad = (n) => String(n).padStart(2, '0');
 const rebate = (n, text, id) => `<p class="lt-rebate"${id ? ` id="${id}"` : ''}><span class="lt-rebate-n" aria-hidden="true">${pad(n)}A</span><span>${esc(text)}</span><span class="lt-rebate-n" aria-hidden="true">${pad(n + 1)}</span></p>`;
 
-export const FONTS =
-  'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Familjen+Grotesk:wght@500..700&family=Permanent+Marker&family=Sometype+Mono:wght@400;500&display=swap';
-const FONTS_JA = 'https://fonts.googleapis.com/css2?family=Yomogi&display=swap';
+// The fonts are self hosted in docs/fonts/ (scripts/site-fonts.mjs writes them).
+export const FONTS = `${BASE}fonts/fonts.css`;
 
 // Runs first in <head>: resolve the theme before paint and opt out of forced dark modes, which
 // repaint light pages. The `only` keyword in color-scheme forbids the browser from doing that.
@@ -65,11 +64,11 @@ ${ogLocales}
 <meta name="twitter:image:alt" content="${esc(t.meta.ogAlt)}">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${BASE}app/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="${BASE}fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${BASE}fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-${lang === 'ja' ? `<link rel="stylesheet" href="${FONTS_JA}">\n` : ''}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@${VERSIONS.monsoon}/dist/monsoon.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@${VERSIONS.monsoon}/dist/monsoon.min.css">
 <link rel="stylesheet" href="${BASE}site.css">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@${VERSIONS.voodoo}/dist/voodoo.full.min.js" data-manual defer></script>
 <script type="module" src="${BASE}site.js"></script>
