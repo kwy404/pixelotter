@@ -108,7 +108,7 @@ input[type='color']::-webkit-color-swatch { border: 0; border-radius: 2px; }
 .ws-switch .segmented-item { gap: 5px; }
 .ws-switch .ic { width: 15px; height: 15px; }
 .theme-btn .ic { display: none; }
-:root:not([data-theme]) .theme-btn .ti-system, :root[data-theme='light'] .theme-btn .ti-light, :root[data-theme='dark'] .theme-btn .ti-dark { display: block; }
+.theme-btn[data-voodoo-theme='light'] .ti-light, .theme-btn[data-voodoo-theme='dark'] .ti-dark, .theme-btn:not([data-voodoo-theme]) .ti-dark { display: block; }
 .peers { display: flex; padding: 0 4px; }
 .peer-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: -4px; border-radius: 50%; border: 2px solid var(--surface); color: #111; font: 600 11px/1 var(--sans); transition: box-shadow .15s; }
 .peer-dot.speaking { box-shadow: 0 0 0 2px var(--success); }

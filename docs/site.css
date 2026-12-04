@@ -115,10 +115,7 @@ body.darkroom {
 .icon-btn { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--hair); background: transparent; color: var(--foreground); cursor: pointer; }
 .icon-btn:hover { border-color: var(--border); background: var(--surface); }
 .theme-btn .ic { display: none; }
-.theme-btn .ti-system { display: block; }
-:root[data-theme='light'] .theme-btn .ti-system, :root[data-theme='dark'] .theme-btn .ti-system { display: none; }
-:root[data-theme='light'] .theme-btn .ti-light { display: block; }
-:root[data-theme='dark'] .theme-btn .ti-dark { display: block; }
+.theme-btn[data-voodoo-theme='light'] .ti-light, .theme-btn[data-voodoo-theme='dark'] .ti-dark, .theme-btn:not([data-voodoo-theme]) .ti-light { display: block; }
 @media (max-width: 720px) { .bar-nav { display: none; } .bar-end { margin-left: auto; } }
 @media (max-width: 380px) { .open-btn { display: none; } }
 

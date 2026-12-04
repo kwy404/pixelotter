@@ -8,7 +8,9 @@
 <title>pixelotter editor</title>
 <meta name="description" content="A layered photo editor that runs in your browser and works offline: adjustments, masks, background removal, stickers, text, filters and live editing with friends.">
 <link rel="canonical" href="https://kwy404.github.io/pixelotter/app/">
-<meta name="theme-color" content="#121214">
+<meta name="theme-color" content="#e9e6e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -137,7 +139,7 @@
       </div>
       <button type="button" class="btn btn-sm btn-ghost" @click="run('file.share')" :disabled="!S.doc.name" data-action="share" :title="$t('cmd.file.share')" :data-tip="$t('tip.share')" data-run="file.share"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-collaborate"/></svg><span class="hide-sm">{ S.live.mode === 'off' ? $t('live.share') : $t('live.session') }</span></button>
       <button type="button" class="btn btn-sm btn-primary" @click="run('file.export')" :disabled="!S.doc.name" data-action="export" :title="$t('export.button')" :data-tip="$t('tip.export')" data-run="file.export"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-export"/></svg><span class="hide-sm">{ $t('export.button') }</span></button>
-      <button type="button" class="icon-btn theme-btn" v-theme-toggle.cycle :aria-label="$t('theme.switch')" :title="$t('theme.switch')" :data-tip="$t('tip.theme')"><svg class="ic ti-system" aria-hidden="true"><use href="icons.svg#i-aperture"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="icons.svg#i-sparkle"/></svg><svg class="ic ti-dark" aria-hidden="true"><use href="icons.svg#i-proof"/></svg></button>
+      <button type="button" class="icon-btn theme-btn" v-theme-toggle :aria-label="$t('theme.switch')" :title="$t('theme.switch')" :data-tip="$t('tip.theme')"><svg class="ic ti-system" aria-hidden="true"><use href="icons.svg#i-aperture"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="icons.svg#i-sparkle"/></svg><svg class="ic ti-dark" aria-hidden="true"><use href="icons.svg#i-proof"/></svg></button>
     </div>
     <!-- open menu -->
     <div class="menu-pop" v-show="S.menuOpen !== null" :style="{ left: S.menuX + 'px' }" role="menu" @mouseleave="leaveMenu()">
