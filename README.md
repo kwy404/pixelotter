@@ -1,3 +1,5 @@
+<p align="center"><b>English</b> &middot; <a href="i18n/README.pt-BR.md">Português</a> &middot; <a href="i18n/README.es.md">Español</a> &middot; <a href="i18n/README.ja.md">日本語</a></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
@@ -7,12 +9,12 @@
 
 <h1 align="center">pixelotter</h1>
 
-<p align="center">A layered photo editor that runs in your browser, works offline and lets friends edit with you, peer to peer.</p>
+<p align="center">A free, open source photo editor that runs in your browser: layers and masks, PSD and TIFF files, background removal on your device, offline use, and live editing with friends, peer to peer. No account, nothing uploaded.</p>
 
 <p align="center">
   <a href="https://kwy404.github.io/pixelotter/app/"><b>Open the editor</b></a> &middot;
   <a href="https://kwy404.github.io/pixelotter/">Website</a> &middot;
-  <a href="i18n/README.pt-BR.md">Português</a>
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
@@ -56,7 +58,13 @@ The words derive a key that seals the connection handshake while it passes throu
 - The cutout model (U2-Netp, Apache 2.0) and its runtime download once, about 16 MB, then work offline.
 - Peer to peer can fail on very strict networks. You can add your own TURN server in Settings. Screen sharing needs a desktop browser, and voice and video run in a full mesh, so many cameras need a good connection.
 
+## Website
+
+The landing page at [kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/) is a photo lab light table: prints, a loupe, a grease pencil and a slide sheet, drawn as inline SVG, with a light and a dark theme and pages in English, Portuguese, Spanish and Japanese. It is built with [Monsoon](https://github.com/kwy404/monsoon) for the base styles, [Voodoo.js](https://github.com/kwy404/Voodoo.js) for the interactive parts and [glyphfox](https://github.com/kwy404/glyphfox) for the icons. The design notes are in [site/DESIGN.md](site/DESIGN.md).
+
 ## Develop
+
+Development needs Node 20.19 or newer.
 
 ```bash
 npm install
@@ -66,9 +74,11 @@ npm run lint
 npm run check:rules
 npm run test:e2e     # the editor in two headless browsers
 npm run test:live    # a room with four headless browsers and fake media devices
+npm run build:site   # the landing pages, 404, sitemap and robots.txt from site/
+npm run test:qa      # the landing pages at eight widths, in both themes
 ```
 
-`src/` holds the shared modules; `npm run build:app` copies them to `docs/app/lib/` and refreshes the offline cache list. The site in `docs/` is static and runs on GitHub Pages.
+`src/` holds the shared modules; `npm run build:app` copies them to `docs/app/lib/` and refreshes the offline cache list. The landing pages are generated from `site/` (templates, art and the translations in `site/i18n/`); `npm run check:site` fails when a translation is missing a key or a page is out of date. The site in `docs/` is static and runs on GitHub Pages.
 
 ## License
 
