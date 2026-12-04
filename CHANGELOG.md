@@ -4,6 +4,19 @@ All notable changes to pixelotter are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+### Changed
+
+- Joining a friend is one step now. Open the invite link, scan the QR code or type the six words and you are in. There are no words to read back to the host any more.
+- Sending a copy of a file to a friend no longer asks you to type the six words shown on their screen. The file goes out as soon as they open the link or type your words, and it is still checked with SHA-256 on arrival.
+- The handshake is still sealed with a key that comes from the six words, so only someone who has them can connect. The six safety words in the people list stay as an optional check, with nothing to type.
+- The editor and the website ask for their scripts and stylesheets with a version in the address, so a browser that kept an old copy never mixes it with a new page.
+
+### Fixed
+
+- A friend's first message could be lost when it arrived a moment before their side of the link was ready. It now waits and is handled in order.
+
 ## [0.3.1] - 2026-12-04
 
 ### Changed
