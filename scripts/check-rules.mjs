@@ -30,13 +30,19 @@ const brands = [
 const frameworks = [w('tail', 'wind'), w('boot', 'strap'), w('bul', 'ma'), w('materia', 'lize')];
 const authors = [w('Clau', 'de'), w('Anthro', 'pic'), w('Chat', 'GPT'), w('Ope', 'nAI'), w('Co', 'pilot'), w('Gem', 'ini'), w('L', 'LM')];
 
-const brandRe = new RegExp(`\b(${words([...brands, ...frameworks])})\b`, 'i');
-const authorRe = new RegExp(`\b(${words(authors)})\b`);
-const generatedRe = new RegExp(`\b${w('A', 'I')}\b`);
+// String.raw keeps \b a word boundary; in a plain template literal it is a backspace character.
+const brandRe = new RegExp(String.raw`\b(${words([...brands, ...frameworks])})\b`, 'i');
+const authorRe = new RegExp(String.raw`\b(${words(authors)})\b`);
+const generatedRe = new RegExp(String.raw`\b${w('A', 'I')}\b`);
 const generatedLongRe = new RegExp(w('artificial', ' intelligence'), 'i');
 const symbols = /[\u00a9\u00ae\u2122]/g;
-// Host names in URLs (font and STUN servers) are addresses, not product mentions.
-const stripUrls = (line) => line.replace(/\b(https?|wss?|stuns?|turns?):\/?\/?[^\s'"`)<>]+/gi, ' ').replace(/\b[\w.-]+\.(com|io|org|net)\b/gi, ' ');
+// Host names in URLs (font and STUN servers), file system paths (browser binaries) and media
+// types (image/vnd...) are addresses, not product mentions.
+const stripUrls = (line) =>
+  line
+    .replace(/\b(https?|wss?|stuns?|turns?):\/?\/?[^\s'"`)<>]+/gi, ' ')
+    .replace(/\b[\w.-]+\.(com|io|org|net)\b/gi, ' ')
+    .replace(/(?:\/[\w.()-]+)+/g, ' ');
 
 export const rules = [
   { name: 'en dash', test: (line) => line.includes(String.fromCharCode(0x2013)) },
