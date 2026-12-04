@@ -7,7 +7,7 @@
 // sharing.
 // Usage: node test/live-e2e.mjs   (set BROWSER_PATH to use another Chromium based browser)
 import jsQR from 'jsqr';
-import { check, closeAll, failed, launch, openApp, openSample, serve, step } from './e2e-helpers.mjs';
+import { check, closeAll, failed, launch, openApp, openSample, pick, serve, step } from './e2e-helpers.mjs';
 
 const { server, base } = await serve();
 const A = await launch({ width: 1440, height: 900 });
@@ -228,7 +228,7 @@ try {
     await a.evaluate(() => window.pixelotter.ctx.globals.toggleMute());
     const before = await a.evaluate(() => window.pixelotter.live.call.pipe.raw.getAudioTracks()[0].id);
     const id = await a.evaluate(() => window.pixelotter.S.devices.inputs.at(-1).id);
-    await a.selectOption('#call-mic', id).catch(() => a.evaluate((v) => window.pixelotter.ctx.globals.pickDevice('mic', v), id));
+    await pick(a, 'call-mic', id).catch(() => a.evaluate((v) => window.pixelotter.ctx.globals.pickDevice('mic', v), id));
     await a.waitForFunction((old) => window.pixelotter.live.call.pipe?.raw.getAudioTracks()[0]?.id !== old, before, { timeout: 15000 });
     const sent = await a.evaluate(() => {
       const live = window.pixelotter.live;

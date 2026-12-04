@@ -89,6 +89,15 @@ export async function openSample(page) {
   await page.waitForFunction(() => window.pixelotter.app.edoc?.doc.layers.length, null, { timeout: 60000 });
 }
 
+/** Picks a value in one of the editor's own select boxes (js/controls.js), the way a person
+ * would: open the box, then click the option. `which` is the select's data-field or id. */
+export async function pick(page, which, value) {
+  const box = page.locator(`.pick[data-pick="${which}"], .pick[data-for="${which}"]`).first();
+  await box.click();
+  const list = page.locator(`#${await box.getAttribute('aria-controls')}`);
+  await list.locator(`.pick-option[data-value="${value}"]`).click();
+}
+
 let failures = 0;
 export function check(ok, label) {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`);

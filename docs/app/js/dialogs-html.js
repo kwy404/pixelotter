@@ -20,8 +20,8 @@ export const DIALOGS_HTML = `
           <label class="field"><span class="label">{ $t('new.height') }</span><input class="input input-sm" type="number" min="1" max="12000" v-model.number="S.dlg.new.h" data-field="height"></label>
           <label class="field"><span class="label">dpi</span><input class="input input-sm" type="number" min="1" max="4800" v-model.number="S.dlg.new.dpi"></label>
         </div>
-        <label class="field"><span class="label">{ $t('new.background') }</span><select class="select select-sm" v-model="S.dlg.new.bg"><option value="white">{ $t('new.white') }</option><option value="black">{ $t('new.black') }</option><option value="paper">{ $t('new.paper') }</option><option value="transparent">{ $t('new.transparent') }</option><option value="fg">{ $t('new.fg') }</option></select></label>
-        <label class="field"><span class="label">{ $t('new.mode') }</span><select class="select select-sm" v-model="S.dlg.new.mode"><option value="rgb">{ $t('mode.rgb') }</option><option value="gray">{ $t('mode.gray') }</option><option value="cmyk">{ $t('mode.cmyk') }</option></select></label>
+        <label class="field"><span class="label">{ $t('new.background') }</span><select v-pick class="select select-sm" v-model="S.dlg.new.bg"><option value="white">{ $t('new.white') }</option><option value="black">{ $t('new.black') }</option><option value="paper">{ $t('new.paper') }</option><option value="transparent">{ $t('new.transparent') }</option><option value="fg">{ $t('new.fg') }</option></select></label>
+        <label class="field"><span class="label">{ $t('new.mode') }</span><select v-pick class="select select-sm" v-model="S.dlg.new.mode"><option value="rgb">{ $t('mode.rgb') }</option><option value="gray">{ $t('mode.gray') }</option><option value="cmyk">{ $t('mode.cmyk') }</option></select></label>
         <p class="hint" v-show="S.dlg.new.mode === 'cmyk'">{ $t('cmyk.honest') }</p>
       </div>
     </div>
@@ -35,9 +35,9 @@ export const DIALOGS_HTML = `
     <div class="export-grid">
       <div class="export-preview"><img id="export-preview" alt="" :src="S.dlg.export.previewUrl"><p class="export-size" role="status">{ S.dlg.export.busy ? $t('export.measuring') : S.dlg.export.sizeText }</p></div>
       <div class="export-fields">
-        <label class="field"><span class="label">{ $t('export.format') }</span><select class="select select-sm" v-model="S.dlg.export.format" @change="exportChanged()" data-field="format"><option v-for="f in S.exportFormats" :key="f.id" :value="f.id">{ f.label }</option></select></label>
+        <label class="field"><span class="label">{ $t('export.format') }</span><select v-pick class="select select-sm" v-model="S.dlg.export.format" @change="exportChanged()" data-field="format"><option v-for="f in S.exportFormats" :key="f.id" :value="f.id">{ f.label }</option></select></label>
         <label class="field" v-show="S.dlg.export.hasQuality"><span class="label">{ $t('export.quality') } <b>{ Math.round(S.dlg.export.quality * 100) }</b></span><input type="range" class="range range-sm" min="0.05" max="1" step="0.01" v-model.number="S.dlg.export.quality" @change="exportChanged()" data-field="quality"></label>
-        <label class="field"><span class="label">{ $t('export.size') }</span><select class="select select-sm" v-model.number="S.dlg.export.scale" @change="exportChanged()" data-field="scale"><option :value="1">{ $t('export.full') } ({ S.doc.width } x { S.doc.height })</option><option :value="2">200%</option><option :value="0.5">50%</option><option :value="0.25">25%</option></select></label>
+        <label class="field"><span class="label">{ $t('export.size') }</span><select v-pick class="select select-sm" v-model.number="S.dlg.export.scale" @change="exportChanged()" data-field="scale"><option :value="1">{ $t('export.full') } ({ S.doc.width } x { S.doc.height })</option><option :value="2">200%</option><option :value="0.5">50%</option><option :value="0.25">25%</option></select></label>
         <label class="opt" v-show="S.dlg.export.canCmyk"><input type="checkbox" class="checkbox checkbox-sm" v-model="S.dlg.export.cmyk" @change="exportChanged()">{ $t('export.cmyk') }</label>
         <p class="hint" v-show="S.dlg.export.cmyk">{ $t('cmyk.honest') }</p>
         <label class="opt" v-show="S.dlg.export.canAnimate"><input type="checkbox" class="checkbox checkbox-sm" v-model="S.dlg.export.animated" @change="exportChanged()">{ $t('export.animated') }</label>
@@ -85,8 +85,8 @@ export const DIALOGS_HTML = `
         <label class="slider" v-if="p.type === 'range'"><span>{ p.label }<b>{ S.dlg.filter.values[p.key] }{ p.unit ? ' ' + p.unit : '' }</b></span><input type="range" class="range range-sm" :min="p.min" :max="p.max" :step="p.step" .value="S.dlg.filter.values[p.key]" @input="filterParam(p.key, +$event.target.value)" :data-param="p.key"></label>
         <label class="slider" v-else-if="p.type === 'angle'"><span>{ p.label }<b>{ S.dlg.filter.values[p.key] }&deg;</b></span><input type="range" class="range range-sm" min="0" max="359" .value="S.dlg.filter.values[p.key]" @input="filterParam(p.key, +$event.target.value)"></label>
         <label class="opt" v-else-if="p.type === 'checkbox'"><input type="checkbox" class="checkbox checkbox-sm" .checked="S.dlg.filter.values[p.key]" @change="filterParam(p.key, $event.target.checked)">{ p.label }</label>
-        <label class="field" v-else-if="p.type === 'select'"><span class="label">{ p.label }</span><select class="select select-sm" .value="S.dlg.filter.values[p.key]" @change="filterParam(p.key, $event.target.value)"><option v-for="o in p.options" :key="o" :value="o">{ $t('option.' + o) }</option></select></label>
-        <label class="field" v-else-if="p.type === 'color'"><span class="label">{ p.label }</span><input type="color" .value="S.dlg.filter.values[p.key]" @input="filterParam(p.key, $event.target.value)"></label>
+        <label class="field" v-else-if="p.type === 'select'"><span class="label">{ p.label }</span><select v-pick class="select select-sm" .value="S.dlg.filter.values[p.key]" @change="filterParam(p.key, $event.target.value)"><option v-for="o in p.options" :key="o" :value="o">{ $t('option.' + o) }</option></select></label>
+        <label class="field" v-else-if="p.type === 'color'"><span class="label">{ p.label }</span><input type="color" v-swatch .value="S.dlg.filter.values[p.key]" @input="filterParam(p.key, $event.target.value)"></label>
         <div v-else-if="p.type === 'triple'" class="triple"><p class="label">{ p.label }</p><label class="slider" v-for="(lbl, k) in p.labels" :key="k"><span>{ lbl }<b>{ S.dlg.filter.values[p.key][k] }</b></span><input type="range" class="range range-xs" :min="p.min" :max="p.max" .value="S.dlg.filter.values[p.key][k]" @input="filterTriple(p.key, k, +$event.target.value)"></label></div>
         <div v-else-if="p.type === 'mix'" class="triple"><p class="label">{ p.label }</p><label class="slider" v-for="(lbl, k) in ['R','G','B','+']" :key="k"><span>{ lbl }<b>{ S.dlg.filter.values[p.key][k] }</b></span><input type="range" class="range range-xs" min="-200" max="200" .value="S.dlg.filter.values[p.key][k]" @input="filterTriple(p.key, k, +$event.target.value)"></label></div>
         <div v-else-if="p.type === 'point'" class="triple"><p class="label">{ p.label }</p><label class="slider"><span>X<b>{ Math.round(S.dlg.filter.values[p.key][0] * 100) }%</b></span><input type="range" class="range range-xs" min="0" max="1" step="0.01" .value="S.dlg.filter.values[p.key][0]" @input="filterTriple(p.key, 0, +$event.target.value)"></label><label class="slider"><span>Y<b>{ Math.round(S.dlg.filter.values[p.key][1] * 100) }%</b></span><input type="range" class="range range-xs" min="0" max="1" step="0.01" .value="S.dlg.filter.values[p.key][1]" @input="filterTriple(p.key, 1, +$event.target.value)"></label></div>
@@ -97,7 +97,7 @@ export const DIALOGS_HTML = `
           <label class="slider"><span>{ $t('levels.inWhite') }<b>{ levelsVal('inWhite', 255) }</b></span><input type="range" class="range range-xs" min="2" max="255" .value="levelsVal('inWhite', 255)" @input="levelsParam('inWhite', +$event.target.value)"></label>
           <label class="slider"><span>{ $t('levels.outBlack') }<b>{ levelsVal('outBlack', 0) }</b></span><input type="range" class="range range-xs" min="0" max="255" .value="levelsVal('outBlack', 0)" @input="levelsParam('outBlack', +$event.target.value)"></label>
           <label class="slider"><span>{ $t('levels.outWhite') }<b>{ levelsVal('outWhite', 255) }</b></span><input type="range" class="range range-xs" min="0" max="255" .value="levelsVal('outWhite', 255)" @input="levelsParam('outWhite', +$event.target.value)"></label></div>
-        <div v-else-if="p.type === 'gradient'" class="triple"><p class="label">{ p.label }</p><div class="prop-row"><input type="color" .value="S.dlg.filter.values[p.key][0].color" @input="filterStop(p.key, 0, $event.target.value)" aria-label="Start color"><input type="color" .value="S.dlg.filter.values[p.key][S.dlg.filter.values[p.key].length - 1].color" @input="filterStop(p.key, -1, $event.target.value)" aria-label="End color"></div></div>
+        <div v-else-if="p.type === 'gradient'" class="triple"><p class="label">{ p.label }</p><div class="prop-row"><input type="color" v-swatch .value="S.dlg.filter.values[p.key][0].color" @input="filterStop(p.key, 0, $event.target.value)" aria-label="Start color"><input type="color" v-swatch .value="S.dlg.filter.values[p.key][S.dlg.filter.values[p.key].length - 1].color" @input="filterStop(p.key, -1, $event.target.value)" aria-label="End color"></div></div>
       </div>
       <p class="hint" v-show="!S.dlg.filter.params.length">{ $t('filter.noSettings') }</p>
     </div>
@@ -115,8 +115,8 @@ export const DIALOGS_HTML = `
       <div class="style-fields">
         <div class="fparam" v-for="f in styleFields(S.dlg.style.tab)" :key="f.key">
           <label class="slider" v-if="f.type === 'range'"><span>{ $t('style.f.' + f.key) }<b>{ S.dlg.style.values[S.dlg.style.tab][f.key] }</b></span><input type="range" class="range range-sm" :min="f.min" :max="f.max" :step="f.step || 1" .value="S.dlg.style.values[S.dlg.style.tab][f.key]" @input="styleSet(S.dlg.style.tab, f.key, +$event.target.value)"></label>
-          <label class="field" v-else-if="f.type === 'color'"><span class="label">{ $t('style.f.color') }</span><input type="color" .value="S.dlg.style.values[S.dlg.style.tab].color" @input="styleSet(S.dlg.style.tab, 'color', $event.target.value)"></label>
-          <label class="field" v-else-if="f.type === 'select'"><span class="label">{ $t('style.f.' + f.key) }</span><select class="select select-sm" .value="S.dlg.style.values[S.dlg.style.tab][f.key]" @change="styleSet(S.dlg.style.tab, f.key, $event.target.value)"><option v-for="o in f.options" :key="o" :value="o">{ $t('option.' + o) }</option></select></label>
+          <label class="field" v-else-if="f.type === 'color'"><span class="label">{ $t('style.f.color') }</span><input type="color" v-swatch .value="S.dlg.style.values[S.dlg.style.tab].color" @input="styleSet(S.dlg.style.tab, 'color', $event.target.value)"></label>
+          <label class="field" v-else-if="f.type === 'select'"><span class="label">{ $t('style.f.' + f.key) }</span><select v-pick class="select select-sm" .value="S.dlg.style.values[S.dlg.style.tab][f.key]" @change="styleSet(S.dlg.style.tab, f.key, $event.target.value)"><option v-for="o in f.options" :key="o" :value="o">{ $t('option.' + o) }</option></select></label>
         </div>
       </div>
     </div>
@@ -127,8 +127,8 @@ export const DIALOGS_HTML = `
 <dialog id="dlg-fill" class="modal" aria-labelledby="dlg-fill-title">
   <form class="modal-box" @submit.prevent="fillOk()">
     <div class="modal-header"><h2 id="dlg-fill-title" class="modal-title">{ $t('cmd.edit.fill') }</h2></div>${close('dlg-fill')}
-    <label class="field"><span class="label">{ $t('fill.contents') }</span><select class="select select-sm" v-model="S.dlg.fill.source"><option value="fg">{ $t('opt.fgColor') }</option><option value="bg">{ $t('fill.bgColor') }</option><option value="white">{ $t('new.white') }</option><option value="black">{ $t('new.black') }</option><option value="gray">{ $t('fill.gray') }</option><option value="pattern">{ $t('opt.pattern') }</option><option value="content">{ $t('fill.content') }</option></select></label>
-    <label class="field" v-show="S.dlg.fill.source === 'pattern'"><span class="label">{ $t('opt.pattern') }</span><select class="select select-sm" v-model="S.dlg.fill.pattern"><option v-for="p in S.patterns" :key="p" :value="p">{ $t('pattern.' + p) }</option></select></label>
+    <label class="field"><span class="label">{ $t('fill.contents') }</span><select v-pick class="select select-sm" v-model="S.dlg.fill.source"><option value="fg">{ $t('opt.fgColor') }</option><option value="bg">{ $t('fill.bgColor') }</option><option value="white">{ $t('new.white') }</option><option value="black">{ $t('new.black') }</option><option value="gray">{ $t('fill.gray') }</option><option value="pattern">{ $t('opt.pattern') }</option><option value="content">{ $t('fill.content') }</option></select></label>
+    <label class="field" v-show="S.dlg.fill.source === 'pattern'"><span class="label">{ $t('opt.pattern') }</span><select v-pick class="select select-sm" v-model="S.dlg.fill.pattern"><option v-for="p in S.patterns" :key="p" :value="p">{ $t('pattern.' + p) }</option></select></label>
     <label class="slider" v-show="S.dlg.fill.source !== 'content'"><span>{ $t('opt.opacity') }<b>{ S.dlg.fill.opacity }%</b></span><input type="range" class="range range-sm" min="1" max="100" v-model.number="S.dlg.fill.opacity"></label>
     ${actions(`${cancel('dlg-fill')}<button class="btn btn-primary" type="submit">{ $t('dialog.ok') }</button>`)}
   </form>
@@ -138,7 +138,7 @@ export const DIALOGS_HTML = `
   <form class="modal-box" @submit.prevent="strokeOk()">
     <div class="modal-header"><h2 id="dlg-stroke-title" class="modal-title">{ $t('cmd.edit.stroke') }</h2></div>${close('dlg-stroke')}
     <label class="field"><span class="label">{ $t('style.f.size') }</span><input class="input input-sm" type="number" min="1" max="250" v-model.number="S.dlg.stroke.width"></label>
-    <label class="field"><span class="label">{ $t('style.f.position') }</span><select class="select select-sm" v-model="S.dlg.stroke.position"><option value="inside">{ $t('option.inside') }</option><option value="center">{ $t('option.center') }</option><option value="outside">{ $t('option.outside') }</option></select></label>
+    <label class="field"><span class="label">{ $t('style.f.position') }</span><select v-pick class="select select-sm" v-model="S.dlg.stroke.position"><option value="inside">{ $t('option.inside') }</option><option value="center">{ $t('option.center') }</option><option value="outside">{ $t('option.outside') }</option></select></label>
     <p class="hint">{ $t('stroke.hint') }</p>
     ${actions(`${cancel('dlg-stroke')}<button class="btn btn-primary" type="submit">{ $t('dialog.ok') }</button>`)}
   </form>
@@ -171,7 +171,7 @@ export const DIALOGS_HTML = `
     <label class="slider"><span>{ $t('refine.feather') }<b>{ S.dlg.refine.feather }px</b></span><input type="range" class="range range-sm" min="0" max="60" v-model.number="S.dlg.refine.feather" @change="refinePreview()"></label>
     <label class="slider"><span>{ $t('refine.contrast') }<b>{ S.dlg.refine.contrast }%</b></span><input type="range" class="range range-sm" min="0" max="100" v-model.number="S.dlg.refine.contrast" @change="refinePreview()"></label>
     <label class="slider"><span>{ $t('refine.shift') }<b>{ S.dlg.refine.shift }px</b></span><input type="range" class="range range-sm" min="-30" max="30" v-model.number="S.dlg.refine.shift" @change="refinePreview()"></label>
-    <label class="field"><span class="label">{ $t('refine.output') }</span><select class="select select-sm" v-model="S.dlg.refine.output"><option value="selection">{ $t('refine.toSelection') }</option><option value="mask">{ $t('refine.toMask') }</option></select></label>
+    <label class="field"><span class="label">{ $t('refine.output') }</span><select v-pick class="select select-sm" v-model="S.dlg.refine.output"><option value="selection">{ $t('refine.toSelection') }</option><option value="mask">{ $t('refine.toMask') }</option></select></label>
     ${actions(`${cancel('dlg-refine')}<button class="btn btn-primary" type="submit">{ $t('dialog.ok') }</button>`)}
   </form>
 </dialog>
@@ -209,9 +209,9 @@ export const DIALOGS_HTML = `
       <div class="sticker-fields">
         <p class="hint" v-show="S.dlg.sticker.working">{ $t('sticker.cutting') }</p>
         <label class="slider"><span>{ $t('sticker.outline') }<b>{ S.dlg.sticker.outline }px</b></span><input type="range" class="range range-sm" min="0" max="30" v-model.number="S.dlg.sticker.outline" @change="stickerDraw()" data-field="outline"></label>
-        <label class="field"><span class="label">{ $t('sticker.outlineColor') }</span><input type="color" v-model="S.dlg.sticker.outlineColor" @change="stickerDraw()"></label>
+        <label class="field"><span class="label">{ $t('sticker.outlineColor') }</span><input type="color" v-swatch v-model="S.dlg.sticker.outlineColor" @change="stickerDraw()"></label>
         <label class="field"><span class="label">{ $t('sticker.caption') }</span><input class="input input-sm" maxlength="40" v-model="S.dlg.sticker.caption" @change="stickerDraw()" :placeholder="$t('sticker.captionHint')" data-field="caption"></label>
-        <label class="field"><span class="label">{ $t('opt.font') }</span><select class="select select-sm" v-model="S.dlg.sticker.font" @change="stickerDraw()"><option v-for="f in S.fonts" :key="f" :value="f">{ f }</option></select></label>
+        <label class="field"><span class="label">{ $t('opt.font') }</span><select v-pick class="select select-sm" v-model="S.dlg.sticker.font" @change="stickerDraw()"><option v-for="f in S.fonts" :key="f" :value="f">{ f }</option></select></label>
         <p class="hint">{ $t('sticker.spec') }</p>
         <p class="error-text" v-show="S.dlg.sticker.error" role="alert">{ S.dlg.sticker.error }</p>
       </div>
@@ -283,8 +283,8 @@ export const DIALOGS_HTML = `
     <div class="settings-grid">
       <fieldset class="fieldset"><legend class="legend">{ $t('settings.general') }</legend>
         <label class="field"><span class="label">{ $t('settings.name') }</span><input class="input input-sm" maxlength="40" v-model="S.settings.name"></label>
-        <label class="field"><span class="label">{ $t('settings.color') }</span><input type="color" .value="S.settings.color || '#d39b5c'" @input="S.settings.color = $event.target.value" data-field="settings-color"></label>
-        <label class="field"><span class="label">{ $t('settings.language') }</span><select class="select select-sm" .value="S.lang" @change="setLanguage($event.target.value)"><option value="en">English</option><option value="pt-BR">Portugu&ecirc;s</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.color') }</span><input type="color" v-swatch .value="S.settings.color || '#d39b5c'" @input="S.settings.color = $event.target.value" data-field="settings-color"></label>
+        <label class="field"><span class="label">{ $t('settings.language') }</span><select v-pick class="select select-sm" .value="S.lang" @change="setLanguage($event.target.value)"><option value="en">English</option><option value="pt-BR">Portugu&ecirc;s</option></select></label>
         <label class="opt"><input type="checkbox" class="checkbox checkbox-sm" v-model="S.settings.autosave">{ $t('settings.autosave') }</label>
         <button type="button" class="btn btn-xs btn-soft" @click="closeDialog('dlg-settings'); run('edit.shortcuts')" data-action="edit-keys">{ $t('keys.edit') }</button>
         <label class="opt"><input type="checkbox" class="checkbox checkbox-sm" v-model="S.settings.preloadModel">{ $t('settings.preloadModel') }</label>
@@ -294,15 +294,15 @@ export const DIALOGS_HTML = `
         <p class="hint" role="status">{ S.stun.checked ? (S.stun.ok ? $t('stun.okList', { list: S.stun.answered.join(', ') }) : $t('stun.blocked')) : $t('stun.checking') } <button type="button" class="btn btn-xs btn-ghost" @click="checkStun()">{ $t('stun.check') }</button></p>
         <label class="field"><span class="label">{ $t('settings.turn') }</span><input class="input input-sm" v-model="S.settings.turn.urls" placeholder="turn:turn.example.com:3478"></label>
         <div class="field-row"><label class="field"><span class="label">{ $t('settings.turnUser') }</span><input class="input input-sm" v-model="S.settings.turn.username" autocomplete="off"></label><label class="field"><span class="label">{ $t('settings.turnPass') }</span><input class="input input-sm" type="password" v-model="S.settings.turn.credential" autocomplete="off"></label></div>
-        <label class="field"><span class="label">{ $t('settings.defaultRole') }</span><select class="select select-sm" v-model="S.settings.defaultRole"><option value="edit">{ $t('live.role.edit') }</option><option value="view">{ $t('live.role.view') }</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.defaultRole') }</span><select v-pick class="select select-sm" v-model="S.settings.defaultRole"><option value="edit">{ $t('live.role.edit') }</option><option value="view">{ $t('live.role.view') }</option></select></label>
       </fieldset>
       <fieldset class="fieldset"><legend class="legend">{ $t('settings.call') }</legend>
-        <label class="field"><span class="label">{ $t('settings.noise') }</span><select class="select select-sm" v-model="S.settings.call.noiseMode"><option value="strong">{ $t('noise.strong') }</option><option value="standard">{ $t('noise.standard') }</option><option value="off">{ $t('noise.off') }</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.noise') }</span><select v-pick class="select select-sm" v-model="S.settings.call.noiseMode"><option value="strong">{ $t('noise.strong') }</option><option value="standard">{ $t('noise.standard') }</option><option value="off">{ $t('noise.off') }</option></select></label>
         <p class="hint">{ $t('noise.hint.' + S.settings.call.noiseMode) }</p>
         <label class="slider"><span>{ $t('settings.gate') }<b>{ S.settings.call.gateSensitivity }</b></span><input type="range" class="range range-sm" min="0" max="100" v-model.number="S.settings.call.gateSensitivity" @input="setGate()"></label>
-        <label class="field"><span class="label">{ $t('settings.mic') }</span><select class="select select-sm" v-model="S.settings.call.inputId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.inputs" :key="d.id" :value="d.id">{ d.label }</option></select></label>
-        <label class="field"><span class="label">{ $t('settings.speaker') }</span><select class="select select-sm" v-model="S.settings.call.outputId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.outputs" :key="d.id" :value="d.id">{ d.label }</option></select></label>
-        <label class="field"><span class="label">{ $t('settings.camera') }</span><select class="select select-sm" v-model="S.settings.call.cameraId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.cameras" :key="d.id" :value="d.id">{ d.label }</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.mic') }</span><select v-pick class="select select-sm" v-model="S.settings.call.inputId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.inputs" :key="d.id" :value="d.id">{ d.label }</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.speaker') }</span><select v-pick class="select select-sm" v-model="S.settings.call.outputId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.outputs" :key="d.id" :value="d.id">{ d.label }</option></select></label>
+        <label class="field"><span class="label">{ $t('settings.camera') }</span><select v-pick class="select select-sm" v-model="S.settings.call.cameraId"><option value="">{ $t('settings.default') }</option><option v-for="d in S.devices.cameras" :key="d.id" :value="d.id">{ d.label }</option></select></label>
         <div class="mic-test"><button type="button" class="btn btn-xs" :class="S.micTest ? 'btn-danger' : 'btn-soft'" @click="micTest()">{ S.micTest ? $t('settings.micStop') : $t('settings.micTest') }</button><meter class="meter" min="0" max="1" .value="S.micLevel" :aria-label="$t('settings.level')"></meter></div>
       </fieldset>
     </div>
@@ -357,7 +357,7 @@ export const DIALOGS_HTML = `
     <label class="field"><span class="label">{ $t('settings.name') }</span><input id="name-input" class="input" maxlength="40" required autocomplete="nickname" v-model="S.dlg.name.name"></label>
     <div class="name-colors" role="radiogroup" :aria-label="$t('settings.color')">
       <button type="button" class="sw-pick" v-for="c in S.dlg.name.colors" :key="c" :class="{ on: S.dlg.name.color === c }" :style="{ background: c }" role="radio" :aria-checked="S.dlg.name.color === c ? 'true' : 'false'" :aria-label="c" @click="S.dlg.name.color = c"></button>
-      <input type="color" .value="S.dlg.name.color" @input="S.dlg.name.color = $event.target.value" :aria-label="$t('name.custom')" :title="$t('name.custom')">
+      <input type="color" v-swatch .value="S.dlg.name.color" @input="S.dlg.name.color = $event.target.value" :aria-label="$t('name.custom')" :title="$t('name.custom')">
     </div>
     <span class="name-preview" :style="{ background: S.dlg.name.color }">{ S.dlg.name.name || '...' }</span>
     ${actions(`<button type="button" class="btn btn-ghost" @click="nameCancel()">{ $t('dialog.cancel') }</button><button class="btn btn-primary" type="submit" data-action="name-ok" :disabled="!S.dlg.name.name.trim()">{ $t('name.ok') }</button>`)}

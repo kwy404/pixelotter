@@ -66,6 +66,7 @@ async function boot() {
   const { installTooltips } = await import('./tooltips.js');
   const { installActivity } = await import('./activity.js');
   const { installClipboard } = await import('./clipboard.js');
+  const { installControls } = await import('./controls.js');
   step('Setting up the workspace', 0.45);
   document.getElementById('dialogs').innerHTML = DIALOGS_HTML;
 
@@ -204,6 +205,7 @@ async function boot() {
   const globals = { S };
   const ui = {};
   const ctx = { S, V, t: tt, globals, ui, defaultDock };
+  ctx.openColorPicker = installControls(ctx).openColorPicker;
   ctx.saveLocal = () => {
     try {
       localStorage.setItem('pixelotter:settings', JSON.stringify({ ...JSON.parse(JSON.stringify(S.settings)), swatches: S.swatches, lang: S.lang }));

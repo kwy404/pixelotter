@@ -11,7 +11,7 @@ import { keyLabel } from './commands.js';
 const HOVER_MS = 450;
 const FOCUS_MS = 150;
 const GAP = 8;
-const SELECTOR = '[data-tool], [data-cmd], [data-tip], [title], button[aria-label], [role="tab"][aria-label], input[aria-label], select[aria-label]';
+const SELECTOR = '[data-tool], [data-cmd], [data-tip], [title], button[aria-label], [role="tab"][aria-label], input[aria-label], select[aria-label], .pick[aria-label], .cswatch[aria-label]';
 
 export function installTooltips(ctx) {
   const { S, t } = ctx;

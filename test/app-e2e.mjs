@@ -5,7 +5,7 @@
 // export to a second context with a SHA-256 match.
 // Usage: node test/app-e2e.mjs   (set BROWSER_PATH to use another Chromium based browser)
 import { readFileSync } from 'node:fs';
-import { check, closeAll, failed, launch, openApp, openSample, serve, sha256, step } from './e2e-helpers.mjs';
+import { check, closeAll, failed, launch, openApp, openSample, pick, serve, sha256, step } from './e2e-helpers.mjs';
 
 const { server, base } = await serve();
 const A = await launch();
@@ -113,7 +113,7 @@ try {
   await step('export a PNG', async () => {
     await a.click('.ws-switch input[value="pro"]', { force: true });
     await a.click('[data-action="export"]');
-    await a.selectOption('[data-field="format"]', 'png');
+    await pick(a, 'format', 'png');
     await a.waitForTimeout(500);
     const [dl] = await Promise.all([a.waitForEvent('download', { timeout: 60000 }), a.click('[data-action="do-export"]')]);
     const bytes = readFileSync(await dl.path());
@@ -639,7 +639,7 @@ try {
   const exportAs = async (format, cmyk = false) => {
     await a.evaluate(() => window.pixelotter.ctx.contextMenu?.close());
     await a.click('[data-action="export"]');
-    await a.selectOption('[data-field="format"]', format);
+    await pick(a, 'format', format);
     await a.waitForFunction((f) => window.pixelotter.S.dlg.export.format === f, format, { timeout: 15000 });
     await a.evaluate((v) => (window.pixelotter.S.dlg.export.cmyk = v), cmyk);
     await a.waitForTimeout(400);
@@ -679,7 +679,7 @@ try {
     // a name given before, so joining does not ask for one
     await b.evaluate(() => (window.pixelotter.S.settings.name = 'Bea'));
     await a.click('[data-action="export"]');
-    await a.selectOption('[data-field="format"]', 'png');
+    await pick(a, 'format', 'png');
     await a.waitForTimeout(400);
     await a.click('#dlg-export .btn-soft');
     await a.waitForFunction(() => document.querySelector('#code-words')?.dataset.words?.split(' ').length === 6, null, { timeout: 60000 });

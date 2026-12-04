@@ -299,11 +299,9 @@ export function installShell(ctx) {
     app.setColor('fg', '#000000');
     app.setColor('bg', '#ffffff');
   };
-  const colorInput = document.getElementById('color-input');
-  globals.pickColor = (which) => {
-    colorInput.value = S.colors[which];
-    colorInput.oninput = () => app.setColor(which, colorInput.value);
-    colorInput.click();
+  // the foreground and background swatches open the editor's own color picker
+  globals.pickColor = (which, anchor = document.querySelector(`.swatch.${which}`)) => {
+    ctx.openColorPicker({ anchor, value: S.colors[which], label: t(`colors.${which}`), onInput: (c) => app.setColor(which, c) });
   };
   const syncInfo = () => {
     app.syncColorInfo();
