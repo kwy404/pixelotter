@@ -30,6 +30,8 @@ jobs:
 
       - run: npm run check:app
 
+      - run: npm run check:site
+
       - run: npm test
 
   browser:
@@ -50,5 +52,9 @@ jobs:
           BROWSER_PATH: /usr/bin/google-chrome
 
       - run: npm run test:live
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
+
+      - run: npm run test:qa
         env:
           BROWSER_PATH: /usr/bin/google-chrome

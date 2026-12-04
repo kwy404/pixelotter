@@ -9,7 +9,12 @@
     "layers",
     "background removal",
     "offline",
-    "peer to peer"
+    "peer to peer",
+    "psd editor",
+    "online image editor",
+    "remove background",
+    "collaborative editing",
+    "pwa"
   ],
   "homepage": "https://kwy404.github.io/pixelotter/",
   "bugs": {
@@ -29,6 +34,10 @@
     "build:app": "node scripts/build-app.mjs",
     "check:app": "node scripts/build-app.mjs --check",
     "build:art": "node scripts/art/build-art.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node scripts/build-site.mjs --check",
+    "build:og": "node scripts/build-og.mjs",
+    "glyphs:site": "node scripts/site-glyphs.mjs",
     "lint": "eslint .",
     "check:rules": "node scripts/check-rules.mjs",
     "test": "vitest run",
