@@ -60,7 +60,7 @@
 
 ## ウェブサイト
 
-[kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/ja/) のサイトは、写真ラボのライトテーブルをイメージしています。プリント、ルーペ、グリースペンシル、スライドシートを SVG で描き、ライトとダークのテーマ、英語、ポルトガル語、スペイン語、日本語のページを用意しました。土台のスタイルに [Monsoon](https://github.com/kwy404/monsoon)、動く部分に [Voodoo.js](https://github.com/kwy404/Voodoo.js)、アイコンに [glyphfox](https://github.com/kwy404/glyphfox) を使っています。デザインのメモは [site/DESIGN.md](../site/DESIGN.md) にあります。
+[kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/ja/) のサイトは、写真ラボのライトテーブルをイメージしています。プリント、ルーペ、グリースペンシル、スライドシートを SVG で描き、ライトとダークのテーマ、英語、ポルトガル語、スペイン語、日本語のページを用意しました。土台のスタイルに [Monsoon](https://github.com/kwy404/monsoon)、動く部分に [Voodoo.js](https://github.com/kwy404/Voodoo.js)、アイコンに [glyphfox](https://github.com/kwy404/glyphfox) を使っています。フォント(Familjen Grotesk、Atkinson Hyperlegible Next、Sometype Mono、Permanent Marker、日本語用の Yomogi)はライセンスと一緒に `docs/fonts/` に置き、サイト自身から配信しています。デザインのメモは [site/DESIGN.md](../site/DESIGN.md) にあります。
 
 ## 開発
 
@@ -76,9 +76,10 @@ npm run test:e2e     # 2 つのヘッドレスブラウザでエディタを確�
 npm run test:live    # 4 つのヘッドレスブラウザと疑似メディアでルームを確認
 npm run build:site   # site/ からサイトのページ、404、sitemap、robots.txt を生成
 npm run test:qa      # サイトのページを 8 つの幅、両方のテーマで確認
+npm run check:art    # コミット済みの SVG イラストが scripts/art/ の描画コードと一致するか確認
 ```
 
-`src/` には共有モジュールがあります。`npm run build:app` はそれを `docs/app/lib/` にコピーし、オフラインキャッシュの一覧を更新します。サイトのページは `site/`(テンプレート、イラスト、`site/i18n/` の翻訳)から生成されます。`npm run check:site` は、翻訳にキーが欠けているときやページが古いときに失敗します。`docs/` のサイトは静的で、GitHub Pages で動きます。
+`src/` には共有モジュールがあります。`npm run build:app` はそれを `docs/app/lib/` にコピーし、オフラインキャッシュの一覧を更新します。サイトのページは `site/`(テンプレート、イラスト、`site/i18n/` の翻訳)から生成されます。`npm run check:site` は、翻訳にキーが欠けているときやページが古いときに失敗します。`npm run fonts:site` はサイトのフォントを作り直します(fontTools 入りの Python が必要です)。`docs/` のサイトは静的で、GitHub Pages で動きます。
 
 ## ライセンス
 

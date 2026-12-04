@@ -60,7 +60,7 @@ The words derive a key that seals the connection handshake while it passes throu
 
 ## Website
 
-The landing page at [kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/) is a photo lab light table: prints, a loupe, a grease pencil and a slide sheet, drawn as inline SVG, with a light and a dark theme and pages in English, Portuguese, Spanish and Japanese. It is built with [Monsoon](https://github.com/kwy404/monsoon) for the base styles, [Voodoo.js](https://github.com/kwy404/Voodoo.js) for the interactive parts and [glyphfox](https://github.com/kwy404/glyphfox) for the icons. The design notes are in [site/DESIGN.md](site/DESIGN.md).
+The landing page at [kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/) is a photo lab light table: prints, a loupe, a grease pencil and a slide sheet, drawn as inline SVG, with a light and a dark theme and pages in English, Portuguese, Spanish and Japanese. It is built with [Monsoon](https://github.com/kwy404/monsoon) for the base styles, [Voodoo.js](https://github.com/kwy404/Voodoo.js) for the interactive parts and [glyphfox](https://github.com/kwy404/glyphfox) for the icons. The fonts (Familjen Grotesk, Atkinson Hyperlegible Next, Sometype Mono, Permanent Marker and, for Japanese, Yomogi) are self hosted in `docs/fonts/` with their licenses. The design notes are in [site/DESIGN.md](site/DESIGN.md).
 
 ## Develop
 
@@ -76,9 +76,10 @@ npm run test:e2e     # the editor in two headless browsers
 npm run test:live    # a room with four headless browsers and fake media devices
 npm run build:site   # the landing pages, 404, sitemap and robots.txt from site/
 npm run test:qa      # the landing pages at eight widths, in both themes
+npm run check:art    # the committed SVG art matches the drawing code in scripts/art/
 ```
 
-`src/` holds the shared modules; `npm run build:app` copies them to `docs/app/lib/` and refreshes the offline cache list. The landing pages are generated from `site/` (templates, art and the translations in `site/i18n/`); `npm run check:site` fails when a translation is missing a key or a page is out of date. The site in `docs/` is static and runs on GitHub Pages.
+`src/` holds the shared modules; `npm run build:app` copies them to `docs/app/lib/` and refreshes the offline cache list. The landing pages are generated from `site/` (templates, art and the translations in `site/i18n/`); `npm run check:site` fails when a translation is missing a key or a page is out of date. `npm run fonts:site` rebuilds the self hosted fonts (it needs Python with fontTools). The site in `docs/` is static and runs on GitHub Pages.
 
 ## License
 

@@ -60,7 +60,7 @@ As palavras geram uma chave que sela o aperto de mão da conexão enquanto ele p
 
 ## Site
 
-O site em [kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/pt/) é uma mesa de luz de laboratório de fotos: cópias, uma lupa, um lápis dermatográfico e uma folha de slides, desenhados em SVG, com tema claro e escuro e páginas em inglês, português, espanhol e japonês. Ele usa [Monsoon](https://github.com/kwy404/monsoon) para os estilos de base, [Voodoo.js](https://github.com/kwy404/Voodoo.js) para as partes interativas e [glyphfox](https://github.com/kwy404/glyphfox) para os ícones. As notas de design estão em [site/DESIGN.md](../site/DESIGN.md).
+O site em [kwy404.github.io/pixelotter](https://kwy404.github.io/pixelotter/pt/) é uma mesa de luz de laboratório de fotos: cópias, uma lupa, um lápis dermatográfico e uma folha de slides, desenhados em SVG, com tema claro e escuro e páginas em inglês, português, espanhol e japonês. Ele usa [Monsoon](https://github.com/kwy404/monsoon) para os estilos de base, [Voodoo.js](https://github.com/kwy404/Voodoo.js) para as partes interativas e [glyphfox](https://github.com/kwy404/glyphfox) para os ícones. As fontes (Familjen Grotesk, Atkinson Hyperlegible Next, Sometype Mono, Permanent Marker e, para o japonês, Yomogi) ficam no próprio site, em `docs/fonts/`, com as suas licenças. As notas de design estão em [site/DESIGN.md](../site/DESIGN.md).
 
 ## Desenvolvimento
 
@@ -76,9 +76,10 @@ npm run test:e2e     # o editor em dois navegadores headless
 npm run test:live    # uma sala com quatro navegadores headless e mídia falsa
 npm run build:site   # as páginas do site, o 404, o sitemap e o robots.txt a partir de site/
 npm run test:qa      # as páginas do site em oito larguras, nos dois temas
+npm run check:art    # as ilustrações SVG salvas batem com o código de desenho em scripts/art/
 ```
 
-`src/` tem os módulos compartilhados; `npm run build:app` copia eles para `docs/app/lib/` e atualiza a lista do cache offline. As páginas do site são geradas a partir de `site/` (modelos, ilustrações e as traduções em `site/i18n/`); `npm run check:site` falha quando falta uma chave em alguma tradução ou quando uma página está desatualizada. O site em `docs/` é estático e roda no GitHub Pages.
+`src/` tem os módulos compartilhados; `npm run build:app` copia eles para `docs/app/lib/` e atualiza a lista do cache offline. As páginas do site são geradas a partir de `site/` (modelos, ilustrações e as traduções em `site/i18n/`); `npm run check:site` falha quando falta uma chave em alguma tradução ou quando uma página está desatualizada. `npm run fonts:site` refaz as fontes do site (precisa de Python com fontTools). O site em `docs/` é estático e roda no GitHub Pages.
 
 ## Licença
 
