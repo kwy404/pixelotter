@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: dark)'),t=null;try{t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t)}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);function s(){var a=r.getAttribute('data-theme'),d=a?a==='dark':q.matches,c='only '+(d?'dark':'light'),m=document.querySelector('meta[name=color-scheme]');if(r.style.colorScheme!==c)r.style.colorScheme=c;if(m&&m.content!==c)m.content=c;var k=document.querySelectorAll('meta[name=theme-color]');for(var i=0;i<k.length;i++)k[i].content=d?'#0d0e10':'#e9e7e0'}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',s);document.addEventListener('DOMContentLoaded',s)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Editor de fotos grátis no navegador e offline | pixelotter</title>
+<meta name="description" content="Editor de fotos com camadas, grátis, no navegador e offline: máscaras, filtros, PSD e TIFF, e edição ao vivo com amigos. Nada é enviado.">
+<link rel="canonical" href="https://kwy404.github.io/pixelotter/pt/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/pixelotter/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/pixelotter/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/pixelotter/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/pixelotter/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/pixelotter/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#e9e7e0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pixelotter">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="pixelotter: um editor de fotos com camadas no navegador">
+<meta property="og:description" content="Camadas, seleções, filtros, PSD e TIFF, remoção de fundo e edição ao vivo com amigos. Funciona offline e nada é enviado.">
+<meta property="og:url" content="https://kwy404.github.io/pixelotter/pt/">
+<meta property="og:image" content="https://kwy404.github.io/pixelotter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otto, a lontra, numa mesa de luz acesa com três transparências de fotos e uma lupa, ao lado das palavras pixelotter, editor de fotos no navegador">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="pixelotter: um editor de fotos com camadas no navegador">
+<meta name="twitter:description" content="Camadas, seleções, filtros, PSD e TIFF, remoção de fundo e edição ao vivo com amigos. Funciona offline e nada é enviado.">
+<meta name="twitter:image" content="https://kwy404.github.io/pixelotter/og.png">
+<meta name="twitter:image:alt" content="Otto, a lontra, numa mesa de luz acesa com três transparências de fotos e uma lupa, ao lado das palavras pixelotter, editor de fotos no navegador">
+<link rel="icon" href="/pixelotter/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pixelotter/app/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Familjen+Grotesk:wght@500..700&family=Permanent+Marker&family=Sometype+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<link rel="stylesheet" href="/pixelotter/site.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="/pixelotter/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Editor de fotos pixelotter","alternateName":"pixelotter","description":"Um editor de fotos com camadas que roda no navegador e offline, com seleções, filtros, arquivos PSD e TIFF, remoção de fundo e edição ao vivo com amigos.","url":"https://kwy404.github.io/pixelotter/pt/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Photo editor","operatingSystem":"Any (web browser)","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://kwy404.github.io/pixelotter/og.png","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"pixelotter","description":"Um editor de fotos com camadas que roda no navegador e offline, com seleções, filtros, arquivos PSD e TIFF, remoção de fundo e edição ao vivo com amigos.","codeRepository":"https://github.com/kwy404/pixelotter","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT","url":"https://kwy404.github.io/pixelotter/pt/","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"O pixelotter é grátis?","acceptedAnswer":{"@type":"Answer","text":"Sim. É grátis e de código aberto, com licença MIT, sem conta, sem marca d'água e sem plano pago."}},{"@type":"Question","name":"Minhas fotos são enviadas para algum lugar?","acceptedAnswer":{"@type":"Answer","text":"Não. Os arquivos são abertos, editados e salvos dentro do seu navegador. Numa sala ao vivo, as imagens vão direto entre os navegadores de quem está nela."}},{"@type":"Question","name":"Dá para abrir e salvar arquivos PSD online?","acceptedAnswer":{"@type":"Answer","text":"Sim. Arquivos PSD e PSB com camadas abrem com camadas, máscaras e modos de mesclagem, e você pode salvar de volta em PSD. Objetos inteligentes e textos editáveis de outros programas abrem como pixels."}},{"@type":"Question","name":"Funciona offline?","acceptedAnswer":{"@type":"Answer","text":"Sim. Depois da primeira visita o navegador guarda o editor, que abre sem conexão. Você também pode instalar como aplicativo."}},{"@type":"Question","name":"Como edito uma foto com amigos?","acceptedAnswer":{"@type":"Answer","text":"Clique em Editar junto e compartilhe as seis palavras, o código QR ou o link. Até cinco amigos entram no mesmo documento com cursores ao vivo, chat, voz e vídeo."}},{"@type":"Question","name":"Funciona no celular?","acceptedAnswer":{"@type":"Answer","text":"Sim. Os navegadores atuais de celular rodam o editor completo, e o modo Rápido deixa as edições mais comuns a um toque."}},{"@type":"Question","name":"A prévia CMYK serve para impressão?","acceptedAnswer":{"@type":"Answer","text":"É uma aproximação a partir de um modelo genérico de papel couché, sem motor de cor ICC. Use para pegar problemas cedo, não como prova de contrato."}}]}</script>
+</head>
+<body class="lt-page" data-lang="pt">
+<a class="lt-skip" href="#main">Pular para o conteúdo</a>
+<header class="lt-bar" data-bar>
+  <a class="lt-brand" href="/pixelotter/pt/" aria-label="Página inicial do pixelotter"><svg class="lt-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+  <rect x="2" y="2" width="36" height="36" rx="8" class="m-mount"/>
+  <rect x="9" y="10" width="22" height="20" rx="2.5" class="m-window"/>
+  <ellipse cx="13.5" cy="13.5" rx="3" ry="2.8" class="m-fur"/><ellipse cx="26.5" cy="13.5" rx="3" ry="2.8" class="m-fur"/>
+  <path d="M11 22c0 -6 4 -9 9 -9s9 3 9 9c0 4 -4 6 -9 6s-9 -2 -9 -6Z" class="m-fur"/>
+  <path d="M15 24c0 -2.6 2.2 -4 5 -4s5 1.4 5 4c0 2 -2.2 3 -5 3s-5 -1 -5 -3Z" class="m-belly"/>
+  <circle cx="16.4" cy="19.6" r="1.3" class="m-eye"/><circle cx="23.6" cy="19.6" r="1.3" class="m-eye"/>
+  <path d="M18.6 22.2h2.8l-1.4 1.4Z" class="m-eye"/>
+  <rect x="30" y="4" width="6" height="2.6" rx="1" class="m-pencil"/>
+</svg><span class="lt-brand-name">pixelotter</span></a>
+  <nav class="lt-nav" aria-label="Seções">
+    <a href="#sheet">Recursos</a>
+    <a href="#stack">Camadas</a>
+    <a href="#invite">Convites</a>
+    <a href="#formats">Arquivos</a>
+    <a href="#faq">Perguntas</a>
+  </nav>
+  <div class="lt-tools">
+    <div class="lt-lang" v-data="{ open: false }" @keydown.esc="open = closeMenu(open, $el)" @click.outside="open = false" @focusout="open = leaveMenu($event, open, $el)">
+      <button type="button" class="lt-chip" id="lt-lang-btn" aria-haspopup="menu" aria-controls="lt-lang-menu" aria-expanded="false" :aria-expanded="open ? 'true' : 'false'" @click="open = toggleMenu(open, $el)" @keydown.down.prevent="open = openMenu($el, 0)" @keydown.up.prevent="open = openMenu($el, -1)">
+        <svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="lt-chip-label"><span class="sr-only">Idioma: </span>Português</span><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <ul class="lt-menu" id="lt-lang-menu" role="menu" aria-labelledby="lt-lang-btn" hidden :hidden="!open" @keydown="open = menuKey($event, open, $el)">
+        <li role="none"><a role="menuitem" tabindex="-1" href="/pixelotter/" hreflang="en" lang="en" data-lang="en"><span class="lt-lang-code" aria-hidden="true">EN</span>English</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="/pixelotter/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page"><span class="lt-lang-code" aria-hidden="true">PT</span>Português<svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="/pixelotter/es/" hreflang="es" lang="es" data-lang="es"><span class="lt-lang-code" aria-hidden="true">ES</span>Español</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="/pixelotter/ja/" hreflang="ja" lang="ja" data-lang="ja"><span class="lt-lang-code" aria-hidden="true">JA</span>日本語</a></li>
+      </ul>
+    </div>
+    <button type="button" class="lt-switch lt-theme" role="switch" aria-checked="false" :aria-checked="dark ? 'true' : 'false'" aria-label="Tema escuro" :title="dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'" v-data="{ dark: isDark() }" v-init="watchTheme($el)" @lttheme="dark = $detail" @click="dark = setTheme(!dark)">
+      <span class="lt-switch-track" aria-hidden="true"><span class="lt-switch-knob"><svg class="lt-ic lt-ic-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg><svg class="lt-ic lt-ic-moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg></span></span>
+    </button>
+    <a class="lt-btn lt-btn-sm lt-open" href="/pixelotter/app/">Abrir o editor</a>
+  </div>
+</header>
+<main id="main">
+<section class="lt-hero" id="top" aria-labelledby="hero-title">
+  <div class="lt-wrap lt-hero-grid">
+    <div class="lt-hero-copy">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">01A</span><span>Mesa de luz 01</span><span class="lt-rebate-n" aria-hidden="true">02</span></p>
+      <h1 id="hero-title">Um editor de fotos com camadas que mora <em>no seu navegador.</em></h1>
+      <p class="lt-lede">Organize, recorte e retoque suas fotos no seu próprio aparelho, com camadas, seleções, filtros e arquivos PSD e TIFF. Chame amigos com seis palavras e editem juntos enquanto conversam. Nada é enviado.</p>
+      <div class="lt-cta">
+        <a class="lt-btn lt-btn-lg" href="/pixelotter/app/"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M3 16l5.5-5.5 4.5 4.5 2-2 6 6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="currentColor" stroke="none" opacity="0.3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M3 16l5.5-5.5 4.5 4.5 2-2 6 6"/></svg>Abrir o editor</a>
+        <a class="lt-btn lt-btn-lg lt-btn-ghost" href="/pixelotter/app/#quick"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Testar o modo Rápido</a>
+      </div>
+      <p class="lt-meta"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.82 15.32A4.5 4.5 0 0 1 9.27 14.93"/><path d="M5.99 12.49A8.5 8.5 0 0 1 6.43 12.08"/><path d="M3.16 9.66A12.5 12.5 0 0 1 3.59 9.25"/><path d="M11.66 6A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/><path d="M3 3l18 18"/></svg><span>Grátis e de código aberto. Sem conta. Funciona offline nos navegadores atuais de computador e celular.</span></p>
+    </div>
+    <div class="lt-hero-stage">
+      <div class="lt-box" data-box>
+        <span class="lt-reg lt-reg-a" aria-hidden="true"></span><span class="lt-reg lt-reg-b" aria-hidden="true"></span><span class="lt-reg lt-reg-c" aria-hidden="true"></span><span class="lt-reg lt-reg-d" aria-hidden="true"></span>
+        <figure class="lt-trans lt-trans-sea"><img src="/pixelotter/assets/prints/seascape.jpg" width="600" height="450" alt="Uma transparência de um mar calmo ao pôr do sol" decoding="async"></figure>
+        <figure class="lt-trans lt-trans-portrait"><img src="/pixelotter/assets/prints/portrait.jpg" width="450" height="600" alt="Uma transparência de um retrato de estúdio" decoding="async"></figure>
+        <div class="lt-hero-print" v-data v-init="drift($el)" @pointermove="lens($event, $el)" @pointerleave="unlens($el)">
+          <div class="lt-mount lt-mount-hero">
+            <img src="/pixelotter/assets/sample/before.jpg" width="1200" height="900" alt="Uma lontra de feltro com um pincel, a foto de exemplo sobre a mesa de luz" fetchpriority="high">
+          </div>
+          <div class="lt-loupe" aria-hidden="true"><div class="lt-loupe-px"></div></div>
+          <svg class="lt-circle" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><path d="M18 64C14 30 70 10 118 14C168 18 192 44 184 72C176 100 120 112 74 106C34 100 12 86 20 58"/></svg>
+          <p class="lt-note lt-note-hero" aria-hidden="true">esta aqui!</p>
+        </div>
+        <p class="sr-only">Passe o ponteiro sobre a foto: a lupa mostra os pixels de verdade.</p>
+      </div>
+      <svg class="lt-art lt-otto" viewBox="0 0 320 430" width="320" height="430" role="img" aria-label="Otto, a lontra técnica do laboratório, segura uma lupa sobre a mesa de luz">
+  <defs><radialGradient id="oh-fur" cx=".38" cy=".3" r=".8"><stop offset="0" class="a-s-fur-hi"/><stop offset=".6" class="a-s-fur"/><stop offset="1" class="a-s-fur-lo"/></radialGradient><linearGradient id="oh-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a-s-coat-hi"/><stop offset="1" class="a-s-coat-lo"/></linearGradient><radialGradient id="oh-glass" cx=".35" cy=".3" r=".75"><stop offset="0" class="a-s-glass-hi"/><stop offset=".7" class="a-s-glass"/><stop offset="1" class="a-s-glass-lo"/></radialGradient></defs>
+  <ellipse cx="160" cy="418" rx="110" ry="10" class="a-shadow"/>
+  <path d="M236 330c40 -6 66 18 62 46c-2 16 -18 22 -30 12c-10 -8 -8 -26 -32 -30Z" fill="url(#oh-fur)"/>
+  <path d="M70 262C74 226 110 206 160 206C210 206 246 226 250 262L266 410C230 422 90 422 54 410Z" fill="url(#oh-coat)"/>
+  <path d="M132 210L160 268L188 210C178 206 142 206 132 210Z" class="a-belly"/>
+  <path d="M132 210L160 268L146 296L118 222Z" class="a-coat-fold"/>
+  <path d="M188 210L160 268L174 296L202 222Z" class="a-coat-fold"/>
+  <path d="M160 268V410" class="a-seam"/>
+  <circle cx="168" cy="306" r="3.5" class="a-button"/><circle cx="168" cy="344" r="3.5" class="a-button"/><circle cx="168" cy="382" r="3.5" class="a-button"/>
+  <rect x="190" y="320" width="44" height="40" rx="5" class="a-pocket"/>
+  <rect x="198" y="300" width="6" height="30" rx="2" class="a-pencil-red"/>
+  <rect x="208" y="306" width="6" height="24" rx="2" class="a-pencil-cyan"/>
+  <rect x="218" y="303" width="6" height="27" rx="2" class="a-pencil-orange"/>
+  <rect x="86" y="300" width="50" height="18" rx="3" class="a-badge"/>
+  <rect x="91" y="305" width="12" height="8" rx="1.5" class="a-badge-photo"/>
+  <path d="M108 307h22M108 312h14" class="a-badge-line"/>
+  <path d="M96 236C76 262 74 300 92 330C102 346 120 344 126 330" fill="url(#oh-coat)" class="a-sleeve"/>
+  <g class="a-slide" transform="rotate(-10 120 338)">
+    <rect x="94" y="312" width="58" height="54" rx="6" class="a-mount"/>
+    <rect x="106" y="324" width="34" height="28" rx="2" class="a-slide-film"/>
+    <path d="M106 346l9 -9l7 6l8 -10l10 13v6h-34Z" class="a-slide-hill"/>
+    <circle cx="132" cy="331" r="3" class="a-slide-sun"/>
+  </g>
+  <ellipse cx="124" cy="336" rx="13" ry="11" fill="url(#oh-fur)"/>
+  <path d="M227 240C252 252 262 222 258 196" class="a-arm" fill="none" stroke="url(#oh-coat)" stroke-width="34" stroke-linecap="round"/>
+  <g transform="translate(160 132)">
+  <g class="a-head">
+    <ellipse cx="-58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="-58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <ellipse cx="58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <path d="M-76 6C-80 -46 -44 -72 0 -72C44 -72 80 -46 76 6C72 50 40 70 0 70C-40 70 -72 50 -76 6Z" fill="url(#oh-fur)"/>
+    <path d="M-60 -40C-46 -60 -22 -66 0 -66C10 -66 20 -64 28 -61C6 -58 -30 -50 -60 -40Z" class="a-shine"/>
+    <path d="M-50 22C-50 0 -30 -8 0 -8C30 -8 50 0 50 22C50 46 28 60 0 60C-28 60 -50 46 -50 22Z" class="a-belly"/>
+    <ellipse cx="-44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="-26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="-23" cy="-18" r="3" class="a-glint"/>
+    
+    <path d="M-12 6C-12 -1 12 -1 12 6C12 12 5 17 0 17C-5 17 -12 12 -12 6Z" class="a-nose"/>
+    <ellipse cx="-4" cy="3" rx="4" ry="2" class="a-glint" opacity=".6"/>
+    <path d="M0 17v7M0 24c-4 6 -12 6 -15 1M0 24c4 6 12 6 15 1" class="a-line"/>
+    <g class="a-whisker">
+      <path d="M-24 20c-18 -4 -34 -4 -52 0M-24 26c-18 0 -32 4 -48 10M24 20c18 -4 34 -4 52 0M24 26c18 0 32 4 48 10"/>
+    </g>
+    <g class="a-dots"><circle cx="-30" cy="22" r="1.6"/><circle cx="-24" cy="28" r="1.6"/><circle cx="-34" cy="30" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="24" cy="28" r="1.6"/><circle cx="34" cy="30" r="1.6"/></g>
+  </g></g>
+  <g class="a-grease" transform="rotate(-38 98 84)"><rect x="56" y="78" width="76" height="11" rx="5" class="a-pencil-red"/><path d="M132 78l14 5.5l-14 5.5Z" class="a-pencil-tip"/><path d="M70 78v11M76 78v11" class="a-pencil-wrap"/></g>
+  <path d="M186 118L252 188" class="a-loupe-handle"/>
+  <path d="M168 200C150 236 150 262 160 268" class="a-cord"/>
+  <circle cx="186" cy="118" r="34" class="a-loupe-rim"/>
+  <circle cx="186" cy="118" r="28" fill="url(#oh-glass)"/>
+  <ellipse cx="186" cy="118" rx="14" ry="16" class="a-eye"/>
+  <circle cx="192" cy="110" r="5" class="a-glint"/>
+  <path d="M168 102a26 26 0 0 1 20 -10" class="a-glass-hl"/>
+  <ellipse cx="256" cy="194" rx="14" ry="12" fill="url(#oh-fur)"/>
+  <path d="M248 186q8 -4 14 2" class="a-line" stroke-width="2"/>
+</svg>
+    </div>
+  </div>
+</section>
+<section class="lt-sec lt-sheet-sec" id="sheet" aria-labelledby="sheet-title">
+  <div class="lt-wrap">
+    <div class="lt-head">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">03A</span><span>Folha de slides 9 quadros</span><span class="lt-rebate-n" aria-hidden="true">04</span></p>
+      <h2 id="sheet-title">Tudo o que um laboratório tinha. <em>E camadas.</em></h2>
+      <p class="lt-sub">Uma área de trabalho completa, com barra de menus, barra de opções, barra de ferramentas, painéis encaixáveis e abas de documentos, e um modo Rápido para edições de um toque no celular.</p>
+    </div>
+    <ol class="lt-pockets">
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect x="34" y="30" width="62" height="42" rx="4" class="mi-cyan"/><rect x="50" y="22" width="62" height="42" rx="4" class="mi-orange"/><rect x="66" y="14" width="62" height="42" rx="4" class="mi-red"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M12 2.5l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg><span class="lt-slide-n" aria-hidden="true">12A</span></div>
+        <h3>Camadas e máscaras</h3>
+        <p>Grupos, modos de mesclagem, opacidade e preenchimento, máscaras de camada, recorte, camadas de ajuste e de preenchimento, estilos de camada.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect x="28" y="16" width="104" height="58" rx="3" class="mi-photo"/><path d="M28 60l26 -20l20 14l22 -22l36 28v14h-104Z" class="mi-hill"/><ellipse cx="80" cy="44" rx="34" ry="22" class="mi-ants"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21L14 10"/><path d="M18 2Q18.48 5.52 22 6Q18.48 6.48 18 10Q17.52 6.48 14 6Q17.52 5.52 18 2Z"/><path d="M11 4h.01"/><path d="M20.5 13h.01"/></svg><span class="lt-slide-n" aria-hidden="true">13A</span></div>
+        <h3>Seleções</h3>
+        <p>Letreiro, laço, laço poligonal, varinha mágica e seleção rápida, com suavizar, expandir, contrair e canais como seleção.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M24 62c20 -30 38 -30 50 -10s30 18 46 -12" class="mi-stroke"/><circle cx="124" cy="38" r="11" class="mi-cursor"/><path d="M124 34v8M120 38h8" class="mi-cursor-x"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4l-6.5 6.5"/><path d="M12.09 9.09L14.91 11.91L13.14 13.68L10.32 10.86Z"/><path d="M10.32 10.86C8 13 6 16 3.5 20.5c4.5-2.5 7.5-4.5 9.64-6.82"/></svg><span class="lt-slide-n" aria-hidden="true">14A</span></div>
+        <h3>Pincéis e ferramentas</h3>
+        <p>Pincel, borracha, carimbo, recuperação, subexposição e superexposição, degradê, texto, formas, caneta, corte e transformação livre.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M30 16v58h100" class="mi-axis"/><g class="mi-bars"><rect x="38" y="58" width="8" height="16"/><rect x="50" y="46" width="8" height="28"/><rect x="62" y="36" width="8" height="38"/><rect x="74" y="42" width="8" height="32"/><rect x="86" y="30" width="8" height="44"/><rect x="98" y="50" width="8" height="24"/><rect x="110" y="60" width="8" height="14"/></g><path d="M30 74C70 74 60 16 130 16" class="mi-curve"/><circle cx="80" cy="45" r="4" class="mi-dot"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M15 4v4"/><path d="M3 12h18"/><path d="M8 10v4"/><path d="M3 18h18"/><path d="M13 16v4"/></svg><span class="lt-slide-n" aria-hidden="true">15A</span></div>
+        <h3>Níveis, curvas, filtros</h3>
+        <p>Grupos de desfoque, nitidez, ruído, distorção e estilização, dissolver e preenchimento sensível ao conteúdo.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><g class="mi-file"><path d="M28 22h30l8 8v38h-38Z"/><path d="M66 22h30l8 8v38h-38Z"/><path d="M104 22h28l8 8v38h-36Z"/></g><g class="mi-ext"><rect x="30" y="50" width="26" height="12" rx="2" class="mi-tag-cyan"/><rect x="68" y="50" width="28" height="12" rx="2" class="mi-tag-orange"/><rect x="106" y="50" width="26" height="12" rx="2" class="mi-tag-red"/></g></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M9 10a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M8 18l3-3 2 2 1.5-1.5L16 17"/></svg><span class="lt-slide-n" aria-hidden="true">16A</span></div>
+        <h3>Arquivos de verdade</h3>
+        <p>PSD com camadas para abrir e salvar, TIFF, PNG, JPEG, WebP e AVIF quando o navegador consegue, GIF, BMP e o projeto .pxo.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><g class="mi-ink"><circle cx="66" cy="38" r="18" class="mi-c"/><circle cx="90" cy="38" r="18" class="mi-m"/><circle cx="78" cy="56" r="18" class="mi-y"/></g><g class="mi-k"><circle cx="122" cy="20" r="3"/><circle cx="130" cy="20" r="2"/><circle cx="122" cy="28" r="2"/><circle cx="130" cy="28" r="3"/></g></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><path d="M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span class="lt-slide-n" aria-hidden="true">17A</span></div>
+        <h3>Prova para impressão</h3>
+        <p>Uma prévia CMYK aproximada, aviso de gama e exportação TIFF em CMYK, a partir de um modelo genérico de impressão.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M26 54h108" class="mi-axis"/><g class="mi-steps"><circle cx="34" cy="54" r="6"/><circle cx="58" cy="54" r="6"/><circle cx="82" cy="54" r="6"/><circle cx="106" cy="54" r="6"/></g><circle cx="130" cy="54" r="6" class="mi-step-off"/><path d="M118 38c0 -12 -8 -18 -22 -18h-16M80 20l8 -7M80 20l8 7" class="mi-undo"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.11 17.79A9 9 0 1 0 3.84 8.2"/><path d="M8.33 7.8L3.84 8.2L3.45 3.71"/><path d="M12 7.5V12l3 2"/></svg><span class="lt-slide-n" aria-hidden="true">18A</span></div>
+        <h3>Histórico</h3>
+        <p>Desfazer sem limite, com painel de histórico, salvamento automático neste navegador e recuperação depois de uma falha.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><defs><pattern id="mi-chk" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" class="mi-chk-a"/><rect width="5" height="5" class="mi-chk-b"/><rect x="5" y="5" width="5" height="5" class="mi-chk-b"/></pattern></defs><rect x="30" y="14" width="100" height="62" rx="3" fill="url(#mi-chk)" class="mi-check"/><path d="M62 76c0 -18 4 -26 18 -26s18 8 18 26Z" class="mi-sil"/><circle cx="80" cy="38" r="13" class="mi-sil"/><circle cx="69" cy="28" r="4" class="mi-sil"/><circle cx="91" cy="28" r="4" class="mi-sil"/><path d="M44 22l8 0M44 22v8" class="mi-cropmark"/><path d="M116 68h-8M116 68v-8" class="mi-cropmark"/></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.36 8.85L20 18"/><path d="M8.36 15.15L20 6"/></svg><span class="lt-slide-n" aria-hidden="true">19A</span></div>
+        <h3>Remover o fundo</h3>
+        <p>Um modelo de licença aberta roda no seu aparelho, com pincel de refino e bordas suaves.</p>
+      </article></li>
+      <li class="lt-pocket"><article class="lt-slide">
+        <div class="lt-slide-window"><svg class="lt-mini" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><g class="mi-c1"><path d="M38 24l0 22l6 -6l5 10l4 -2l-5 -10l8 0Z"/><rect x="50" y="46" width="22" height="8" rx="3"/></g><g class="mi-c2"><path d="M96 16l0 22l6 -6l5 10l4 -2l-5 -10l8 0Z"/><rect x="108" y="38" width="22" height="8" rx="3"/></g><g class="mi-c3"><path d="M74 46l0 22l6 -6l5 10l4 -2l-5 -10l8 0Z"/><rect x="86" y="68" width="22" height="8" rx="3"/></g></svg><svg class="lt-ic lt-ic-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 5.5 0 0 1 14 0Z"/><path d="M14.78 4.05A3 3 0 0 1 19.5 6.5A3 3 0 0 1 15.85 9.43"/><path d="M17.4 15.57A5.5 5.5 0 0 1 22 21"/></svg><span class="lt-slide-n" aria-hidden="true">20A</span></div>
+        <h3>Editar junto</h3>
+        <p>Até cinco amigos no mesmo documento, com cursores ao vivo, bloqueio por camada e papéis de ver ou editar.</p>
+      </article></li>
+    </ol>
+  </div>
+</section>
+<section class="lt-sec lt-stack-sec" id="stack" aria-labelledby="stack-title">
+  <div class="lt-wrap lt-split" v-data="{ mode: 'multiply', fan: false }">
+    <div class="lt-split-copy">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">05A</span><span>Transparências 3 camadas</span><span class="lt-rebate-n" aria-hidden="true">06</span></p>
+      <h2 id="stack-title">Camadas são transparências. <em>Abra o leque.</em></h2>
+      <p class="lt-sub">A mesa de luz sempre trabalhou em camadas: uma folha sobre a outra. O pixelotter mantém essa ideia, com modos de mesclagem que misturam as folhas enquanto você empilha.</p>
+      <p class="lt-label" id="blend-label">Modo de mesclagem das camadas de cima</p>
+      <div class="lt-seg" role="radiogroup" aria-labelledby="blend-label" @keydown="mode = radioKey($event, mode, $el)">
+        <button type="button" role="radio" data-v="normal" aria-checked="false" tabindex="-1" :aria-checked="mode === 'normal' ? 'true' : 'false'" :tabindex="mode === 'normal' ? 0 : -1" @click="mode = 'normal'">Normal</button>
+        <button type="button" role="radio" data-v="multiply" aria-checked="true" tabindex="0" :aria-checked="mode === 'multiply' ? 'true' : 'false'" :tabindex="mode === 'multiply' ? 0 : -1" @click="mode = 'multiply'">Multiplicação</button>
+        <button type="button" role="radio" data-v="screen" aria-checked="false" tabindex="-1" :aria-checked="mode === 'screen' ? 'true' : 'false'" :tabindex="mode === 'screen' ? 0 : -1" @click="mode = 'screen'">Divisão</button>
+        <button type="button" role="radio" data-v="overlay" aria-checked="false" tabindex="-1" :aria-checked="mode === 'overlay' ? 'true' : 'false'" :tabindex="mode === 'overlay' ? 0 : -1" @click="mode = 'overlay'">Sobrepor</button>
+        <button type="button" role="radio" data-v="difference" aria-checked="false" tabindex="-1" :aria-checked="mode === 'difference' ? 'true' : 'false'" :tabindex="mode === 'difference' ? 0 : -1" @click="mode = 'difference'">Diferença</button>
+      </div>
+      <button type="button" class="lt-switch lt-switch-row" role="switch" aria-checked="false" :aria-checked="fan ? 'true' : 'false'" @click="fan = !fan">
+        <span class="lt-switch-track" aria-hidden="true"><span class="lt-switch-knob"><svg class="lt-ic lt-ic-xs" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M12 2.5l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></span></span>
+        <span>Separar as camadas em leque</span>
+      </button>
+    </div>
+    <figure class="lt-stack" :data-mode="mode" data-mode="multiply" :class="{ 'is-fanned': fan }">
+      <div class="lt-stack-scene">
+        <div class="lt-sheet lt-sheet-1"><img src="/pixelotter/assets/prints/teapot.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"><span class="lt-sheet-tag">1 Foto</span></div>
+        <div class="lt-sheet lt-sheet-2"><span class="lt-sheet-tag">2 Banho de cor</span></div>
+        <div class="lt-sheet lt-sheet-3"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><path class="lt-gp" d="M60 70h40M60 70v40M340 70h-40M340 70v40M60 230h40M60 230v-40M340 230h-40M340 230v-40"/><path class="lt-gp" d="M196 112c-34 -4 -58 18 -54 44c4 28 46 40 76 28c26 -10 30 -44 10 -60c-10 -8 -24 -12 -40 -10"/><path class="lt-gp lt-gp-thin" d="M250 150c30 -10 44 -30 50 -50M300 100l-14 2M300 100l2 14"/></svg><span class="lt-sheet-tag">3 Lápis dermatográfico</span></div>
+      </div>
+      <figcaption>Três camadas do mesmo documento. O modo de mesclagem decide como as folhas de cima se misturam com a foto embaixo.</figcaption>
+      <p class="lt-note lt-note-stack" aria-hidden="true">mesmos pixels, nova mistura</p>
+    </figure>
+  </div>
+</section>
+<section class="lt-sec lt-cut-sec" id="cut" aria-labelledby="cut-title">
+  <div class="lt-wrap">
+    <div class="lt-head lt-head-center">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">21A</span><span>Quadro 21 um recorte limpo</span><span class="lt-rebate-n" aria-hidden="true">22</span></p>
+      <h2 id="cut-title">Tire o assunto de cima da mesa.</h2>
+      <p class="lt-sub">Arraste a linha de lápis para comparar. O recorte roda no seu navegador e deixa uma máscara em que você continua pintando.</p>
+    </div>
+    <figure class="lt-compare-frame">
+      <div class="lt-compare" v-data="{ pos: 40, dragging: false }" v-init="sweep($el)" @ltpos="pos = $detail" :style="{ '--pos': pos + '%' }" @pointerdown="dragging = true; pos = at($event, $el)" @pointermove="dragging && (pos = at($event, $el))" @pointerup="dragging = false" @pointercancel="dragging = false" @pointerleave="dragging = false">
+        <img class="lt-compare-before" src="/pixelotter/assets/sample/before.jpg" width="1200" height="900" alt="Antes: a foto de exemplo de uma lontra de feltro sobre uma mesa" draggable="false" loading="lazy" decoding="async">
+        <div class="lt-compare-after"><img src="/pixelotter/assets/sample/after.png" width="1200" height="900" alt="Depois: a mesma lontra recortada pelo modelo no navegador, sobre um fundo liso" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="lt-compare-line"><span class="lt-compare-knob" role="slider" tabindex="0" aria-label="Comparar antes e depois da remoção de fundo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" :aria-valuenow="Math.round(pos)" :aria-valuetext="Math.round(pos) + '%'" @keydown="pos = slideKey($event, pos)"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.36 8.85L20 18"/><path d="M8.36 15.15L20 6"/></svg></span></div>
+        <span class="lt-compare-tag lt-compare-tag-l" aria-hidden="true">Antes</span>
+        <span class="lt-compare-tag lt-compare-tag-r" aria-hidden="true">Depois</span>
+      </div>
+      <figcaption><span class="lt-mono">21A</span> Resultado real do modelo de recorte no navegador, numa amostra ilustrada.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="lt-sec lt-invite-sec" id="invite" aria-labelledby="invite-title">
+  <div class="lt-wrap">
+    <div class="lt-head">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">22A</span><span>Envelope do laboratório 3 entradas</span><span class="lt-rebate-n" aria-hidden="true">23</span></p>
+      <h2 id="invite-title">Três jeitos de entrar. <em>As mesmas seis palavras.</em></h2>
+      <p class="lt-sub">Abra uma sala e seus amigos entram de qualquer aparelho. Sem conta, sem servidor nosso, nada para instalar.</p>
+    </div>
+    <div class="lt-envelope" role="group" aria-label="Envelope de pedido de uma sala compartilhada">
+      <div class="lt-envelope-flap" aria-hidden="true"></div>
+      <div class="lt-envelope-field lt-field-words">
+        <h3><span class="lt-pencil-n" aria-hidden="true">1</span><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01"/><path d="M10 10h.01"/><path d="M14 10h.01"/><path d="M18 10h.01"/><path d="M7 15h10"/></svg><span>Seis palavras</span></h3>
+        <p>Leia em voz alta ou cole onde quiser. As quatro primeiras letras de cada palavra já bastam.</p>
+        <ul class="lt-words" aria-label="Palavras de exemplo, não é uma sala real"><li>amber</li><li>otter</li><li>paper</li><li>river</li><li>silver</li><li>velvet</li></ul>
+      </div>
+      <div class="lt-envelope-field lt-field-qr">
+        <h3><span class="lt-pencil-n" aria-hidden="true">2</span><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></svg><span>Um código QR</span></h3>
+        <p>A câmera do celular abre a sala na hora.</p>
+        <svg class="lt-qr" viewBox="0 0 33 33" width="132" height="132" role="img" aria-label="Um código QR impresso no envelope" shape-rendering="crispEdges"><rect width="33" height="33" class="a-qr-bg"/><path d="M2 2h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM5 2h1v1h-1ZM6 2h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM13 2h1v1h-1ZM14 2h1v1h-1ZM16 2h1v1h-1ZM17 2h1v1h-1ZM19 2h1v1h-1ZM20 2h1v1h-1ZM21 2h1v1h-1ZM24 2h1v1h-1ZM25 2h1v1h-1ZM26 2h1v1h-1ZM27 2h1v1h-1ZM28 2h1v1h-1ZM29 2h1v1h-1ZM30 2h1v1h-1ZM2 3h1v1h-1ZM8 3h1v1h-1ZM11 3h1v1h-1ZM13 3h1v1h-1ZM14 3h1v1h-1ZM17 3h1v1h-1ZM19 3h1v1h-1ZM24 3h1v1h-1ZM30 3h1v1h-1ZM2 4h1v1h-1ZM4 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM11 4h1v1h-1ZM12 4h1v1h-1ZM13 4h1v1h-1ZM16 4h1v1h-1ZM17 4h1v1h-1ZM19 4h1v1h-1ZM21 4h1v1h-1ZM22 4h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM27 4h1v1h-1ZM28 4h1v1h-1ZM30 4h1v1h-1ZM2 5h1v1h-1ZM4 5h1v1h-1ZM5 5h1v1h-1ZM6 5h1v1h-1ZM8 5h1v1h-1ZM12 5h1v1h-1ZM13 5h1v1h-1ZM16 5h1v1h-1ZM20 5h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM27 5h1v1h-1ZM28 5h1v1h-1ZM30 5h1v1h-1ZM2 6h1v1h-1ZM4 6h1v1h-1ZM5 6h1v1h-1ZM6 6h1v1h-1ZM8 6h1v1h-1ZM14 6h1v1h-1ZM15 6h1v1h-1ZM17 6h1v1h-1ZM19 6h1v1h-1ZM20 6h1v1h-1ZM22 6h1v1h-1ZM24 6h1v1h-1ZM26 6h1v1h-1ZM27 6h1v1h-1ZM28 6h1v1h-1ZM30 6h1v1h-1ZM2 7h1v1h-1ZM8 7h1v1h-1ZM10 7h1v1h-1ZM14 7h1v1h-1ZM15 7h1v1h-1ZM16 7h1v1h-1ZM17 7h1v1h-1ZM19 7h1v1h-1ZM20 7h1v1h-1ZM21 7h1v1h-1ZM22 7h1v1h-1ZM24 7h1v1h-1ZM30 7h1v1h-1ZM2 8h1v1h-1ZM3 8h1v1h-1ZM4 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM8 8h1v1h-1ZM10 8h1v1h-1ZM12 8h1v1h-1ZM14 8h1v1h-1ZM16 8h1v1h-1ZM18 8h1v1h-1ZM20 8h1v1h-1ZM22 8h1v1h-1ZM24 8h1v1h-1ZM25 8h1v1h-1ZM26 8h1v1h-1ZM27 8h1v1h-1ZM28 8h1v1h-1ZM29 8h1v1h-1ZM30 8h1v1h-1ZM13 9h1v1h-1ZM14 9h1v1h-1ZM18 9h1v1h-1ZM19 9h1v1h-1ZM20 9h1v1h-1ZM21 9h1v1h-1ZM2 10h1v1h-1ZM5 10h1v1h-1ZM7 10h1v1h-1ZM8 10h1v1h-1ZM10 10h1v1h-1ZM15 10h1v1h-1ZM16 10h1v1h-1ZM20 10h1v1h-1ZM23 10h1v1h-1ZM25 10h1v1h-1ZM2 11h1v1h-1ZM3 11h1v1h-1ZM4 11h1v1h-1ZM6 11h1v1h-1ZM11 11h1v1h-1ZM12 11h1v1h-1ZM14 11h1v1h-1ZM15 11h1v1h-1ZM16 11h1v1h-1ZM18 11h1v1h-1ZM22 11h1v1h-1ZM24 11h1v1h-1ZM25 11h1v1h-1ZM27 11h1v1h-1ZM30 11h1v1h-1ZM2 12h1v1h-1ZM4 12h1v1h-1ZM5 12h1v1h-1ZM8 12h1v1h-1ZM10 12h1v1h-1ZM11 12h1v1h-1ZM15 12h1v1h-1ZM16 12h1v1h-1ZM18 12h1v1h-1ZM19 12h1v1h-1ZM21 12h1v1h-1ZM26 12h1v1h-1ZM27 12h1v1h-1ZM28 12h1v1h-1ZM29 12h1v1h-1ZM2 13h1v1h-1ZM6 13h1v1h-1ZM7 13h1v1h-1ZM9 13h1v1h-1ZM10 13h1v1h-1ZM13 13h1v1h-1ZM15 13h1v1h-1ZM16 13h1v1h-1ZM17 13h1v1h-1ZM18 13h1v1h-1ZM20 13h1v1h-1ZM21 13h1v1h-1ZM23 13h1v1h-1ZM25 13h1v1h-1ZM28 13h1v1h-1ZM29 13h1v1h-1ZM2 14h1v1h-1ZM4 14h1v1h-1ZM7 14h1v1h-1ZM8 14h1v1h-1ZM10 14h1v1h-1ZM11 14h1v1h-1ZM13 14h1v1h-1ZM14 14h1v1h-1ZM15 14h1v1h-1ZM16 14h1v1h-1ZM18 14h1v1h-1ZM19 14h1v1h-1ZM24 14h1v1h-1ZM25 14h1v1h-1ZM27 14h1v1h-1ZM29 14h1v1h-1ZM30 14h1v1h-1ZM2 15h1v1h-1ZM7 15h1v1h-1ZM10 15h1v1h-1ZM13 15h1v1h-1ZM14 15h1v1h-1ZM15 15h1v1h-1ZM19 15h1v1h-1ZM20 15h1v1h-1ZM21 15h1v1h-1ZM22 15h1v1h-1ZM25 15h1v1h-1ZM4 16h1v1h-1ZM5 16h1v1h-1ZM6 16h1v1h-1ZM8 16h1v1h-1ZM9 16h1v1h-1ZM11 16h1v1h-1ZM14 16h1v1h-1ZM15 16h1v1h-1ZM16 16h1v1h-1ZM18 16h1v1h-1ZM19 16h1v1h-1ZM20 16h1v1h-1ZM23 16h1v1h-1ZM24 16h1v1h-1ZM26 16h1v1h-1ZM27 16h1v1h-1ZM28 16h1v1h-1ZM29 16h1v1h-1ZM30 16h1v1h-1ZM6 17h1v1h-1ZM10 17h1v1h-1ZM11 17h1v1h-1ZM14 17h1v1h-1ZM15 17h1v1h-1ZM16 17h1v1h-1ZM17 17h1v1h-1ZM18 17h1v1h-1ZM19 17h1v1h-1ZM21 17h1v1h-1ZM23 17h1v1h-1ZM25 17h1v1h-1ZM26 17h1v1h-1ZM27 17h1v1h-1ZM29 17h1v1h-1ZM2 18h1v1h-1ZM3 18h1v1h-1ZM8 18h1v1h-1ZM9 18h1v1h-1ZM11 18h1v1h-1ZM14 18h1v1h-1ZM15 18h1v1h-1ZM16 18h1v1h-1ZM18 18h1v1h-1ZM19 18h1v1h-1ZM22 18h1v1h-1ZM25 18h1v1h-1ZM29 18h1v1h-1ZM3 19h1v1h-1ZM4 19h1v1h-1ZM5 19h1v1h-1ZM7 19h1v1h-1ZM10 19h1v1h-1ZM12 19h1v1h-1ZM16 19h1v1h-1ZM18 19h1v1h-1ZM19 19h1v1h-1ZM23 19h1v1h-1ZM24 19h1v1h-1ZM25 19h1v1h-1ZM27 19h1v1h-1ZM30 19h1v1h-1ZM2 20h1v1h-1ZM4 20h1v1h-1ZM6 20h1v1h-1ZM7 20h1v1h-1ZM8 20h1v1h-1ZM9 20h1v1h-1ZM15 20h1v1h-1ZM18 20h1v1h-1ZM20 20h1v1h-1ZM22 20h1v1h-1ZM23 20h1v1h-1ZM25 20h1v1h-1ZM29 20h1v1h-1ZM30 20h1v1h-1ZM6 21h1v1h-1ZM7 21h1v1h-1ZM9 21h1v1h-1ZM10 21h1v1h-1ZM11 21h1v1h-1ZM12 21h1v1h-1ZM13 21h1v1h-1ZM14 21h1v1h-1ZM15 21h1v1h-1ZM17 21h1v1h-1ZM19 21h1v1h-1ZM20 21h1v1h-1ZM22 21h1v1h-1ZM23 21h1v1h-1ZM29 21h1v1h-1ZM30 21h1v1h-1ZM2 22h1v1h-1ZM6 22h1v1h-1ZM8 22h1v1h-1ZM10 22h1v1h-1ZM16 22h1v1h-1ZM22 22h1v1h-1ZM23 22h1v1h-1ZM24 22h1v1h-1ZM25 22h1v1h-1ZM26 22h1v1h-1ZM28 22h1v1h-1ZM10 23h1v1h-1ZM14 23h1v1h-1ZM15 23h1v1h-1ZM18 23h1v1h-1ZM20 23h1v1h-1ZM22 23h1v1h-1ZM26 23h1v1h-1ZM28 23h1v1h-1ZM29 23h1v1h-1ZM30 23h1v1h-1ZM2 24h1v1h-1ZM3 24h1v1h-1ZM4 24h1v1h-1ZM5 24h1v1h-1ZM6 24h1v1h-1ZM7 24h1v1h-1ZM8 24h1v1h-1ZM11 24h1v1h-1ZM12 24h1v1h-1ZM13 24h1v1h-1ZM14 24h1v1h-1ZM15 24h1v1h-1ZM16 24h1v1h-1ZM18 24h1v1h-1ZM20 24h1v1h-1ZM22 24h1v1h-1ZM24 24h1v1h-1ZM26 24h1v1h-1ZM29 24h1v1h-1ZM2 25h1v1h-1ZM8 25h1v1h-1ZM10 25h1v1h-1ZM11 25h1v1h-1ZM12 25h1v1h-1ZM15 25h1v1h-1ZM18 25h1v1h-1ZM22 25h1v1h-1ZM26 25h1v1h-1ZM27 25h1v1h-1ZM28 25h1v1h-1ZM29 25h1v1h-1ZM2 26h1v1h-1ZM4 26h1v1h-1ZM5 26h1v1h-1ZM6 26h1v1h-1ZM8 26h1v1h-1ZM12 26h1v1h-1ZM14 26h1v1h-1ZM16 26h1v1h-1ZM17 26h1v1h-1ZM18 26h1v1h-1ZM19 26h1v1h-1ZM22 26h1v1h-1ZM23 26h1v1h-1ZM24 26h1v1h-1ZM25 26h1v1h-1ZM26 26h1v1h-1ZM2 27h1v1h-1ZM4 27h1v1h-1ZM5 27h1v1h-1ZM6 27h1v1h-1ZM8 27h1v1h-1ZM10 27h1v1h-1ZM11 27h1v1h-1ZM12 27h1v1h-1ZM15 27h1v1h-1ZM16 27h1v1h-1ZM19 27h1v1h-1ZM21 27h1v1h-1ZM24 27h1v1h-1ZM26 27h1v1h-1ZM27 27h1v1h-1ZM28 27h1v1h-1ZM29 27h1v1h-1ZM2 28h1v1h-1ZM4 28h1v1h-1ZM5 28h1v1h-1ZM6 28h1v1h-1ZM8 28h1v1h-1ZM12 28h1v1h-1ZM13 28h1v1h-1ZM14 28h1v1h-1ZM15 28h1v1h-1ZM16 28h1v1h-1ZM18 28h1v1h-1ZM19 28h1v1h-1ZM22 28h1v1h-1ZM26 28h1v1h-1ZM27 28h1v1h-1ZM28 28h1v1h-1ZM30 28h1v1h-1ZM2 29h1v1h-1ZM8 29h1v1h-1ZM11 29h1v1h-1ZM13 29h1v1h-1ZM14 29h1v1h-1ZM16 29h1v1h-1ZM17 29h1v1h-1ZM18 29h1v1h-1ZM19 29h1v1h-1ZM20 29h1v1h-1ZM21 29h1v1h-1ZM22 29h1v1h-1ZM26 29h1v1h-1ZM29 29h1v1h-1ZM2 30h1v1h-1ZM3 30h1v1h-1ZM4 30h1v1h-1ZM5 30h1v1h-1ZM6 30h1v1h-1ZM7 30h1v1h-1ZM8 30h1v1h-1ZM10 30h1v1h-1ZM12 30h1v1h-1ZM13 30h1v1h-1ZM14 30h1v1h-1ZM15 30h1v1h-1ZM17 30h1v1h-1ZM19 30h1v1h-1ZM22 30h1v1h-1ZM23 30h1v1h-1ZM24 30h1v1h-1ZM27 30h1v1h-1ZM29 30h1v1h-1Z" class="a-qr-fg"/></svg>
+      </div>
+      <div class="lt-envelope-field lt-field-link" v-data="{ copied: false }" @ltcopied="copied = $detail">
+        <h3><span class="lt-pencil-n" aria-hidden="true">3</span><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></svg><span>Um link com botão Copiar</span></h3>
+        <p>As palavras vão depois do sinal #, que os navegadores nunca mandam para servidor nenhum.</p>
+        <div class="lt-linkline"><code class="lt-mono">app/#join=amber-otter-paper-river-silver-velvet</code>
+          <button type="button" class="lt-btn lt-btn-sm lt-btn-ghost" @click="copied = copyText('app/#join=amber-otter-paper-river-silver-velvet', $el)" aria-label="Copiar o link de exemplo"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span v-show="!copied">Copiar o link de exemplo</span><span v-show="copied" hidden :hidden="!copied">Copiado</span></button>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite"><span v-show="copied" hidden :hidden="!copied">Copiado</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="lt-sec lt-room-sec" id="room" aria-labelledby="room-title">
+  <div class="lt-wrap lt-split lt-split-rev">
+    <div class="lt-room-stage"><svg class="lt-art lt-room-art" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="Otto e dois amigos debruçados sobre a mesma mesa de luz, cada um com seu cursor">
+  <defs><radialGradient id="or-fur" cx=".38" cy=".3" r=".8"><stop offset="0" class="a-s-fur-hi"/><stop offset=".6" class="a-s-fur"/><stop offset="1" class="a-s-fur-lo"/></radialGradient><linearGradient id="or-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a-s-coat-hi"/><stop offset="1" class="a-s-coat-lo"/></linearGradient><radialGradient id="or-glass" cx=".35" cy=".3" r=".75"><stop offset="0" class="a-s-glass-hi"/><stop offset=".7" class="a-s-glass"/><stop offset="1" class="a-s-glass-lo"/></radialGradient><radialGradient id="or-box" cx=".5" cy=".4" r=".7"><stop offset="0" class="a-s-glow-hi"/><stop offset=".7" class="a-s-glow"/><stop offset="1" class="a-s-glow-lo"/></radialGradient></defs>
+  <ellipse cx="280" cy="380" rx="250" ry="14" class="a-shadow"/>
+  
+  <g transform="translate(110 150) scale(0.82)"><path d="M-64 124C-64 74 -38 50 0 50C38 50 64 74 64 124Z" class="a-sweater c-cyan"/><path d="M-20 54q20 14 40 0" class="a-collar"/>
+  <g class="a-head">
+    <ellipse cx="-58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="-58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <ellipse cx="58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <path d="M-76 6C-80 -46 -44 -72 0 -72C44 -72 80 -46 76 6C72 50 40 70 0 70C-40 70 -72 50 -76 6Z" fill="url(#or-fur)"/>
+    <path d="M-60 -40C-46 -60 -22 -66 0 -66C10 -66 20 -64 28 -61C6 -58 -30 -50 -60 -40Z" class="a-shine"/>
+    <path d="M-50 22C-50 0 -30 -8 0 -8C30 -8 50 0 50 22C50 46 28 60 0 60C-28 60 -50 46 -50 22Z" class="a-belly"/>
+    <ellipse cx="-44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="-26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="-23" cy="-18" r="3" class="a-glint"/>
+    <ellipse cx="26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="29" cy="-18" r="3" class="a-glint"/>
+    <path d="M-12 6C-12 -1 12 -1 12 6C12 12 5 17 0 17C-5 17 -12 12 -12 6Z" class="a-nose"/>
+    <ellipse cx="-4" cy="3" rx="4" ry="2" class="a-glint" opacity=".6"/>
+    <path d="M0 17v7M0 24c-4 6 -12 6 -15 1M0 24c4 6 12 6 15 1" class="a-line"/>
+    <g class="a-whisker">
+      <path d="M-24 20c-18 -4 -34 -4 -52 0M-24 26c-18 0 -32 4 -48 10M24 20c18 -4 34 -4 52 0M24 26c18 0 32 4 48 10"/>
+    </g>
+    <g class="a-dots"><circle cx="-30" cy="22" r="1.6"/><circle cx="-24" cy="28" r="1.6"/><circle cx="-34" cy="30" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="24" cy="28" r="1.6"/><circle cx="34" cy="30" r="1.6"/></g>
+  </g></g>
+  <g class="a-cursor c-cyan" transform="translate(142.8 218.88)"><path d="M0 0l0 26l7 -7l6 13l5 -2l-6 -13l10 0Z"/></g>
+  
+  <g transform="translate(450 150) scale(0.82)"><path d="M-64 124C-64 74 -38 50 0 50C38 50 64 74 64 124Z" class="a-sweater c-orange"/><path d="M-20 54q20 14 40 0" class="a-collar"/>
+  <g class="a-head">
+    <ellipse cx="-58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="-58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <ellipse cx="58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <path d="M-76 6C-80 -46 -44 -72 0 -72C44 -72 80 -46 76 6C72 50 40 70 0 70C-40 70 -72 50 -76 6Z" fill="url(#or-fur)"/>
+    <path d="M-60 -40C-46 -60 -22 -66 0 -66C10 -66 20 -64 28 -61C6 -58 -30 -50 -60 -40Z" class="a-shine"/>
+    <path d="M-50 22C-50 0 -30 -8 0 -8C30 -8 50 0 50 22C50 46 28 60 0 60C-28 60 -50 46 -50 22Z" class="a-belly"/>
+    <ellipse cx="-44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <path d="M-36 -14q10 -8 20 0" class="a-line" stroke-width="4"/>
+    <ellipse cx="26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="29" cy="-18" r="3" class="a-glint"/>
+    <path d="M-12 6C-12 -1 12 -1 12 6C12 12 5 17 0 17C-5 17 -12 12 -12 6Z" class="a-nose"/>
+    <ellipse cx="-4" cy="3" rx="4" ry="2" class="a-glint" opacity=".6"/>
+    <path d="M0 17v7M0 24c-4 6 -12 6 -15 1M0 24c4 6 12 6 15 1" class="a-line"/>
+    <g class="a-whisker">
+      <path d="M-24 20c-18 -4 -34 -4 -52 0M-24 26c-18 0 -32 4 -48 10M24 20c18 -4 34 -4 52 0M24 26c18 0 32 4 48 10"/>
+    </g>
+    <g class="a-dots"><circle cx="-30" cy="22" r="1.6"/><circle cx="-24" cy="28" r="1.6"/><circle cx="-34" cy="30" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="24" cy="28" r="1.6"/><circle cx="34" cy="30" r="1.6"/></g>
+  </g></g>
+  <g class="a-cursor c-orange" transform="translate(482.8 218.88)"><path d="M0 0l0 26l7 -7l6 13l5 -2l-6 -13l10 0Z"/></g>
+  
+  <g transform="translate(280 112) scale(0.92)"><path d="M-64 124C-64 74 -38 50 0 50C38 50 64 74 64 124Z" class="a-sweater c-red"/><path d="M-20 54q20 14 40 0" class="a-collar"/>
+  <g class="a-head">
+    <ellipse cx="-58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="-58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <ellipse cx="58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <path d="M-76 6C-80 -46 -44 -72 0 -72C44 -72 80 -46 76 6C72 50 40 70 0 70C-40 70 -72 50 -76 6Z" fill="url(#or-fur)"/>
+    <path d="M-60 -40C-46 -60 -22 -66 0 -66C10 -66 20 -64 28 -61C6 -58 -30 -50 -60 -40Z" class="a-shine"/>
+    <path d="M-50 22C-50 0 -30 -8 0 -8C30 -8 50 0 50 22C50 46 28 60 0 60C-28 60 -50 46 -50 22Z" class="a-belly"/>
+    <ellipse cx="-44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="-26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="-23" cy="-18" r="3" class="a-glint"/>
+    <ellipse cx="26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="29" cy="-18" r="3" class="a-glint"/>
+    <path d="M-12 6C-12 -1 12 -1 12 6C12 12 5 17 0 17C-5 17 -12 12 -12 6Z" class="a-nose"/>
+    <ellipse cx="-4" cy="3" rx="4" ry="2" class="a-glint" opacity=".6"/>
+    <path d="M0 17v7M0 24c-4 6 -12 6 -15 1M0 24c4 6 12 6 15 1" class="a-line"/>
+    <g class="a-whisker">
+      <path d="M-24 20c-18 -4 -34 -4 -52 0M-24 26c-18 0 -32 4 -48 10M24 20c18 -4 34 -4 52 0M24 26c18 0 32 4 48 10"/>
+    </g>
+    <g class="a-dots"><circle cx="-30" cy="22" r="1.6"/><circle cx="-24" cy="28" r="1.6"/><circle cx="-34" cy="30" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="24" cy="28" r="1.6"/><circle cx="34" cy="30" r="1.6"/></g>
+  </g></g>
+  <g class="a-cursor c-red" transform="translate(316.8 189.28)"><path d="M0 0l0 26l7 -7l6 13l5 -2l-6 -13l10 0Z"/></g>
+  <path d="M40 258h480l-22 110h-436Z" class="a-box-body"/>
+  <path d="M40 258h480l-10 26h-460Z" fill="url(#or-box)"/>
+  <rect x="60" y="226" width="440" height="40" rx="8" fill="url(#or-box)" class="a-box-top"/>
+  <g class="a-trans">
+    <rect x="96" y="232" width="78" height="28" rx="3" transform="rotate(-4 135 246)"/>
+    <rect x="236" y="230" width="88" height="30" rx="3" transform="rotate(2 280 245)"/>
+    <rect x="380" y="232" width="80" height="28" rx="3" transform="rotate(5 420 246)"/>
+  </g>
+  <g class="a-paw"><ellipse cx="160" cy="232" rx="16" ry="11"/><ellipse cx="400" cy="232" rx="16" ry="11"/><ellipse cx="262" cy="228" rx="15" ry="10"/><ellipse cx="300" cy="228" rx="15" ry="10"/></g>
+  <path d="M70 300h420M80 326h400" class="a-box-vent"/>
+  <circle cx="486" cy="340" r="7" class="a-led"/>
+</svg></div>
+    <div class="lt-split-copy">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">23A</span><span>Sala de projeção até 6 pessoas</span><span class="lt-rebate-n" aria-hidden="true">24</span></p>
+      <h2 id="room-title">Converse enquanto edita.</h2>
+      <p class="lt-sub">Todo mundo na sala tem as mesmas ferramentas, direto entre os navegadores e com a criptografia do WebRTC.</p>
+      <ul class="lt-strip">
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 19.29A9 9 0 1 0 4.05 15.73L3 21Z"/></svg></span><div><h3>Chat</h3><p>Respostas, reações e imagens coladas.</p></div></li>
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></span><div><h3>Voz com supressão de ruído</h3><p>A limpeza do navegador mais o nosso filtro para ventilador, teclado e zumbido. Silencie quando quiser.</p></div></li>
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8a2 2 0 0 1 2-2h3l1.5-2.5h7L17 6h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><h3>Câmera</h3><p>Ligue ou desligue e escolha o microfone, a câmera e a caixa de som.</p></div></li>
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><div><h3>Compartilhar a tela</h3><p>Mostre uma referência ou outra janela para a sala.</p></div></li>
+        <li><span class="lt-chip-ic"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><div><h3>Palavras de segurança</h3><p>Cada conexão mostra seis palavras nas duas telas. Se forem iguais, ninguém está no meio.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="lt-sec lt-formats-sec" id="formats" aria-labelledby="formats-title">
+  <div class="lt-wrap lt-formats">
+    <div class="lt-head">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">24A</span><span>Latas de filme 20 formatos</span><span class="lt-rebate-n" aria-hidden="true">25</span></p>
+      <h2 id="formats-title">Abra os arquivos que você já tem.</h2>
+      <p class="lt-sub">Arquivos PSD com camadas mantêm camadas, máscaras e modos de mesclagem. Tudo é lido e gravado no seu aparelho.</p>
+      <svg class="lt-art lt-can" viewBox="0 0 200 220" width="200" height="220" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="fc-can" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="a-s-can-lo"/><stop offset=".35" class="a-s-can-hi"/><stop offset="1" class="a-s-can-lo"/></linearGradient></defs>
+  <ellipse cx="100" cy="206" rx="80" ry="9" class="a-shadow"/>
+  <path d="M120 66c34 -2 64 6 68 30c4 26 -14 42 -40 46l-6 -24c14 -2 22 -10 20 -22c-2 -12 -18 -14 -36 -12Z" class="a-film-strip"/>
+  <g class="a-film-holes"><rect x="150" y="76" width="6" height="5" rx="1"/><rect x="166" y="82" width="6" height="5" rx="1"/><rect x="176" y="98" width="6" height="5" rx="1"/><rect x="172" y="116" width="6" height="5" rx="1"/></g>
+  <rect x="28" y="44" width="110" height="150" rx="10" fill="url(#fc-can)"/>
+  <rect x="22" y="34" width="122" height="22" rx="6" class="a-can-cap"/>
+  <rect x="22" y="182" width="122" height="18" rx="6" class="a-can-cap"/>
+  <rect x="62" y="24" width="42" height="14" rx="4" class="a-can-cap"/>
+  <rect x="36" y="78" width="94" height="70" rx="4" class="a-can-label"/>
+  <path d="M46 96h52M46 110h70M46 124h40" class="a-can-text"/>
+  <circle cx="114" cy="134" r="8" class="a-can-dot"/>
+</svg>
+    </div>
+    <table class="lt-table">
+      <caption class="sr-only">Formatos de arquivo que o pixelotter abre e salva</caption>
+      <thead><tr><th scope="col">Formato</th><th scope="col">Abrir</th><th scope="col">Salvar</th><th scope="col" class="lt-hl">Camadas</th><th scope="col">Observações</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PSD, PSB</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-yes" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-note" data-col="Observações">Camadas, máscaras, modos de mesclagem, CMYK</td></tr>
+        <tr><th scope="row">Projeto .pxo</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-yes" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-note" data-col="Observações">Tudo, com texto editável</td></tr>
+        <tr><th scope="row">TIFF</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">CMYK e várias páginas</td></tr>
+        <tr><th scope="row">PDF</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">Páginas, exportação CMYK</td></tr>
+        <tr><th scope="row">PNG, APNG</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">Transparência e quadros de animação</td></tr>
+        <tr><th scope="row">JPEG</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">Controle de qualidade ao exportar</td></tr>
+        <tr><th scope="row">WebP, AVIF</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-browser" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Se o navegador permitir</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">O app avisa quando não consegue codificar</td></tr>
+        <tr><th scope="row">GIF, BMP, ICO, TGA</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-yes" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">O GIF mantém os quadros</td></tr>
+        <tr><th scope="row">SVG, HEIC</th><td class="lt-cell-browser" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Se o navegador permitir</span></td><td class="lt-cell-no" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">Abertos como pixels</td></tr>
+        <tr><th scope="row">Raw de câmera, EXR, HDR, Netpbm</th><td class="lt-cell-yes" data-col="Abrir"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Sim</span></td><td class="lt-cell-no" data-col="Salvar"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-hl lt-cell-no" data-col="Camadas"><svg class="lt-ic lt-ic-sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span>Não</span></td><td class="lt-cell-note" data-col="Observações">Prévias só de leitura</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="lt-sec lt-howto-sec" id="howto" aria-labelledby="howto-title">
+  <div class="lt-wrap">
+    <div class="lt-notebook">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">25A</span><span>Caderno do laboratório</span><span class="lt-rebate-n" aria-hidden="true">26</span></p>
+      <h2 id="howto-title">Como remover o fundo de uma foto no navegador</h2>
+      <p>Sem envio e sem conta: o modelo de recorte roda no seu próprio aparelho.</p>
+      <ol class="lt-steps">
+        <li>Abra o editor e solte uma foto na janela, ou cole uma da área de transferência.</li>
+        <li>Escolha Camada e depois Remover fundo. O modelo baixa uma vez, cerca de 16 MB, e depois funciona offline.</li>
+        <li>Pinte na máscara da camada com o pincel para trazer de volta ou esconder qualquer detalhe que o modelo deixou passar.</li>
+        <li>Exporte um PNG ou WebP com transparência, ou guarde todas as camadas num arquivo PSD ou .pxo.</li>
+      </ol>
+      <p class="lt-note lt-note-tip">No celular, o mesmo botão fica no modo Rápido, em Recorte.</p>
+    </div>
+  </div>
+</section>
+<section class="lt-sec lt-faq-sec" id="faq" aria-labelledby="faq-title">
+  <div class="lt-wrap lt-faq" v-data="{ open: 0 }">
+    <div class="lt-head">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">26A</span><span>Perguntas do balcão</span><span class="lt-rebate-n" aria-hidden="true">27</span></p>
+      <h2 id="faq-title">Perguntas que as pessoas fazem</h2>
+    </div>
+    <div class="lt-acc">
+      <div class="lt-acc-item is-open" :class="{ 'is-open': open === 0 }">
+        <h3><button type="button" id="faq-q0" aria-controls="faq-a0" aria-expanded="true" :aria-expanded="open === 0 ? 'true' : 'false'" @click="open = open === 0 ? -1 : 0"><span>O pixelotter é grátis?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a0" role="region" aria-labelledby="faq-q0" :hidden="open !== 0"><p>Sim. É grátis e de código aberto, com licença MIT, sem conta, sem marca d'água e sem plano pago.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 1 }">
+        <h3><button type="button" id="faq-q1" aria-controls="faq-a1" aria-expanded="false" :aria-expanded="open === 1 ? 'true' : 'false'" @click="open = open === 1 ? -1 : 1"><span>Minhas fotos são enviadas para algum lugar?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden :hidden="open !== 1"><p>Não. Os arquivos são abertos, editados e salvos dentro do seu navegador. Numa sala ao vivo, as imagens vão direto entre os navegadores de quem está nela.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 2 }">
+        <h3><button type="button" id="faq-q2" aria-controls="faq-a2" aria-expanded="false" :aria-expanded="open === 2 ? 'true' : 'false'" @click="open = open === 2 ? -1 : 2"><span>Dá para abrir e salvar arquivos PSD online?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden :hidden="open !== 2"><p>Sim. Arquivos PSD e PSB com camadas abrem com camadas, máscaras e modos de mesclagem, e você pode salvar de volta em PSD. Objetos inteligentes e textos editáveis de outros programas abrem como pixels.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 3 }">
+        <h3><button type="button" id="faq-q3" aria-controls="faq-a3" aria-expanded="false" :aria-expanded="open === 3 ? 'true' : 'false'" @click="open = open === 3 ? -1 : 3"><span>Funciona offline?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden :hidden="open !== 3"><p>Sim. Depois da primeira visita o navegador guarda o editor, que abre sem conexão. Você também pode instalar como aplicativo.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 4 }">
+        <h3><button type="button" id="faq-q4" aria-controls="faq-a4" aria-expanded="false" :aria-expanded="open === 4 ? 'true' : 'false'" @click="open = open === 4 ? -1 : 4"><span>Como edito uma foto com amigos?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden :hidden="open !== 4"><p>Clique em Editar junto e compartilhe as seis palavras, o código QR ou o link. Até cinco amigos entram no mesmo documento com cursores ao vivo, chat, voz e vídeo.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 5 }">
+        <h3><button type="button" id="faq-q5" aria-controls="faq-a5" aria-expanded="false" :aria-expanded="open === 5 ? 'true' : 'false'" @click="open = open === 5 ? -1 : 5"><span>Funciona no celular?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden :hidden="open !== 5"><p>Sim. Os navegadores atuais de celular rodam o editor completo, e o modo Rápido deixa as edições mais comuns a um toque.</p></div>
+      </div>
+      <div class="lt-acc-item" :class="{ 'is-open': open === 6 }">
+        <h3><button type="button" id="faq-q6" aria-controls="faq-a6" aria-expanded="false" :aria-expanded="open === 6 ? 'true' : 'false'" @click="open = open === 6 ? -1 : 6"><span>A prévia CMYK serve para impressão?</span><svg class="lt-ic lt-ic-sm lt-acc-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+        <div class="lt-acc-panel" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden :hidden="open !== 6"><p>É uma aproximação a partir de um modelo genérico de papel couché, sem motor de cor ICC. Use para pegar problemas cedo, não como prova de contrato.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="lt-sec lt-limits-sec" id="limits" aria-labelledby="limits-title">
+  <div class="lt-wrap">
+    <div class="lt-mount-back">
+      <p class="lt-rebate"><span class="lt-rebate-n" aria-hidden="true">27A</span><span>Letras miúdas no verso da moldura</span><span class="lt-rebate-n" aria-hidden="true">28</span></p>
+      <h2 id="limits-title">Limites honestos.</h2>
+      <ul class="lt-fine">
+        <li>As cores de impressão são uma aproximação: a prévia CMYK e o TIFF em CMYK vêm de um modelo genérico de papel couché, sem motor de cor ICC.</li>
+        <li>Arquivos PSD abrem com camadas, máscaras e modos de mesclagem. Objetos inteligentes, formas vetoriais e textos editáveis de outros programas abrem como pixels, e PSD de 32 bits não é suportado.</li>
+        <li>A exportação em AVIF e WebP depende do navegador. O app avisa quando não consegue codificar um formato.</li>
+        <li>O modelo de recorte e o seu runtime baixam uma vez, cerca de 16 MB, e depois funcionam offline.</li>
+        <li>Uma sala comporta até cinco amigos. Voz e vídeo rodam em malha completa, então muitas câmeras ao mesmo tempo pedem uma boa conexão.</li>
+        <li>A conexão direta pode falhar em redes muito restritas. Você pode adicionar seu próprio servidor TURN nas Configurações. Compartilhar a tela precisa de um navegador de computador.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="lt-close" aria-labelledby="close-title">
+  <div class="lt-wrap lt-close-grid">
+    <div>
+      <h2 id="close-title">A mesa de luz está acesa.</h2>
+      <p class="lt-sub">Solte uma foto nela. Nada sai do seu aparelho, a menos que você convide alguém.</p>
+      <a class="lt-btn lt-btn-lg" href="/pixelotter/app/"><svg class="lt-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg>Abrir o editor</a>
+    </div>
+    <svg class="lt-art lt-close-art" viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="Otto acende uma mesa de luz com um rolo novo de slides">
+  <defs><radialGradient id="oc-fur" cx=".38" cy=".3" r=".8"><stop offset="0" class="a-s-fur-hi"/><stop offset=".6" class="a-s-fur"/><stop offset="1" class="a-s-fur-lo"/></radialGradient><linearGradient id="oc-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a-s-coat-hi"/><stop offset="1" class="a-s-coat-lo"/></linearGradient><radialGradient id="oc-glass" cx=".35" cy=".3" r=".75"><stop offset="0" class="a-s-glass-hi"/><stop offset=".7" class="a-s-glass"/><stop offset="1" class="a-s-glass-lo"/></radialGradient><radialGradient id="oc-on" cx=".5" cy=".5" r=".7"><stop offset="0" class="a-s-glow-hi"/><stop offset=".6" class="a-s-glow"/><stop offset="1" class="a-s-glow-lo"/></radialGradient></defs>
+  <ellipse cx="260" cy="318" rx="230" ry="11" class="a-shadow"/>
+  <g class="a-rays"><path d="M80 136l-14 -30M150 128l-6 -34M230 124l-2 -36M310 128l4 -34"/></g>
+  <g transform="translate(410 112) scale(.78)">
+  <g class="a-head">
+    <ellipse cx="-58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="58" cy="-50" rx="17" ry="16" class="a-fur-dark"/>
+    <ellipse cx="-58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <ellipse cx="58" cy="-48" rx="9" ry="8" class="a-ear"/>
+    <path d="M-76 6C-80 -46 -44 -72 0 -72C44 -72 80 -46 76 6C72 50 40 70 0 70C-40 70 -72 50 -76 6Z" fill="url(#oc-fur)"/>
+    <path d="M-60 -40C-46 -60 -22 -66 0 -66C10 -66 20 -64 28 -61C6 -58 -30 -50 -60 -40Z" class="a-shine"/>
+    <path d="M-50 22C-50 0 -30 -8 0 -8C30 -8 50 0 50 22C50 46 28 60 0 60C-28 60 -50 46 -50 22Z" class="a-belly"/>
+    <ellipse cx="-44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="44" cy="20" rx="11" ry="6" class="a-blush"/>
+    <ellipse cx="-26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="-23" cy="-18" r="3" class="a-glint"/>
+    <ellipse cx="26" cy="-14" rx="8" ry="9.5" class="a-eye"/><circle cx="29" cy="-18" r="3" class="a-glint"/>
+    <path d="M-12 6C-12 -1 12 -1 12 6C12 12 5 17 0 17C-5 17 -12 12 -12 6Z" class="a-nose"/>
+    <ellipse cx="-4" cy="3" rx="4" ry="2" class="a-glint" opacity=".6"/>
+    <path d="M0 17v7M0 24c-4 6 -12 6 -15 1M0 24c4 6 12 6 15 1" class="a-line"/>
+    <g class="a-whisker">
+      <path d="M-24 20c-18 -4 -34 -4 -52 0M-24 26c-18 0 -32 4 -48 10M24 20c18 -4 34 -4 52 0M24 26c18 0 32 4 48 10"/>
+    </g>
+    <g class="a-dots"><circle cx="-30" cy="22" r="1.6"/><circle cx="-24" cy="28" r="1.6"/><circle cx="-34" cy="30" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="24" cy="28" r="1.6"/><circle cx="34" cy="30" r="1.6"/></g>
+  </g></g>
+  <path d="M46 186h428l-16 122h-396Z" class="a-box-body"/>
+  <path d="M46 186h428l-2 14h-424Z" class="a-box-lip"/>
+  <rect x="34" y="150" width="452" height="42" rx="10" fill="url(#oc-on)" class="a-box-top"/>
+  <g class="a-trans"><rect x="66" y="156" width="84" height="30" rx="3" transform="rotate(-3 108 171)"/><rect x="170" y="154" width="92" height="32" rx="3" transform="rotate(2 216 170)"/><rect x="282" y="156" width="70" height="28" rx="3" transform="rotate(-2 317 170)"/></g>
+  <ellipse cx="372" cy="152" rx="15" ry="10" fill="url(#oc-fur)"/>
+  <ellipse cx="448" cy="152" rx="15" ry="10" fill="url(#oc-fur)"/>
+  <path d="M92 296h110l-4 14h-106Z" class="a-strip-tongue"/>
+  <g class="a-strip-frames"><rect x="104" y="299" width="16" height="8" rx="1.5"/><rect x="128" y="299" width="16" height="8" rx="1.5"/><rect x="152" y="299" width="16" height="8" rx="1.5"/><rect x="176" y="299" width="16" height="8" rx="1.5"/></g>
+  <circle cx="80" cy="292" r="24" class="a-roll"/><circle cx="80" cy="292" r="9" class="a-roll-hub"/><path d="M62 280a22 22 0 0 1 14 -10" class="a-roll-hl"/>
+  <rect x="436" y="226" width="22" height="34" rx="6" class="a-switch"/>
+  <rect x="441" y="230" width="12" height="14" rx="3" class="a-switch-on"/>
+  <path d="M86 236h320M90 266h312" class="a-box-vent"/>
+</svg>
+  </div>
+</section>
+</main>
+<footer class="lt-foot">
+  <div class="lt-foot-grid">
+    <div class="lt-foot-brand">
+      <a class="lt-brand" href="/pixelotter/pt/"><svg class="lt-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+  <rect x="2" y="2" width="36" height="36" rx="8" class="m-mount"/>
+  <rect x="9" y="10" width="22" height="20" rx="2.5" class="m-window"/>
+  <ellipse cx="13.5" cy="13.5" rx="3" ry="2.8" class="m-fur"/><ellipse cx="26.5" cy="13.5" rx="3" ry="2.8" class="m-fur"/>
+  <path d="M11 22c0 -6 4 -9 9 -9s9 3 9 9c0 4 -4 6 -9 6s-9 -2 -9 -6Z" class="m-fur"/>
+  <path d="M15 24c0 -2.6 2.2 -4 5 -4s5 1.4 5 4c0 2 -2.2 3 -5 3s-5 -1 -5 -3Z" class="m-belly"/>
+  <circle cx="16.4" cy="19.6" r="1.3" class="m-eye"/><circle cx="23.6" cy="19.6" r="1.3" class="m-eye"/>
+  <path d="M18.6 22.2h2.8l-1.4 1.4Z" class="m-eye"/>
+  <rect x="30" y="4" width="6" height="2.6" rx="1" class="m-pencil"/>
+</svg><span class="lt-brand-name">pixelotter</span></a>
+      <p>Feito por Alexandre Kohler: <a href="https://github.com/kwy404" rel="noopener">GitHub</a> e <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="noopener">LinkedIn</a>.</p>
+      <p class="lt-built">Feito com <a href="https://github.com/kwy404/monsoon" rel="noopener">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js" rel="noopener">Voodoo.js</a> e <a href="https://github.com/kwy404/glyphfox" rel="noopener">glyphfox</a>.</p>
+      <p>Licença MIT, 2026.</p>
+    </div>
+    <nav aria-label="Projeto">
+      <p class="lt-foot-title">Projeto</p>
+      <ul>
+        <li><a href="/pixelotter/app/">Abrir o editor</a></li>
+        <li><a href="https://github.com/kwy404/pixelotter" rel="noopener">Código do projeto</a></li>
+        <li><a href="https://github.com/kwy404/pixelotter/blob/main/CHANGELOG.md" rel="noopener">Registro de mudanças</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Idiomas">
+      <p class="lt-foot-title">Idiomas</p>
+      <ul>
+        <li><a href="/pixelotter/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/pixelotter/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+        <li><a href="/pixelotter/es/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/pixelotter/ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Mais de kwy404">
+      <p class="lt-foot-title">Mais de kwy404</p>
+      <ul class="lt-more">
+        <li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a></li>
+        <li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a></li>
+        <li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a></li>
+        <li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a></li>
+        <li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a></li>
+        <li><a href="https://kwy404.github.io/fontsketch/" rel="noopener">fontsketch</a></li>
+        <li><a href="https://kwy404.github.io/filefinch/" rel="noopener">filefinch</a></li>
+        <li><a href="https://kwy404.github.io/cookieowl/" rel="noopener">cookieowl</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="lt-foot-strip" aria-hidden="true"><span>pixelotter</span><span>KW 404</span><span>&#9646;&#9646;&#9646;</span><span>2026</span></p>
+</footer>
+</body>
+</html>

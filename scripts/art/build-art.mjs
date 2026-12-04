@@ -3,7 +3,8 @@
 //   assets/icons/      the icon set, light and dark, plus icon sheets
 //   assets/            animated README banner and illustrations
 //   assets/preview/    PNG previews for review
-//   docs/              favicon, site sprite, landing art, samples and prints
+//   docs/              favicon, landing page samples and prints (the landing art itself is
+//                      drawn inline by site/art.mjs)
 //   docs/app/          app icons, sprite and samples
 // PNG and JPEG files are rendered with a local Edge or Chrome in headless mode.
 // Usage: node scripts/art/build-art.mjs [--no-png]
@@ -12,10 +13,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAL, closeBrowser, render } from './kit.mjs';
 import { headSVG, mascotSVG } from './otter.mjs';
-import { appIconSVG, brandSVG, characterSheetSVG, faviconSVG, logoSVG, mark, markSVG, wordmark } from './brand.mjs';
+import { appIconSVG, brandSVG, characterSheetSVG, faviconSVG, logoSVG, markSVG } from './brand.mjs';
 import { ICON_NAMES, iconSVG, spriteSVG } from './icons.mjs';
 import { ILLUSTRATIONS } from './illus.mjs';
-import { causticsSVG, otterDeskSVG, seascapeSVG, teapotSVG } from './sample.mjs';
+import { otterDeskSVG, seascapeSVG, teapotSVG } from './sample.mjs';
 import { bannerSVG, featuresSVG } from './banner.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -68,29 +69,17 @@ async function main() {
   }
   write('assets/icons-sheet.svg', iconSheet('light'));
   write('assets/icons-sheet-dark.svg', iconSheet('dark'));
-  write('docs/assets/icons.svg', spriteSVG());
   write('docs/app/icons.svg', spriteSVG());
   // illustrations
   for (const [n, fn] of Object.entries(ILLUSTRATIONS)) {
     write(`assets/illustrations/${n}.svg`, fn('light'));
     write(`assets/illustrations/${n}-dark.svg`, fn('dark'));
-    write(`docs/assets/art/${n}.svg`, fn('light'));
-    write(`docs/assets/art/${n}-dark.svg`, fn('dark'));
   }
   // site and app art
   write('docs/favicon.svg', faviconSVG());
   write('docs/app/icons/icon.svg', appIconSVG());
   write('docs/app/icons/maskable.svg', appIconSVG({ maskable: true }));
-  write('docs/assets/art/otto.svg', mascotSVG('light'));
-  write('docs/assets/art/otto-dark.svg', mascotSVG('dark'));
-  write('docs/assets/art/otto-head.svg', headSVG('dark'));
   write('docs/app/art/otto-loader.svg', headSVG('dark', { expression: 'focused', turn: -0.2 }));
-  write('docs/assets/art/caustics.svg', causticsSVG(512, 'dark'));
-  write('docs/assets/art/caustics-light.svg', causticsSVG(512, 'light'));
-  const wm = await wordmark(root, { x: 0, y: 70, size: 88, color: 'currentColor' });
-  write('docs/assets/art/wordmark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(wm.width) + 4} 96" width="${Math.ceil(wm.width) + 4}" height="96" fill="currentColor">${wm.svg}</svg>`);
-  write('docs/assets/art/mark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" width="128" height="128">${mark({ size: 116, theme: 'dark' })}</svg>`);
-  write('docs/assets/art/mark-light.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" width="128" height="128">${mark({ size: 116, theme: 'light' })}</svg>`);
 
   if (!png) return;
   // samples and prints

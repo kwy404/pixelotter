@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "locale": "en_US",
+    "name": "English",
+    "title": "Free photo editor in your browser, offline | pixelotter",
+    "description": "A free layered photo editor that runs in your browser and offline: masks, filters, PSD and TIFF files, and live editing with friends. Nothing is uploaded.",
+    "ogTitle": "pixelotter: a layered photo editor in your browser",
+    "ogDescription": "Layers, selections, filters, PSD and TIFF, background removal and live editing with friends. Runs offline, nothing is uploaded.",
+    "ogAlt": "Otto the otter at a glowing light table with three photo transparencies and a loupe, next to the words pixelotter, photo editor in your browser",
+    "appName": "pixelotter photo editor",
+    "appDescription": "A layered photo editor that runs in the browser and offline, with selections, filters, PSD and TIFF files, background removal and live editing with friends."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "pixelotter home",
+    "navLabel": "Sections",
+    "nav": {
+      "sheet": "Features",
+      "stack": "Layers",
+      "invite": "Invites",
+      "formats": "Files",
+      "faq": "Questions"
+    },
+    "open": "Open the editor",
+    "language": "Language",
+    "theme": "Dark theme",
+    "themeLight": "Switch to the light theme",
+    "themeDark": "Switch to the dark theme",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "rebate": "Light table 01",
+    "title": "A layered photo editor that lives *in your browser.*",
+    "lede": "Sort, cut and retouch your photos on your own device, with layers, selections, filters, PSD and TIFF files. Invite friends with six words and edit together while you talk. Nothing is uploaded.",
+    "cta": "Open the editor",
+    "quick": "Try Quick mode",
+    "meta": "Free and open source. No account. Works offline on current desktop and phone browsers.",
+    "printAlt": "A felt otter figurine with a paint brush, the sample photo on the light table",
+    "seaAlt": "A transparency of a calm sea at sunset",
+    "portraitAlt": "A transparency of a studio portrait",
+    "otto": "Otto the otter, the lab technician, holds a loupe over the light table",
+    "note": "this one!",
+    "loupe": "Move the pointer over the photo: the loupe shows its real pixels."
+  },
+  "sheet": {
+    "rebate": "Slide sheet 9 frames",
+    "title": "Everything a photo lab had. *Plus layers.*",
+    "sub": "A full workspace with a menu bar, an options bar, a tool strip, docked panels and document tabs, and a Quick mode for one tap edits on a phone.",
+    "items": [
+      { "t": "Layers and masks", "d": "Groups, blend modes, opacity and fill, layer masks, clipping, adjustment and fill layers, layer styles." },
+      { "t": "Selections", "d": "Marquee, lasso, polygon lasso, magic wand and quick select, with feather, expand, contract and channels as selections." },
+      { "t": "Brushes and tools", "d": "Brush, eraser, clone, heal, dodge and burn, gradient, text, shapes, pen, crop and free transform." },
+      { "t": "Levels, curves, filters", "d": "Blur, sharpen, noise, distort and stylize groups, liquify and content aware fill." },
+      { "t": "Real files", "d": "Layered PSD in and out, TIFF, PNG, JPEG, WebP and AVIF where the browser can, GIF, BMP and the .pxo project." },
+      { "t": "Soft proof for print", "d": "An approximate CMYK preview, a gamut warning and CMYK TIFF export, from a generic press model." },
+      { "t": "History", "d": "Unlimited undo with a history panel, autosave in this browser and recovery after a crash." },
+      { "t": "Remove background", "d": "An open license model runs on your device, with a refine brush and soft edges." },
+      { "t": "Edit together", "d": "Up to five friends on one document, with live cursors, per layer locks and view or edit roles." }
+    ]
+  },
+  "stack": {
+    "rebate": "Transparencies 3 layers",
+    "title": "Layers are transparencies. *Fan them out.*",
+    "sub": "A light table always worked in layers: one sheet over another. pixelotter keeps that idea, with blend modes that mix the sheets as you stack them.",
+    "blend": "Blend mode of the top layers",
+    "modes": { "normal": "Normal", "multiply": "Multiply", "screen": "Screen", "overlay": "Overlay", "difference": "Difference" },
+    "fan": "Fan the layers apart",
+    "layers": ["Photo", "Color wash", "Grease pencil"],
+    "caption": "Three layers of one document. The blend mode decides how the upper sheets mix with the photo below.",
+    "note": "same pixels, new mix"
+  },
+  "cut": {
+    "rebate": "Frame 21 a clean cut",
+    "title": "Lift the subject off the table.",
+    "sub": "Drag the grease pencil line to compare. The cutout runs in your browser and leaves a mask you can keep painting on.",
+    "before": "Before",
+    "after": "After",
+    "slider": "Compare before and after background removal",
+    "beforeAlt": "Before: the sample photo of a felt otter figurine on a table",
+    "afterAlt": "After: the same figurine cut out by the in browser model, on a plain backdrop",
+    "caption": "Real output of the in browser cutout model on an illustrated sample."
+  },
+  "invite": {
+    "rebate": "Lab envelope 3 ways in",
+    "title": "Three ways in. *The same six words.*",
+    "sub": "Open a room and your friends join from any device. No account, no server of ours, nothing to install.",
+    "envelope": "Order envelope for a shared room",
+    "words": { "t": "Six words", "d": "Read them out loud or paste them anywhere. The first four letters of each word are enough." },
+    "qr": { "t": "A QR code", "d": "A phone camera opens the room straight away." },
+    "link": { "t": "A link with a Copy button", "d": "The words ride after the # sign, which browsers never send to any server." },
+    "copy": "Copy the example link",
+    "copied": "Copied",
+    "example": "Example words, not a real room",
+    "qrAlt": "A QR code printed on the envelope"
+  },
+  "room": {
+    "rebate": "Viewing room up to 6 people",
+    "title": "Talk while you edit.",
+    "sub": "Everyone in the room gets the same tools, straight between browsers and encrypted by WebRTC.",
+    "art": "Otto and two friends lean over one light box, each with a cursor of their own",
+    "items": [
+      { "t": "Chat", "d": "Replies, reactions and pasted pictures." },
+      { "t": "Voice with noise suppression", "d": "The browser cleanup plus our own filter for fans, keys and hum. Mute any time." },
+      { "t": "Camera", "d": "Turn it on or off, and pick the microphone, camera and speaker you want." },
+      { "t": "Screen sharing", "d": "Show a reference or another window to the room." },
+      { "t": "Safety words", "d": "Each connection shows six words on both screens. When they match, nobody sits in the middle." }
+    ]
+  },
+  "formats": {
+    "rebate": "Film canisters 20 formats",
+    "title": "Open the files you already have.",
+    "sub": "Layered PSD files keep their layers, masks and blend modes. Everything is read and written on your device.",
+    "caption": "File formats pixelotter opens and saves",
+    "head": { "format": "Format", "open": "Open", "save": "Save", "layers": "Layers", "note": "Notes" },
+    "yes": "Yes",
+    "no": "No",
+    "browser": "Where the browser can",
+    "rows": [
+      { "f": "PSD, PSB", "o": "yes", "s": "yes", "l": "yes", "n": "Layers, masks, blend modes, CMYK" },
+      { "f": ".pxo project", "o": "yes", "s": "yes", "l": "yes", "n": "Everything, with editable text" },
+      { "f": "TIFF", "o": "yes", "s": "yes", "l": "no", "n": "CMYK and several pages" },
+      { "f": "PDF", "o": "yes", "s": "yes", "l": "no", "n": "Pages, CMYK export" },
+      { "f": "PNG, APNG", "o": "yes", "s": "yes", "l": "no", "n": "Transparency and animation frames" },
+      { "f": "JPEG", "o": "yes", "s": "yes", "l": "no", "n": "Quality control on export" },
+      { "f": "WebP, AVIF", "o": "yes", "s": "browser", "l": "no", "n": "The app says when it cannot encode" },
+      { "f": "GIF, BMP, ICO, TGA", "o": "yes", "s": "yes", "l": "no", "n": "GIF keeps its frames" },
+      { "f": "SVG, HEIC", "o": "browser", "s": "no", "l": "no", "n": "Opened as pixels" },
+      { "f": "Camera raw, EXR, HDR, Netpbm", "o": "yes", "s": "no", "l": "no", "n": "Read only previews" }
+    ]
+  },
+  "howto": {
+    "rebate": "Lab notebook",
+    "title": "How to remove a background in your browser",
+    "intro": "No upload and no account: the cutout model runs on your own device.",
+    "steps": [
+      "Open the editor and drop a photo on the window, or paste one from the clipboard.",
+      "Choose Layer, then Remove background. The model downloads once, about 16 MB, and then works offline.",
+      "Paint on the layer mask with the brush to bring back or hide any detail the model missed.",
+      "Export a PNG or WebP with transparency, or keep every layer in a PSD or .pxo file."
+    ],
+    "tip": "On a phone, the same button sits in Quick mode under Cutout."
+  },
+  "faq": {
+    "rebate": "Questions from the counter",
+    "title": "Questions people ask",
+    "items": [
+      { "q": "Is pixelotter free?", "a": "Yes. It is free and open source under the MIT license, with no account, no watermark and no paid tier." },
+      { "q": "Are my photos uploaded anywhere?", "a": "No. Files are opened, edited and saved inside your browser. In a live room, pictures travel straight between the browsers of the people in it." },
+      { "q": "Can I open and save PSD files online?", "a": "Yes. Layered PSD and PSB files open with their layers, masks and blend modes, and you can save them back as PSD. Smart objects and live type from other apps open as pixels." },
+      { "q": "Does it work offline?", "a": "Yes. After the first visit the editor is cached by your browser and opens without a connection. You can also install it as an app." },
+      { "q": "How do I edit a photo with friends?", "a": "Click Edit together and share the six words, the QR code or the link. Up to five friends join the same document with live cursors, chat, voice and video." },
+      { "q": "Does it work on a phone?", "a": "Yes. Current phone browsers run the full editor, and Quick mode keeps the common edits one tap away." },
+      { "q": "Is the CMYK preview accurate enough for print?", "a": "It is an approximation from a generic coated press model, with no ICC color engine. Use it to catch problems early, not as a contract proof." }
+    ]
+  },
+  "limits": {
+    "rebate": "Fine print on the back of the mount",
+    "title": "Honest limits.",
+    "items": [
+      "Printing colors are an approximation: the CMYK preview and CMYK TIFF come from a generic coated press model, with no ICC color engine.",
+      "PSD files open with their layers, masks and blend modes. Smart objects, vector shapes and live type from other apps open as pixels, and 32 bit PSD files are not supported.",
+      "AVIF and WebP export depend on the browser. The app tells you when it cannot encode a format.",
+      "The cutout model and its runtime download once, about 16 MB, then work offline.",
+      "A room holds up to five friends. Voice and video run in a full mesh, so many cameras at once need a good connection.",
+      "Peer to peer can fail on very strict networks. You can add your own TURN server in Settings. Screen sharing needs a desktop browser."
+    ]
+  },
+  "close": {
+    "title": "The light box is on.",
+    "sub": "Drop a photo on it. Nothing leaves your device unless you invite someone.",
+    "cta": "Open the editor",
+    "art": "Otto switches on a light box with a fresh roll of slides"
+  },
+  "footer": {
+    "made": "Made by Alexandre Kohler: {github} and {linkedin}.",
+    "built": "Built with {monsoon}, {voodoo} and {glyphfox}.",
+    "license": "MIT license, 2026.",
+    "source": "Source code",
+    "changelog": "Changelog",
+    "project": "Project",
+    "more": "More from kwy404",
+    "languages": "Languages",
+    "top": "Back to the top"
+  },
+  "notFound": {
+    "title": "Frame not found | pixelotter",
+    "description": "This page is not on the light table. Go back to the pixelotter home page or open the photo editor.",
+    "heading": "This frame is missing from the sheet.",
+    "text": "The page you asked for is not on the light table. Maybe the link lost a letter on the way.",
+    "home": "Back to the home page",
+    "art": "An empty slide mount with a grease pencil question mark",
+    "crumbsLabel": "Breadcrumb",
+    "crumb": "Page not found"
+  }
+}

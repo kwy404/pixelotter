@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "locale": "pt_BR",
+    "name": "Português",
+    "title": "Editor de fotos grátis no navegador e offline | pixelotter",
+    "description": "Editor de fotos com camadas, grátis, no navegador e offline: máscaras, filtros, PSD e TIFF, e edição ao vivo com amigos. Nada é enviado.",
+    "ogTitle": "pixelotter: um editor de fotos com camadas no navegador",
+    "ogDescription": "Camadas, seleções, filtros, PSD e TIFF, remoção de fundo e edição ao vivo com amigos. Funciona offline e nada é enviado.",
+    "ogAlt": "Otto, a lontra, numa mesa de luz acesa com três transparências de fotos e uma lupa, ao lado das palavras pixelotter, editor de fotos no navegador",
+    "appName": "Editor de fotos pixelotter",
+    "appDescription": "Um editor de fotos com camadas que roda no navegador e offline, com seleções, filtros, arquivos PSD e TIFF, remoção de fundo e edição ao vivo com amigos."
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "home": "Página inicial do pixelotter",
+    "navLabel": "Seções",
+    "nav": {
+      "sheet": "Recursos",
+      "stack": "Camadas",
+      "invite": "Convites",
+      "formats": "Arquivos",
+      "faq": "Perguntas"
+    },
+    "open": "Abrir o editor",
+    "language": "Idioma",
+    "theme": "Tema escuro",
+    "themeLight": "Mudar para o tema claro",
+    "themeDark": "Mudar para o tema escuro",
+    "menu": "Menu",
+    "close": "Fechar"
+  },
+  "hero": {
+    "rebate": "Mesa de luz 01",
+    "title": "Um editor de fotos com camadas que mora *no seu navegador.*",
+    "lede": "Organize, recorte e retoque suas fotos no seu próprio aparelho, com camadas, seleções, filtros e arquivos PSD e TIFF. Chame amigos com seis palavras e editem juntos enquanto conversam. Nada é enviado.",
+    "cta": "Abrir o editor",
+    "quick": "Testar o modo Rápido",
+    "meta": "Grátis e de código aberto. Sem conta. Funciona offline nos navegadores atuais de computador e celular.",
+    "printAlt": "Uma lontra de feltro com um pincel, a foto de exemplo sobre a mesa de luz",
+    "seaAlt": "Uma transparência de um mar calmo ao pôr do sol",
+    "portraitAlt": "Uma transparência de um retrato de estúdio",
+    "otto": "Otto, a lontra técnica do laboratório, segura uma lupa sobre a mesa de luz",
+    "note": "esta aqui!",
+    "loupe": "Passe o ponteiro sobre a foto: a lupa mostra os pixels de verdade."
+  },
+  "sheet": {
+    "rebate": "Folha de slides 9 quadros",
+    "title": "Tudo o que um laboratório tinha. *E camadas.*",
+    "sub": "Uma área de trabalho completa, com barra de menus, barra de opções, barra de ferramentas, painéis encaixáveis e abas de documentos, e um modo Rápido para edições de um toque no celular.",
+    "items": [
+      { "t": "Camadas e máscaras", "d": "Grupos, modos de mesclagem, opacidade e preenchimento, máscaras de camada, recorte, camadas de ajuste e de preenchimento, estilos de camada." },
+      { "t": "Seleções", "d": "Letreiro, laço, laço poligonal, varinha mágica e seleção rápida, com suavizar, expandir, contrair e canais como seleção." },
+      { "t": "Pincéis e ferramentas", "d": "Pincel, borracha, carimbo, recuperação, subexposição e superexposição, degradê, texto, formas, caneta, corte e transformação livre." },
+      { "t": "Níveis, curvas, filtros", "d": "Grupos de desfoque, nitidez, ruído, distorção e estilização, dissolver e preenchimento sensível ao conteúdo." },
+      { "t": "Arquivos de verdade", "d": "PSD com camadas para abrir e salvar, TIFF, PNG, JPEG, WebP e AVIF quando o navegador consegue, GIF, BMP e o projeto .pxo." },
+      { "t": "Prova para impressão", "d": "Uma prévia CMYK aproximada, aviso de gama e exportação TIFF em CMYK, a partir de um modelo genérico de impressão." },
+      { "t": "Histórico", "d": "Desfazer sem limite, com painel de histórico, salvamento automático neste navegador e recuperação depois de uma falha." },
+      { "t": "Remover o fundo", "d": "Um modelo de licença aberta roda no seu aparelho, com pincel de refino e bordas suaves." },
+      { "t": "Editar junto", "d": "Até cinco amigos no mesmo documento, com cursores ao vivo, bloqueio por camada e papéis de ver ou editar." }
+    ]
+  },
+  "stack": {
+    "rebate": "Transparências 3 camadas",
+    "title": "Camadas são transparências. *Abra o leque.*",
+    "sub": "A mesa de luz sempre trabalhou em camadas: uma folha sobre a outra. O pixelotter mantém essa ideia, com modos de mesclagem que misturam as folhas enquanto você empilha.",
+    "blend": "Modo de mesclagem das camadas de cima",
+    "modes": { "normal": "Normal", "multiply": "Multiplicação", "screen": "Divisão", "overlay": "Sobrepor", "difference": "Diferença" },
+    "fan": "Separar as camadas em leque",
+    "layers": ["Foto", "Banho de cor", "Lápis dermatográfico"],
+    "caption": "Três camadas do mesmo documento. O modo de mesclagem decide como as folhas de cima se misturam com a foto embaixo.",
+    "note": "mesmos pixels, nova mistura"
+  },
+  "cut": {
+    "rebate": "Quadro 21 um recorte limpo",
+    "title": "Tire o assunto de cima da mesa.",
+    "sub": "Arraste a linha de lápis para comparar. O recorte roda no seu navegador e deixa uma máscara em que você continua pintando.",
+    "before": "Antes",
+    "after": "Depois",
+    "slider": "Comparar antes e depois da remoção de fundo",
+    "beforeAlt": "Antes: a foto de exemplo de uma lontra de feltro sobre uma mesa",
+    "afterAlt": "Depois: a mesma lontra recortada pelo modelo no navegador, sobre um fundo liso",
+    "caption": "Resultado real do modelo de recorte no navegador, numa amostra ilustrada."
+  },
+  "invite": {
+    "rebate": "Envelope do laboratório 3 entradas",
+    "title": "Três jeitos de entrar. *As mesmas seis palavras.*",
+    "sub": "Abra uma sala e seus amigos entram de qualquer aparelho. Sem conta, sem servidor nosso, nada para instalar.",
+    "envelope": "Envelope de pedido de uma sala compartilhada",
+    "words": { "t": "Seis palavras", "d": "Leia em voz alta ou cole onde quiser. As quatro primeiras letras de cada palavra já bastam." },
+    "qr": { "t": "Um código QR", "d": "A câmera do celular abre a sala na hora." },
+    "link": { "t": "Um link com botão Copiar", "d": "As palavras vão depois do sinal #, que os navegadores nunca mandam para servidor nenhum." },
+    "copy": "Copiar o link de exemplo",
+    "copied": "Copiado",
+    "example": "Palavras de exemplo, não é uma sala real",
+    "qrAlt": "Um código QR impresso no envelope"
+  },
+  "room": {
+    "rebate": "Sala de projeção até 6 pessoas",
+    "title": "Converse enquanto edita.",
+    "sub": "Todo mundo na sala tem as mesmas ferramentas, direto entre os navegadores e com a criptografia do WebRTC.",
+    "art": "Otto e dois amigos debruçados sobre a mesma mesa de luz, cada um com seu cursor",
+    "items": [
+      { "t": "Chat", "d": "Respostas, reações e imagens coladas." },
+      { "t": "Voz com supressão de ruído", "d": "A limpeza do navegador mais o nosso filtro para ventilador, teclado e zumbido. Silencie quando quiser." },
+      { "t": "Câmera", "d": "Ligue ou desligue e escolha o microfone, a câmera e a caixa de som." },
+      { "t": "Compartilhar a tela", "d": "Mostre uma referência ou outra janela para a sala." },
+      { "t": "Palavras de segurança", "d": "Cada conexão mostra seis palavras nas duas telas. Se forem iguais, ninguém está no meio." }
+    ]
+  },
+  "formats": {
+    "rebate": "Latas de filme 20 formatos",
+    "title": "Abra os arquivos que você já tem.",
+    "sub": "Arquivos PSD com camadas mantêm camadas, máscaras e modos de mesclagem. Tudo é lido e gravado no seu aparelho.",
+    "caption": "Formatos de arquivo que o pixelotter abre e salva",
+    "head": { "format": "Formato", "open": "Abrir", "save": "Salvar", "layers": "Camadas", "note": "Observações" },
+    "yes": "Sim",
+    "no": "Não",
+    "browser": "Se o navegador permitir",
+    "rows": [
+      { "f": "PSD, PSB", "o": "yes", "s": "yes", "l": "yes", "n": "Camadas, máscaras, modos de mesclagem, CMYK" },
+      { "f": "Projeto .pxo", "o": "yes", "s": "yes", "l": "yes", "n": "Tudo, com texto editável" },
+      { "f": "TIFF", "o": "yes", "s": "yes", "l": "no", "n": "CMYK e várias páginas" },
+      { "f": "PDF", "o": "yes", "s": "yes", "l": "no", "n": "Páginas, exportação CMYK" },
+      { "f": "PNG, APNG", "o": "yes", "s": "yes", "l": "no", "n": "Transparência e quadros de animação" },
+      { "f": "JPEG", "o": "yes", "s": "yes", "l": "no", "n": "Controle de qualidade ao exportar" },
+      { "f": "WebP, AVIF", "o": "yes", "s": "browser", "l": "no", "n": "O app avisa quando não consegue codificar" },
+      { "f": "GIF, BMP, ICO, TGA", "o": "yes", "s": "yes", "l": "no", "n": "O GIF mantém os quadros" },
+      { "f": "SVG, HEIC", "o": "browser", "s": "no", "l": "no", "n": "Abertos como pixels" },
+      { "f": "Raw de câmera, EXR, HDR, Netpbm", "o": "yes", "s": "no", "l": "no", "n": "Prévias só de leitura" }
+    ]
+  },
+  "howto": {
+    "rebate": "Caderno do laboratório",
+    "title": "Como remover o fundo de uma foto no navegador",
+    "intro": "Sem envio e sem conta: o modelo de recorte roda no seu próprio aparelho.",
+    "steps": [
+      "Abra o editor e solte uma foto na janela, ou cole uma da área de transferência.",
+      "Escolha Camada e depois Remover fundo. O modelo baixa uma vez, cerca de 16 MB, e depois funciona offline.",
+      "Pinte na máscara da camada com o pincel para trazer de volta ou esconder qualquer detalhe que o modelo deixou passar.",
+      "Exporte um PNG ou WebP com transparência, ou guarde todas as camadas num arquivo PSD ou .pxo."
+    ],
+    "tip": "No celular, o mesmo botão fica no modo Rápido, em Recorte."
+  },
+  "faq": {
+    "rebate": "Perguntas do balcão",
+    "title": "Perguntas que as pessoas fazem",
+    "items": [
+      { "q": "O pixelotter é grátis?", "a": "Sim. É grátis e de código aberto, com licença MIT, sem conta, sem marca d'água e sem plano pago." },
+      { "q": "Minhas fotos são enviadas para algum lugar?", "a": "Não. Os arquivos são abertos, editados e salvos dentro do seu navegador. Numa sala ao vivo, as imagens vão direto entre os navegadores de quem está nela." },
+      { "q": "Dá para abrir e salvar arquivos PSD online?", "a": "Sim. Arquivos PSD e PSB com camadas abrem com camadas, máscaras e modos de mesclagem, e você pode salvar de volta em PSD. Objetos inteligentes e textos editáveis de outros programas abrem como pixels." },
+      { "q": "Funciona offline?", "a": "Sim. Depois da primeira visita o navegador guarda o editor, que abre sem conexão. Você também pode instalar como aplicativo." },
+      { "q": "Como edito uma foto com amigos?", "a": "Clique em Editar junto e compartilhe as seis palavras, o código QR ou o link. Até cinco amigos entram no mesmo documento com cursores ao vivo, chat, voz e vídeo." },
+      { "q": "Funciona no celular?", "a": "Sim. Os navegadores atuais de celular rodam o editor completo, e o modo Rápido deixa as edições mais comuns a um toque." },
+      { "q": "A prévia CMYK serve para impressão?", "a": "É uma aproximação a partir de um modelo genérico de papel couché, sem motor de cor ICC. Use para pegar problemas cedo, não como prova de contrato." }
+    ]
+  },
+  "limits": {
+    "rebate": "Letras miúdas no verso da moldura",
+    "title": "Limites honestos.",
+    "items": [
+      "As cores de impressão são uma aproximação: a prévia CMYK e o TIFF em CMYK vêm de um modelo genérico de papel couché, sem motor de cor ICC.",
+      "Arquivos PSD abrem com camadas, máscaras e modos de mesclagem. Objetos inteligentes, formas vetoriais e textos editáveis de outros programas abrem como pixels, e PSD de 32 bits não é suportado.",
+      "A exportação em AVIF e WebP depende do navegador. O app avisa quando não consegue codificar um formato.",
+      "O modelo de recorte e o seu runtime baixam uma vez, cerca de 16 MB, e depois funcionam offline.",
+      "Uma sala comporta até cinco amigos. Voz e vídeo rodam em malha completa, então muitas câmeras ao mesmo tempo pedem uma boa conexão.",
+      "A conexão direta pode falhar em redes muito restritas. Você pode adicionar seu próprio servidor TURN nas Configurações. Compartilhar a tela precisa de um navegador de computador."
+    ]
+  },
+  "close": {
+    "title": "A mesa de luz está acesa.",
+    "sub": "Solte uma foto nela. Nada sai do seu aparelho, a menos que você convide alguém.",
+    "cta": "Abrir o editor",
+    "art": "Otto acende uma mesa de luz com um rolo novo de slides"
+  },
+  "footer": {
+    "made": "Feito por Alexandre Kohler: {github} e {linkedin}.",
+    "built": "Feito com {monsoon}, {voodoo} e {glyphfox}.",
+    "license": "Licença MIT, 2026.",
+    "source": "Código do projeto",
+    "changelog": "Registro de mudanças",
+    "project": "Projeto",
+    "more": "Mais de kwy404",
+    "languages": "Idiomas",
+    "top": "Voltar ao topo"
+  },
+  "notFound": {
+    "title": "Quadro não encontrado | pixelotter",
+    "description": "Esta página não está na mesa de luz. Volte para a página inicial do pixelotter ou abra o editor de fotos.",
+    "heading": "Este quadro sumiu da folha.",
+    "text": "A página que você pediu não está na mesa de luz. Talvez o link tenha perdido uma letra no caminho.",
+    "home": "Voltar para a página inicial",
+    "art": "Uma moldura de slide vazia com um ponto de interrogação a lápis",
+    "crumbsLabel": "Trilha de navegação",
+    "crumb": "Página não encontrada"
+  }
+}
