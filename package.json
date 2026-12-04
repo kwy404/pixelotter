@@ -1,6 +1,6 @@
 {
   "name": "pixelotter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "A photo editor that runs entirely in your browser, offline, with layers, cutouts and live editing with friends.",
   "keywords": [
@@ -34,10 +34,12 @@
     "build:app": "node scripts/build-app.mjs",
     "check:app": "node scripts/build-app.mjs --check",
     "build:art": "node scripts/art/build-art.mjs",
+    "check:art": "node scripts/art/build-art.mjs --check",
     "build:site": "node scripts/build-site.mjs",
     "check:site": "node scripts/build-site.mjs --check",
     "build:og": "node scripts/build-og.mjs",
     "glyphs:site": "node scripts/site-glyphs.mjs",
+    "fonts:site": "node scripts/site-fonts.mjs",
     "lint": "eslint .",
     "check:rules": "node scripts/check-rules.mjs",
     "test": "vitest run",

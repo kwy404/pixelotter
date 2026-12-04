@@ -3,7 +3,7 @@
 // The precache block below is rewritten by scripts/build-app.mjs.
 
 // precache:start
-const CACHE_VERSION = '915e82f6cf5a';
+const CACHE_VERSION = 'ba495952f73d';
 const PRECACHE = [
   './',
   'app.css',
@@ -21,6 +21,7 @@ const PRECACHE = [
   'js/clipboard.js',
   'js/commands.js',
   'js/context-menu.js',
+  'js/controls.js',
   'js/denoise-worklet.js',
   'js/dialogs-html.js',
   'js/engine/assets.js',

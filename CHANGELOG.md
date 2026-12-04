@@ -4,6 +4,19 @@ All notable changes to pixelotter are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-04
+
+### Changed
+
+- Every select box in the editor is now the editor's own listbox instead of the browser's popup list: a combobox you can open with the arrow keys, Enter or Space, move through with the arrows, Home, End and the Page keys, search by typing, and close with Escape or Tab. It works over dialogs and follows the theme.
+- Every color field, and the foreground and background swatches, now open the editor's own color picker (a saturation and brightness area you can also drive with the arrow keys, a hue slider and a hex field) instead of the system color dialog.
+- Number fields no longer show the browser's spin buttons; the arrow keys still step them.
+- The website fonts are self hosted in `docs/fonts/`, cut down to the characters the pages use, with their licenses, so the pages and their QA no longer load anything from a font service. The site QA now fails if a page asks a font service for anything. `npm run fonts:site` rebuilds them.
+
+### Fixed
+
+- `npm run build:art` no longer rewrites committed art it has not changed: every SVG file now numbers its gradient and clip ids from zero, so a file no longer depends on what was drawn before it. The committed SVG art is regenerated once with the new numbering (the drawings are the same), the 17 icons of the set that had no file of their own in `assets/icons/` now have one, and the new `npm run check:art` runs in CI to keep the art and its drawing code in step.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

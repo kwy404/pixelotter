@@ -32,6 +32,8 @@ jobs:
 
       - run: npm run check:site
 
+      - run: npm run check:art
+
       - run: npm test
 
   browser:
