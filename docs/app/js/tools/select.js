@@ -264,7 +264,7 @@ const quick = {
     let m = sel.mask ? new Uint8Array(sel.mask) : new Uint8Array(w * h);
     const r = app.opts('quick-select').size / 2;
     for (const [x, y] of pts) {
-      let region = null;
+      let region;
       if (this.subject && this.subject[Math.floor(y) * w + Math.floor(x)] >= 128) region = connectedRegion(this.subject, w, h, x, y);
       else {
         const px = await app.samplePixels(true);

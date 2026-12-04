@@ -45,7 +45,7 @@ export class Segmenter {
   }
 
   async fetchModel() {
-    let cache = null;
+    let cache;
     try {
       cache = await caches.open(CACHE);
       const hit = await cache.match(MODEL.urls[0]);

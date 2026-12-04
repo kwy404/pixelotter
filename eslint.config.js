@@ -17,4 +17,8 @@ export default [
       'no-control-regex': 'off',
     },
   },
+  {
+    files: ['docs/app/js/denoise-worklet.js'],
+    languageOptions: { globals: globals.audioWorklet },
+  },
 ];

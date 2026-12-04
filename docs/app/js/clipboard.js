@@ -294,7 +294,7 @@ export function installClipboard(ctx) {
 
   /** The async clipboard API (menus, buttons): images first, then HTML and text. */
   const fromSystem = async (mode = 'normal') => {
-    let items = null;
+    let items;
     try {
       items = await navigator.clipboard.read();
     } catch {

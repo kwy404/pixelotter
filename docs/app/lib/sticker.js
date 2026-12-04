@@ -54,7 +54,7 @@ export async function fitBudget(encode, { budget = STICKER.budget, min = 0.2, ma
   if (top.size <= budget) return { ok: true, quality: max, size: top.size, result: top.result, tries };
   let lo = min;
   let hi = max;
-  let best = null;
+  let best;
   const bottom = await sizeOf(min);
   tries++;
   if (bottom.size > budget) return { ok: false, quality: min, size: bottom.size, result: bottom.result, tries };

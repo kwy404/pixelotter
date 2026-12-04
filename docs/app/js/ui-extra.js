@@ -470,7 +470,7 @@ export function installExtra(ctx) {
     if (back?.isConnected && back !== document.body) back.focus?.();
   };
   ctx.maybeTour = () => {
-    let seen = false;
+    let seen;
     try {
       seen = localStorage.getItem('pixelotter:toured') === '1';
     } catch {
