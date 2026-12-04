@@ -7,11 +7,15 @@
 //                      drawn inline by site/art.mjs)
 //   docs/app/          app icons, sprite and samples
 // PNG and JPEG files are rendered with a local Edge or Chrome in headless mode.
+// Every SVG file numbers its gradient and clip ids from zero, so one file never depends on what
+// was drawn before it, and the output is the same on every run.
 // Usage: node scripts/art/build-art.mjs [--no-png]
-import { mkdirSync, writeFileSync } from 'node:fs';
+//        node scripts/art/build-art.mjs --check   (fails when a committed SVG differs from the
+//                                                 drawing code; renders no PNG or JPEG)
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAL, closeBrowser, render } from './kit.mjs';
+import { PAL, closeBrowser, render, resetIds } from './kit.mjs';
 import { headSVG, mascotSVG } from './otter.mjs';
 import { appIconSVG, brandSVG, characterSheetSVG, faviconSVG, logoSVG, markSVG } from './brand.mjs';
 import { ICON_NAMES, iconSVG, spriteSVG } from './icons.mjs';
@@ -20,11 +24,22 @@ import { otterDeskSVG, seascapeSVG, teapotSVG } from './sample.mjs';
 import { bannerSVG, featuresSVG } from './banner.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const png = !process.argv.includes('--no-png');
+const checking = process.argv.includes('--check');
+const png = !checking && !process.argv.includes('--no-png');
+const stale = [];
+let written = 0;
 const write = (p, s) => {
   const file = join(root, p);
+  const data = typeof s === 'string' ? `${s.trim()}\n` : s;
+  written++;
+  // the next drawing numbers its ids from zero again
+  resetIds();
+  if (checking) {
+    if (!existsSync(file) || !readFileSync(file).equals(Buffer.from(data))) stale.push(p);
+    return;
+  }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, typeof s === 'string' ? `${s.trim()}\n` : s);
+  writeFileSync(file, data);
 };
 const out = (p) => join(root, p);
 
@@ -43,6 +58,7 @@ function iconSheet(theme) {
 }
 
 async function main() {
+  resetIds();
   // brand
   write('assets/brand/mascot.svg', mascotSVG('light'));
   write('assets/brand/mascot-dark.svg', mascotSVG('dark'));
@@ -55,7 +71,9 @@ async function main() {
   write('assets/brand/app-icon.svg', appIconSVG());
   write('assets/brand/favicon.svg', faviconSVG());
   const brand = await brandSVG(root, 'dark');
+  resetIds();
   const sheet = await characterSheetSVG(root, 'dark');
+  resetIds();
   write('assets/brand/brand.svg', brand);
   write('assets/brand/character-sheet.svg', sheet);
   write('assets/banner.svg', await bannerSVG(root, 'light'));
@@ -81,6 +99,13 @@ async function main() {
   write('docs/app/icons/maskable.svg', appIconSVG({ maskable: true }));
   write('docs/app/art/otto-loader.svg', headSVG('dark', { expression: 'focused', turn: -0.2 }));
 
+  if (checking) {
+    if (stale.length) {
+      console.error(`Art is out of date in ${stale.length} file(s); run npm run build:art:\n  ${stale.join('\n  ')}`);
+      process.exitCode = 1;
+    } else console.log(`Art is up to date (${written} SVG files).`);
+    return;
+  }
   if (!png) return;
   // samples and prints
   const desk = otterDeskSVG();
