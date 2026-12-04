@@ -3,7 +3,7 @@
 // The precache block below is rewritten by scripts/build-app.mjs.
 
 // precache:start
-const CACHE_VERSION = '845027c2e7b2';
+const CACHE_VERSION = '915e82f6cf5a';
 const PRECACHE = [
   './',
   'app.css',

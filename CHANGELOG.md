@@ -4,6 +4,28 @@ All notable changes to pixelotter are documented here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- A new landing page drawn as a photo lab light table: a pixel loupe you can move over the print, a slide sheet of features, a layer stack with real blend modes and a fan switch, a before and after cutout slider, the three ways into a room with a working QR code, a format table and a questions accordion. Every control is a custom, keyboard friendly component, with a light and a dark theme.
+- The landing page in English, Portuguese, Spanish and Japanese, with a language menu, hreflang links, a sitemap, robots.txt, structured data, a social preview image and a styled 404 page.
+- `npm run build:site` and `npm run check:site` generate the landing pages from `site/`; the check fails when a translation misses a key or a page is out of date. `npm run build:og` renders the social preview image.
+- The site QA script that `npm run test:qa` already pointed to: layout at eight widths in both themes, search basics and the keyboard behavior of every control. CI now runs it.
+- The README in Spanish and Japanese, and the Portuguese README brought up to date with the English one.
+
+### Fixed
+
+- The offline cache list in `docs/app/sw.js` was out of date after the forced dark fix, so CI failed on main.
+- The house rules check never caught brand names: `` inside a template literal was a backspace character. It now matches whole words and ignores file paths and media types.
+- Values assigned and then always overwritten, flagged by the newer lint rules, are gone from the clipboard, segmenter, selection, interface and sticker code.
+
+### Changed
+
+- Development now needs Node 20.19 or newer, with vitest 4 and eslint 10, and the lockfile no longer has audit warnings.
+- CI runs on Node 20, 22 and 24 with the current checkout and setup-node actions.
+- The old landing art in `docs/assets/art/` and the landing sprite `docs/assets/icons.svg` are gone; the new art is drawn inline at build time.
+
 ## [0.2.0] - 2026-10-17
 
 ### Added
