@@ -106,7 +106,7 @@ function header(t, lang, here) {
     <button type="button" class="lt-switch lt-theme" role="switch" aria-checked="false" :aria-checked="dark ? 'true' : 'false'" aria-label="${esc(t.ui.theme)}" :title="dark ? '${esc(t.ui.themeLight)}' : '${esc(t.ui.themeDark)}'" v-data="{ dark: isDark() }" v-init="watchTheme($el)" @lttheme="dark = $detail" @click="dark = setTheme(!dark)">
       <span class="lt-switch-track" aria-hidden="true"><span class="lt-switch-knob">${icon('sun', 'lt-ic lt-ic-sun')}${icon('moon', 'lt-ic lt-ic-moon')}</span></span>
     </button>
-    <a class="lt-sponsor" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor" style="display:inline-grid;place-items:center;min-width:36px;min-height:36px"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="lt-btn lt-btn-sm lt-open" href="${BASE}app/">${esc(t.ui.open)}</a>
+    <style>@media(max-width:400px){.sponsor-link{display:none!important}}</style><a class="lt-sponsor sponsor-link" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor" style="display:inline-grid;place-items:center;min-width:36px;min-height:36px"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="lt-btn lt-btn-sm lt-open" href="${BASE}app/">${esc(t.ui.open)}</a>
   </div>
 </header>`;
 }
